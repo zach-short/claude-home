@@ -212,7 +212,19 @@ fi
 
 # ---- 3. Apply ----
 
-backup="$(dirname "$repo")/$(basename "$repo")-branch-tips-$(date +%Y-%m-%d).txt"
+# A repository under ~/Developer saves its branch tips in the sandbox, so that no loose file lands
+# in an owner folder. Any other repository saves them beside itself. LAND_BACKUP_DIR overrides both.
+backup_dir="${LAND_BACKUP_DIR:-}"
+if [ -z "$backup_dir" ]; then
+  case "$repo" in
+    "$HOME"/Developer/*/*)
+      backup_dir="$HOME/Developer/sandbox/branch-tips"
+      mkdir -p "$backup_dir"
+      ;;
+    *) backup_dir="$(dirname "$repo")" ;;
+  esac
+fi
+backup="$backup_dir/$(basename "$repo")-branch-tips-$(date +%Y-%m-%d).txt"
 {
   printf '# %s, before land-worktrees applied %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$plan"
   git -C "$repo" for-each-ref --format='%(objectname) %(refname)' refs/heads

@@ -192,7 +192,9 @@ every fact the plan relied on.
 
 When it applies, `land.sh` does this:
 
-1. It saves every branch tip and worktree HEAD to `<parent of repo>/<repo>-branch-tips-<date>.txt`.
+1. It saves every branch tip and worktree HEAD to
+   `~/Developer/sandbox/branch-tips/<repo>-branch-tips-<date>.txt` for a repository under
+   `~/Developer`, and to `<parent of repo>/<repo>-branch-tips-<date>.txt` for any other.
 2. It builds each merge commit with `git commit-tree` from the planned tree, away from every
    checkout. The message is git's own (`Merge branch '<b>'`).
 3. It fast-forwards the checkout that holds the base to the last merge (`--ff-only
