@@ -1,7 +1,52 @@
 # claude-home
 
-Portable Claude Code config for cloud sessions. Cloud sessions do not read `~/.claude` on the local machine. A setup script copies this repo into `/root/.claude`.
+The one copy of my Claude Code config that every machine reads: the MacBook, the Mac mini and
+cloud sessions. It holds `CLAUDE.md`, `rules/`, `reference/`, `agents/`, `skills/` and `hooks/`.
 
-Contents: `CLAUDE.md`, `rules/`, `agents/`, `skills/`, `hooks/`, `settings.json`.
+## On a Mac
 
-Not included: credentials, history, projects, plugins, and any machine-specific settings (`settings.json` here holds only two hooks: the completion gate on Stop and the prose check on Write and Edit). Secrets go in network secrets, not in this repo.
+Clone the repository to `~/Developer/zach-short/claude-home`, then link it into `~/.claude`:
+
+```bash
+scripts/install.sh
+```
+
+The script replaces `~/.claude/CLAUDE.md`, `rules`, `reference`, `agents`, each hook and each
+skill that this repository holds with a link into the checkout. What was there before goes to
+`~/.claude/backups/claude-home-<time>/`. A second run changes nothing.
+
+After that, a change is one edit in one place. Edit the file (through `~/.claude` or in the
+checkout, they are the same file), commit and push. On the other Mac, run `git pull`. No copy
+step exists, so the two Macs cannot drift.
+
+```bash
+scripts/install.sh --check
+```
+
+The check changes nothing. It reports a file that is not linked, a skill that lives only on this
+Mac, and changes in the checkout that are not committed.
+
+## In a cloud session
+
+Cloud sessions do not read `~/.claude` on a local machine. `scripts/cloud-setup.sh` copies this
+repository into `/root/.claude`, and merges the two hooks in `settings.json` (the completion gate
+on Stop and the prose check on Write and Edit).
+
+## What goes where
+
+`rules/` is loaded into every session, so each file there is short. A rule that needs a long
+text keeps the lines that always apply and points to the full text in `reference/`, which a
+session reads only when the work needs it. `reference/wk.md` and `reference/writing-style.md`
+are the two full texts today.
+
+`personal-config` writes some of these files: `rules/commits.md`, `rules/model-routing.md`,
+`rules/docs-lookup.md`, `rules/language-style.md`, the workflow skills and
+`hooks/personal-config/`. Each one carries a stamp on its first line. A stamp that ends in
+`· adapted` marks a file that I changed by hand, and `personal-config` does not write it again.
+
+## What is not here
+
+Credentials, history, projects, plugins and `~/.claude/settings.json` stay on each machine.
+Permission rules and the auto mode text are machine settings, and I apply them myself. Facts
+about me, my machines and my projects are in a private repository, `zach-short/library`.
+Secrets go in network secrets or in a project's `.env`, never in this repository.

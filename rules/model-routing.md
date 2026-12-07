@@ -1,12 +1,10 @@
-<!-- personal-config v0.8.0 · 2026-10-05 · config 2fbe199a · standard v1.2.0 · adapted -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
 # Run the model the task asks for
 
 **Before starting any task that names a model, check your own model against it.** Tasks are
 assigned a model on purpose — a board's Model column, a pass-off prompt's `**Model: X**` line, a
 skill or a doc that names one. The assignment is a deliberate choice, not a preference, so
 running the wrong model on it silently is the failure it exists to prevent.
-`PASSOFF.md` in `~/Projects/furlough` is the live example: Fable goes wherever a mistake becomes
-an unblock, Opus where the failure mode is a bad screen.
 
 Do this check **first** — before reading the codebase, before planning, before writing anything.
 If they match, say so in one line and carry on.
@@ -40,12 +38,13 @@ session's tier for read-and-report work**; pass the model explicitly, every time
 
 ## The tiers
 
-**The discriminator is: can the failure be silent?** Not how big or scary the work feels —
-sizing by fear over-assigns the expensive tier.
+**The discriminator is: can the failure be silent?** Then: how much does the task have to find,
+and how much does it have to decide? Read the table from the bottom and stop at the first row
+that fits. Sizing by fear over-assigns the expensive tier.
 
 | Tier | Model | Use for |
 |---|---|---|
-| Deep | Fable 5.1 | Only where a mistake compiles, passes every gate, and is wrong in production. |
-| Default | Opus 5.5 | The default, and the right answer for most work — anything whose failure is loud. |
-| Mechanical | Sonnet 5.5 | Whole phases of mechanical work: sweeps, ratchet edits, doc reconciliation. |
-| Light | Haiku 5.5 | One narrow step you can check the moment it lands: a read-only report, a single bounded transform you verify after, a format conversion. |
+| Deep | Fable 5.2 | Only where a mistake compiles, passes every gate and a person's test, and is wrong in production: money paths, sync and merge rules, a notification that must never send. Prefer one narrow Deep review of a short load-bearing path over a whole Deep phase. |
+| Default | Opus 5.5 | The task has to find a cause or choose between designs, and a wrong answer would look right until a person tests it: a stale cache, a flow or auth change, a new shared primitive, a scope or design document, the lead of a multi-lane row. The fallback when no lower row fits, never the first pick. |
+| Mechanical | Sonnet 5.5 | The change is clear but the task has to place it, or it spans several files, and the whole check is the gates and reading the output: the same fix on two platforms, a removal a grep proves safe, a copy move into a shared module, a sweep, a ratchet edit, doc reconciliation. |
+| Light | Haiku 5.5 | The task states the change and the place. Nothing to find, nothing to choose, and a gate or a picture shows a wrong result at once: a spacing or token value, a string given in full, a one-file rename checked by a grep, a read-only report. |

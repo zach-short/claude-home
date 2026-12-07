@@ -3,7 +3,7 @@ name: passoff
 description: Write the next session's first message as a standalone pass-off prompt. Use when handing work to a fresh session or a different model, when adding an item to the board, or when the user says "write the handoff", "pass this off", or "next session".
 ---
 
-<!-- personal-config v0.8.0 · 2026-10-17 · config 4c6d7946 · standard v2.1.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
 
 # /passoff
 

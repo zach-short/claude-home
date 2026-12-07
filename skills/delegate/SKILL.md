@@ -3,7 +3,7 @@ name: delegate
 description: Build one ratified board row or planned phase with a builder subagent and a separate auditor, each in its own worktree on the right model, then sign it off. Use when a row has cleared its gate and you want it built, reviewed and recorded without opening a new session.
 ---
 
-<!-- personal-config v0.8.0 · 2026-10-17 · config 4c6d7946 · standard v2.1.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
 
 # /delegate
 
@@ -29,12 +29,23 @@ before step 2, or, under `/autopilot`, hold the row. Never guess.
 
 - **The item has cleared its gate.**
   On the board (`PASSOFF.md`): an `OPEN` row with a model and a written prompt, every item
-  its "Waits on" names `DONE` or gone from the table at a fold, and no "scope first".
-  Otherwise stop and run `/scope`.
+  its "Waits on" names `COMMITTED` or gone from the table at a fold (a `DONE` item is built
+  but not yet committed, so wait for its commit), and no "scope first". Otherwise
+  stop and run `/scope`.
 - **Open owner questions are asked here**, in chat, in one batch, before step 1. A subagent cannot
   reach the owner, so a question is never handed to a builder to guess at. Under
   `/autopilot` its opening round asked them, and a row whose questions it did not reach is
   held.
+- **Time the owner's attention**, from the message that typed `/delegate` to the sign-off. Read
+  the time from `date` when each owner message arrives, and before you post each question to the
+  owner, and write each as an absolute time with its zone. Step 4's record, or a hold's dated
+  note, then ends with one **Owner** line: the owner's messages counted, each with its time, and
+  for each answered question the time it was posted, the time of the answer and the whole
+  minutes between them, summed. A hold that writes no note posts the line in chat. Where step 5
+  runs several items, each message goes on the line of the item it concerns, and a message about
+  several goes on the first one's. Under
+  `/autopilot`, each time goes under **Owner** in the run's state file when it arrives,
+  and the row's record has no **Owner** line: the run's rundown counts them.
 - **A Deep item is held** unless the person typed `/delegate` on that item in this session, or lifted it in
   `/autopilot`'s opening round.
   That is the authorization: say so in one line, and record it in the sign-off. A `/delegate` you
@@ -73,9 +84,17 @@ write the brief:
   scratch or temp directory. The auditor in step 3 reproduces the build from it.
 - Write the base branch's name and the patch path where the rules below say `<base>` and
   `<patch>`.
+- Pick the branch name, `row-<N>-build`, and write it where the rules below say `<name>`.
+  Worktree isolation names every subagent branch `worktree-agent-<random id>`, and a list of
+  those says nothing about what each one holds. The worktree's folder keeps its `agent-` name,
+  so a cleanup that finds worktrees by their folder name still finds it. From here on, a
+  subagent's branch is the name its report gives, never the one the Agent tool returned.
 
 Its brief is the item's own prompt in full, then the relay contract below, then these rules:
 
+- Before anything else, from your worktree's own directory, run
+  `git branch -m <name>` as one plain command. If git refuses because the name exists, add
+  `-2`, then `-3`, until it takes. Report the name that took; it is your branch everywhere below.
 - Do not edit the ledger (`HANDOFF.md`) or the board (`PASSOFF.md`). Only this session writes them.
 - Where the brief says the item's file is tracked, append its `## Close-out, <date>` section
   there: what changed and why, what is now fixed, which questions it answered, and what is
@@ -115,7 +134,8 @@ not see this conversation.
 ```
 
 Two shapes come back. **A finished report** goes to step 3. **A relayed pass-off** goes to a
-fresh subagent of the same model, with that prompt as its whole brief. Count the passes: the
+fresh subagent of the same model, with that prompt as its whole brief, plus the builder rule
+that renames the branch, with `<name>` as `row-<N>-build-pass<k>`. Count the passes: the
 sign-off names them.
 
 ## 3. Audit, in a second subagent
@@ -138,6 +158,9 @@ Its brief: the item's done-when (the gate commands, and the proof a green gate c
 "What is fixed" and "Not in scope", the builder's worktree path and branch, the patch path, the
 base branch's name, the absolute paths of the documents step 2 found untracked, and these rules:
 
+- Before anything else, from your worktree's own directory, run
+  `git branch -m row-<N>-audit` as one plain command. If git refuses because the name exists, add
+  `-2`, then `-3`, until it takes. Report the name that took; it is your branch everywhere below.
 - Do not edit the ledger (`HANDOFF.md`) or the board (`PASSOFF.md`), and never write the builder's worktree.
 - Bring your own worktree to the base branch with `git merge --ff-only <base>`, run from your
   worktree's own directory as one plain command, then reproduce the change there.
@@ -240,7 +263,8 @@ worktrees, whose branches the base now holds.
 ## 7. Remove the worktrees this run made
 
 Remove each worktree that is finished: every builder, auditor and relayed pass that came
-back with a worktree path and a branch. A
+back with a worktree path and a branch. The branch is the name its report gave, never the
+one the Agent tool returned. A
 subagent's worktree outlives it, and nothing else removes it. Run each check from the primary
 checkout, with `git -C`; never `cd` into a worktree, because one you stand in cannot be removed.
 

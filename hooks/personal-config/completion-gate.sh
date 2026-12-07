@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# personal-config v0.8.0 · 2026-10-17 · config 4c6d7946 · standard v2.1.0
+# personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0
 # Stop hook: refuses to end a turn on work that is visibly unfinished.
 #
 # Two checks, cheapest first. It scans the source files this working tree has changed for the

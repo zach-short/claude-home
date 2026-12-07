@@ -192,6 +192,10 @@ sed -n '2,$p' "$tmp/worktrees" | while IFS=$TAB read -r wt head b flags; do
     record trial "$wt" -
     continue
   fi
+  # wk claims a pool slot by moving it with git worktree move, so a removal here can race a claim.
+  case "${wt##*/}" in
+    wk-template | wk-pool-*) record keep "$wt" "wk owns it; wk pool fill and wk gc manage it"; continue ;;
+  esac
   if [ "$b" = "$base" ]; then record keep "$wt" "it has $base checked out"; continue; fi
   busy=$(busy_reason "$wt")
   if [ -n "$busy" ]; then record keep "$wt" "$busy"; continue; fi

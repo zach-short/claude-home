@@ -4,7 +4,7 @@ description: Run the board unattended: each open row goes to its model in a work
 disable-model-invocation: true
 ---
 
-<!-- personal-config v0.8.0 · 2026-10-17 · config 4c6d7946 · standard v2.1.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
 
 # /autopilot
 
@@ -35,7 +35,7 @@ the rest of this skill names them.
 | End time | 8 hours after the start |
 | Rows | No cap |
 | Fix rounds per row | 2, then the row is held |
-| Wake while holding | 3600 seconds |
+| Wake while holding | 3300 seconds, so each wake finds the one-hour prompt cache still warm |
 | Wake while agents run | 1800 seconds |
 | This session's context | No cap, recorded on every wake |
 | Calls of row questions in the opening round | 3, so at most 12 row questions |
@@ -54,15 +54,17 @@ the rest of this skill names them.
 4. **Look for the lane file**, `docs/audit-lanes.md`. Where it exists, load `/audit` once, with the
    Skill tool, and read the lane file: the audit call offers its lanes and `/audit`'s defaults.
    Where it does not exist, ask no audit call, and run the board only.
+5. **Read the time from `date`.** It is the run's start time under **Run**, and the time of the
+   `/autopilot` message, the first line under **Owner** (section 4).
 
 ## 2. Which rows can run
 
 A row is runnable when all of these hold:
 
-- It is `OPEN`, and every row before it in its lane is finished (`DONE`, `SUPERSEDED` or
-  `SETTLED AS NO`), because the items in a lane run in order. A `HELD` or `IN FLIGHT` row ahead of
-  it holds it back.
-- Every item its "Waits on" names is `DONE`, or has left the table at a fold.
+- It is `OPEN`, and every row before it in its lane is finished (`COMMITTED`, `SUPERSEDED` or
+  `SETTLED AS NO`), because the items in a lane run in order. A `HELD`, `IN FLIGHT` or `DONE` row
+  ahead of it holds it back.
+- Every item its "Waits on" names is `COMMITTED`, or has left the table at a fold.
 - An item its "Waits on" names on another board, as `<absolute path to the other board> item
   <n>`, is `DONE` there, or absent from both that board's table and the folder beside it named
   after the board file, lowercased (`PASSOFF.md` gives `passoff/`; no file there starts with
@@ -72,6 +74,17 @@ A row is runnable when all of these hold:
 - A row whose predecessor in its lane, or an item its "Waits on" names, was signed off in
   this run is runnable once that row has landed (`/delegate`'s step 6): it builds from the
   base, which now holds the predecessor. A predecessor whose landing is held holds it.
+- Before you hold a row behind a `DONE` row, check git: a row written as `DONE` before
+  standard 2.2.0 may already be committed. When the lookup finds the item's code commit,
+  move the row to `COMMITTED, <date>, <hash>` (on a 1.x board, `COMMITTED, <step>, <hash>`)
+  and count it as finished. That move is a fact read from git. When the lookup is not clear,
+  keep the row held and put it in the owner's report.
+  To find the commit for row <n>, list the commits whose message names the row,
+  `git log --all --format='%h %d %s' -E --grep='row <n>([^0-9]|$)'`, and when none
+  does, the commits that change its files, `git log --all --format='%h %d %s' -- <files>`.
+  Read each with `git show --stat <hash>` and take the one that holds the item's code,
+  never a board-only, sign-off or fold commit. A commit on a worktree branch `main` does
+  not hold yet counts; name the branch after the hash. When it is not clear, ask the owner.
 - Its prompt does not say to scope first, or its item file carries a dated note that a run
   scoped it and its gate was answered (section 5).
 - Its "Files it owns" overlaps no row marked `IN FLIGHT`, and no other row in the same launch.
@@ -89,7 +102,9 @@ When the caps allow fewer launches than there are runnable rows, the lowest row 
 
 At most four questions in each `AskUserQuestion` call. The questions, their options and their
 defaults are fixed below. The words are yours, inside the person's chat-style rule where they
-chose one. Put the default first in each question and mark it recommended.
+chose one. Put the default first in each question and mark it recommended. Read the time from
+`date` before each call and again when it returns. The person's answers to one call are one owner
+message, and both times go with it under **Owner** (section 4).
 
 **Audit call, before the first call, only where the lane file exists. Four questions.** The
 defaults are `/audit`'s.
@@ -185,6 +200,14 @@ the next free number. `STATE.md` in it has these sections:
 - **Queue**: the runnable rows not yet launched, in launch order.
 - **Readings**: one line for each wake: the time, the usage reading or "not measured", and this
   session's context.
+- **Owner**: one line for each message the owner types in this session, from the one that typed
+  `/autopilot` to the end of the run, the opening round's answers among them: the absolute time
+  read from `date` when it arrives, and what it asked, answered or ordered, in a few words. Where
+  it answers a question this session posted, the line also holds the time the question was
+  posted and the whole minutes between the two. Only what the owner types here counts: the
+  `/loop` prompt, a wake from `ScheduleWakeup`, a hook's feedback, a background agent's report
+  and a message from another session, even one that relays the owner's words, are not the
+  owner's messages.
 - **Reports**: for each row, one entry for each report, the builder's and every auditor's, headed
   with the row, the agent and the absolute time the report arrived. Each holds what the rundown needs:
   the gates seen and their result, any number claimed, the files changed and the untracked files
@@ -261,6 +284,9 @@ procedure."
 
 ## 6. The wake procedure
 
+When the owner types a message in this session, during a wake or between two, read the time from
+`date` at once, and write its line under **Owner** (section 4) before you act on it.
+
 On every wake, and whenever a background agent returns:
 
 1. **Read `STATE.md` first.** It is the record of the run, not your memory of it. After an
@@ -278,7 +304,8 @@ On every wake, and whenever a background agent returns:
    sections 4 to 6, and record its step under **Audit**; its next step launches in step 6, never
    here. When `/audit` has written its rows, read the board again before step 6.
    Under this policy the record follows the landing: route a signed-off row to
-   `/delegate`'s step 6, and write the log line and `DONE` when its fast-forward lands.
+   `/delegate`'s step 6, and write the log line and `COMMITTED, <date>, <hash>` when its
+   fast-forward lands.
 4. **A question a builder reports for the owner** is answered here, never by asking. Where the
    Autonomy call's question 8 took the default, decide it. The item file's words come first: a
    question it marks as the owner's holds the row, and so does an answer that would widen "Files
@@ -356,10 +383,11 @@ file that holds the row's open findings.
 1. End the timer: `ScheduleWakeup` with `stop: true`, or no new wake.
 2. **Run `/clean-up`**, with the Skill tool, as the run's last step before the rundown. The
    person's "ready" in the opening round is the yes its previews wait for: post each preview in
-   chat and go on. On a board with a `passoff/` folder, its fold moves each `DONE` item's
-   file and its row to the archive, and a `DONE` row with no file gets an archive file that holds
-   the row. On a 1.x board, with no `passoff/` folder, the fold moves `DONE` prompts and old
-   step bodies, and every row stays. A move its own rules hold, such as one that waits for a
+   chat and go on. On a board with a `passoff/` folder, its fold moves each `COMMITTED`
+   item's file and its row to the archive, and a closed row with no file gets an archive file that
+   holds the row. On a 1.x board, with no `passoff/` folder, the fold moves `COMMITTED`
+   prompts and old step bodies, and every row stays. Where no `.git` sits at or above the folder,
+   `DONE` is final and folds too. A move its own rules hold, such as one that waits for a
    commit, is not run: it goes under **Decisions waiting for the owner**. What moved goes in the
    rundown's first paragraph, and its commit is step 4's.
 3. Write `RUNDOWN.md` in the run folder from `STATE.md`, with these sections in this order. Each is present, and
@@ -375,8 +403,17 @@ file that holds the row's open findings.
    7. **Decisions taken for the owner**, each with its reversal and its decider, followed by the
       decisions still waiting, under **Decisions waiting for the owner**, copy variants among
       them.
-   8. **Budget**: the usage readings or "not measured", agents by model, hours, and this session's
-      peak context.
+   8. **Budget**: the usage readings or "not measured", agents by model, hours, this session's
+      peak context, and the owner's attention from **Owner**: the messages counted, the questions
+      answered with the minutes from each question to its answer and their sum, and the message
+      count and the minutes' sum each divided by the rows this run marked `DONE` or `COMMITTED`, a row and its
+      sub-rows counting as one, as against a cap on rows, or "no row done". Then this sentence,
+      as written: "These figures count the messages the owner typed in this session and the
+      whole minutes from each question to its answer, which include any time the owner was away;
+      they do not capture reading time, such as reading this rundown, a report or a diff, the
+      time spent writing a message no question asked for, a message another session relayed, or
+      the work the run leaves for the owner, such as the decisions waiting and any commit
+      blocks."
    9. **Not verified**: what no one saw running.
    10. **Warnings**, such as a tool that deletes uncommitted worktrees.
    11. **Landed**: for each row, its branch, the merge commit or fast-forward, and

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# personal-config v0.8.0 · 2026-10-16 · config 68e6e026 · standard v2.1.0
+# personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0
 # SessionStart banner: at most three short pointer lines. Each names a file and the question it
 # answers, so a session opens the part it needs. It never orders a full read: those orders made
 # every new chat start at 92k-130k tokens, because each one was obeyed on turn one.
