@@ -44,9 +44,27 @@ are the two full texts today.
 `hooks/personal-config/`. Each one carries a stamp on its first line. A stamp that ends in
 `· adapted` marks a file that I changed by hand, and `personal-config` does not write it again.
 
+## Shared settings
+
+`settings.base.json` holds the part of `~/.claude/settings.json` that both Macs share: the
+empty commit and pull request attribution, the hooks that both Macs run, and the
+`agent-status` plugin. `scripts/settings-check.py` compares a Mac with that file and prints what
+is missing. With `--write` it adds the missing entries and keeps a backup. It only adds, and it
+never reads or writes the permission rules, the auto mode text, the model or the environment.
+
+```bash
+python3 scripts/settings-check.py           # look
+python3 scripts/settings-check.py --write   # add what is missing
+```
+
+A hook that only one Mac needs stays out of the base. The check lists it as a local hook.
+`settings.json` in this repository is a different file: it is the small hook set for a cloud
+session, and `scripts/cloud-setup.sh` reads it.
+
 ## What is not here
 
-Credentials, history, projects, plugins and `~/.claude/settings.json` stay on each machine.
+Credentials, history, projects, plugins and the rest of `~/.claude/settings.json` stay on each
+machine.
 Permission rules and the auto mode text are machine settings, and I apply them myself. Facts
 about me, my machines and my projects are in a private repository, `zach-short/library`.
 Secrets go in network secrets or in a project's `.env`, never in this repository.
