@@ -8,7 +8,7 @@ The first version of this report treated "no bloat" as "keep it small", and so i
 
 ## Large projects
 
-The research points at one gap above all others, and it is visible in the ezhomesteading `CLAUDE.md`. Every gate there is static: `tsc`, lint, build, unit tests, the codemod check, the parity check and `madge`. None of them runs the app. The Playwright suite in `web/e2e/` (nine specs) is not in the gate list, and nothing opens the native app. The step that does run the app is Zach on his phone, which is why `notes-to-board` exists. Anthropic's own teams put that step in the agent's loop. The Claude Code team's verification article says that verification means running the change, not reading it, and it puts end-to-end tests first. Boris Cherny's setup, as InfoQ reported it, has Claude test every change it lands in a browser. Anthropic's long-running harness articles both give the evaluator the running app through Playwright. Projects A and B close that gap. C, D and E make the whole system better over time and need less from Zach.
+The research points at one gap above all others, and it is visible in the ezhomesteading `CLAUDE.md`. Every gate there is static: `tsc`, lint, build, unit tests, the codemod check, the parity check and `madge`. None of them runs the app. The Playwright suite in `web/e2e/` runs in CI (correction, 2026-12-09: it is not in the `CLAUDE.md` list, but the `e2e` CI job runs it), and its specs assert on the DOM, not on how a page looks. Nothing opens the native app. The step that does run the app is Zach on his phone, which is why `notes-to-board` exists. Anthropic's own teams put that step in the agent's loop. The Claude Code team's verification article says that verification means running the change, not reading it, and it puts end-to-end tests first. Boris Cherny's setup, as InfoQ reported it, has Claude test every change it lands in a browser. Anthropic's long-running harness articles both give the evaluator the running app through Playwright. Projects A and B close that gap. C, D and E make the whole system better over time and need less from Zach.
 
 ### A. An agent that walks the app after each change
 
@@ -27,6 +27,8 @@ Difficulty: Large. Several days: a flow map from routes to screens, the driver f
 Model tier to build: Opus to design and calibrate the judge (a wrong judge looks right); Sonnet for the drivers.
 
 First step: put the existing Playwright suite into the gate in observe mode, then add the screenshot judge for web only.
+
+Status, 2026-12-09: step 1 is built as ezhomesteading row 564 (`bun run e2e:sweep` and the `ui-sweep` skill, observe mode). The e2e half was already in CI. Tested blind against row 563's hand-made defect list, the Opus judge found 16 of the 19 defects a static shot can show, and all four high ones. Record: `docs/ui-sweep/calibration.md` in that repository.
 
 ### B. Rows that carry their own executable acceptance checks
 
