@@ -4,7 +4,99 @@ Written 2026-12-08 by an Opus 5.5 session. Haiku 5.5 readers read 39 Anthropic a
 
 The test for every item was the one that produced `wk`: one idea from a source that fits this scale and fixes a pain on record. A new session already starts at about 91,800 tokens, so each suggestion states what it adds to every session.
 
-## Top picks
+The first version of this report treated "no bloat" as "keep it small", and so it listed only small changes. That was the wrong filter. Bloat is text that loads into every session. A large project that runs as a skill, a workflow or a scheduled job adds almost nothing to the start of a session, even when each run spends many tokens. The section below holds the large projects, judged by what they would change in the quality of the code, the consistency of the result and how much Zach has to type or check by hand.
+
+## Large projects
+
+The research points at one gap above all others, and it is visible in the ezhomesteading `CLAUDE.md`. Every gate there is static: `tsc`, lint, build, unit tests, the codemod check, the parity check and `madge`. None of them runs the app. The Playwright suite in `web/e2e/` (nine specs) is not in the gate list, and nothing opens the native app. The step that does run the app is Zach on his phone, which is why `notes-to-board` exists. Anthropic's own teams put that step in the agent's loop. The Claude Code team's verification article says that verification means running the change, not reading it, and it puts end-to-end tests first. Boris Cherny's setup, as InfoQ reported it, has Claude test every change it lands in a browser. Anthropic's long-running harness articles both give the evaluator the running app through Playwright. Projects A and B close that gap. C, D and E make the whole system better over time and need less from Zach.
+
+### A. An agent that walks the app after each change
+
+What it is. A skill (and a `delegate` and `autopilot` step) that, after a row's gates pass, starts the web app and the iOS simulator, drives the flows that the diff touches, takes screenshots, and judges them against the row's intent, the design references in `design-review/` and the screenshots from the last good run. It files what it finds in the same shape `notes-to-board` uses, with a screenshot, so a defect becomes a row without Zach writing the note. A broader version runs nightly over every main flow on `main`.
+
+What it changes. Most of the phone walk moves to the agent. UI defects are caught in the row that caused them, while the builder's context still exists, and not days later. The `ezh-screenshot-ui-fixes` loop (Zach sends screenshots, an agent fixes) starts from the agent's screenshots.
+
+Sources: "How the Claude Code team thinks about verification" (2026-11-16, confirmed on the page that a new gate starts in observe mode; the article's argument is that verification is running the change); "Harness design for long-running application development" (2026-03-24), where the evaluator uses the running app through Playwright and is calibrated with examples; "Effective harnesses for long-running agents" (2025-11-26), which tests through the browser as a user would; Cat Wu (Every podcast, 2025-10-29) on a Playwright front-end testing subagent; gstack's `/qa` with a persistent headless browser.
+
+Tradeoffs and risks. A screenshot judge is a model grader: it needs calibration against a few cases you judge yourself, or it will report noise or miss real defects. Native runs are slow and the simulator is shared with other sessions; this needs a `wk` slot like the other heavy commands. Seed data and sign-in for test accounts must come from the project's own fixtures (`web/e2e/fixtures/` exists). Start in observe mode: it files rows and blocks nothing until its findings prove right.
+
+Cost. Standing: one skill description, about 300 characters. Per run: a browser and a simulator session plus a judge, likely tens of thousands of tokens per row on Sonnet for driving and Opus for judging. Machine time on the mini.
+
+Difficulty: Large. Several days: a flow map from routes to screens, the driver for web (Playwright exists) and for iOS (the simulator tool exists), the judge prompt and its calibration set, the `wk` slot, and the hook into `delegate`.
+
+Model tier to build: Opus to design and calibrate the judge (a wrong judge looks right); Sonnet for the drivers.
+
+First step: put the existing Playwright suite into the gate in observe mode, then add the screenshot judge for web only.
+
+### B. Rows that carry their own executable acceptance checks
+
+What it is. At scope time, before any build, each row gets its acceptance criteria written as checks that run: a Playwright spec, a Go or Vitest test, or a short JSON list of pass and fail items that project A reads. The builder may not edit them (the gate hook from suggestion 4 flags it), and the auditor runs them instead of reading the diff for intent.
+
+What it changes. Consistency. Today a row's "done" is prose that the builder and the auditor each read in their own way, and the judgment-calls study shows a reviewer tends to adopt the lean of the work it reads. A check written before the build removes that drift. It also cuts the number of rows that come back to Zach as "done but not what I meant".
+
+Sources: "Effective harnesses for long-running agents" (2025-11-26): a JSON feature list with pass and fail flags, and "It is unacceptable to remove or edit tests" (confirmed); "Harness design for long-running application development" (2026-03-24): a sprint contract that defines done before coding, with a hard threshold per criterion; "How Anthropic's engineers turn ideas into AI agents" (2026-12-07): write acceptance criteria and lock the targets before testing.
+
+Tradeoffs and risks. Writing checks first takes longer at scope time, and some UI intent is hard to state as a check (project A's judge covers that part). Checks that are too narrow pass while the feature is still wrong.
+
+Cost. Standing: none (changes to `scope`, `delegate` and `autopilot` bodies). Per row: a few thousand tokens at scope time.
+
+Difficulty: Medium to Large. Two or three days across three skills, plus the convention for where a row's checks live.
+
+Model tier to build: Opus. The change sits in the skills that sign off work.
+
+### C. A loop that improves the skills and rules from evidence
+
+What it is. A monthly scheduled run that joins three things from the small list into one loop: it reads the month's transcripts (suggestion 6), clusters the failures by cause, proposes a change to a skill, a rule or a hook for the top cause, tests the change against the eval suites (suggestion 1) with and without it, and puts the result in front of Zach as one decision: keep or drop, with the scores. Rules that make no difference in the suites are proposed for deletion.
+
+What it changes. The setup stops depending on Zach noticing a pattern and writing the fix himself. It also shrinks: the same loop that adds a rule removes the ones that do nothing, so the start context goes down over time instead of up.
+
+Sources: "Writing effective tools for agents" (2025-09-11): paste eval transcripts into Claude Code and let it refactor the tools, with a held-out test set; "An update on recent Claude Code quality reports" (2026-04-23): ablation of system prompt lines and per-model evals for each prompt change (confirmed); "How Anthropic's engineers turn ideas into AI agents" (2026-12-07): cluster failures by root cause and fix the most common first; "The components of agent memory" (2026-11-06): an offline pass that checks notes against transcripts; gstack's rule to delete what loses.
+
+Tradeoffs and risks. It is only as good as the eval suites. Without suggestion 1 in place it is guesswork with extra steps. Each run costs real usage (transcript reading plus eval runs at three trials per case).
+
+Cost. Standing: none. Per run: likely a few hundred thousand tokens a month, most of it in eval trials.
+
+Difficulty: Large, and it depends on suggestions 1 and 6.
+
+Model tier to build: Opus; the run itself on Opus for the proposals and Sonnet or Haiku for transcript counting.
+
+### D. Watchers that file rows from production signals
+
+What it is. Scheduled agents that read the signals the apps already produce (CI results on `main`, Vercel and Supabase logs, error reports if a tracker is set up) once a day, group them, reproduce what they can, and file a row with the evidence and a proposed tier. Nothing is fixed without a row and Zach's normal gate.
+
+What it changes. Fewer defects reach Zach through users or his own walk. The board fills from evidence instead of from memory.
+
+Sources: the Scion article (2026-10-13): Claude instances that watch component health, which Anthropic calls "superfans"; Boris Cherny (Every podcast, 2025-10-29): Claude dedupes and first-passes incoming issues; "Building always-on agents" (2026-11-13): an event inbox with dedupe by source ID and one active worker.
+
+Tradeoffs and risks. Needs read access to the log sources, which means credentials in a scheduled job; keep them read-only and outside the agent's environment as the always-on article says. Noisy logs produce noisy rows; start with CI failures on `main`, which are already clean signals.
+
+Cost. Standing: none. Per run: small for CI, larger for logs.
+
+Difficulty: Medium per signal source.
+
+Model tier to build: Sonnet for the watchers; Opus for the grouping prompt.
+
+### E. A correctness-proof lane for the rows where a mistake is silent
+
+What it is. For Deep rows (money paths, sync and merge rules, notifications that must never send), the auditor writes a short informal proof that the change keeps the stated invariant, and a second agent tries to break the proof. The row does not land until the proof holds or a gap is named.
+
+What it changes. These are the rows that `model-routing.md` says can pass every gate and a person's test and still be wrong. A gate cannot catch them; a stated invariant and an argument for it can.
+
+Sources: "Finding logic bugs without general-purpose bug oracles" (2026-12-02): on its benchmark, agentic code review and an informal correctness proof document worked best, and the fancier methods worked worse; "Finding bugs across the Python ecosystem with Claude and property-based testing" (2026-01-14): infer the invariant first, then write property tests for it.
+
+Tradeoffs and risks. A proof written by a model can be wrong in a way that reads well. The second agent must be a different model (suggestion 5) and must try to break it, not review it.
+
+Cost. Standing: none. Per Deep row: one more Fable pass.
+
+Difficulty: Medium. A new step in `delegate` for Deep rows, and a short template for the invariant and the proof.
+
+Model tier to build: Fable (Deep). This is itself load-bearing review.
+
+### F. The rest of `wk`
+
+`wk/docs/incomplete/landing-layer/DESIGN.md` already plans path leases, landing on the server side and one gate run per batch. The C compiler article confirms the lease idea at Anthropic's own scale (agents claimed work by writing a file to `current_tasks/`, confirmed on the page), and its main failure was 16 agents all fixing the same bug. If `autopilot` runs often collide on files, P2 is the next step; suggestion 6 can count how often that happens before you build it.
+
+## Small changes: top picks
 
 Start with an eval for the skills you change most. It is the gap that almost every source names. Anthropic's eval article says "20-50 simple tasks drawn from real failures is a great start", the subagent article says ten golden examples are enough, and the April 2026 postmortem shows a single system prompt line costing measurable quality while unit tests and dogfooding saw nothing. Your rules and skills have the same exposure: a rule edit can make sessions worse and no gate will notice. Claude Code already ships the runner (`claude plugin eval`, with three runs per case and a no-skill baseline), so the work is writing cases, not building a tool. This is suggestion 1.
 
