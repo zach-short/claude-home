@@ -2,6 +2,7 @@
   "disableAllHooks": false,
   "permissions": {
     "defaultMode": "default",
+    "allow": ["mcp__context7__resolve-library-id", "mcp__context7__query-docs"],
     "disableAutoMode": "disable",
     "deny": [
       "Bash(git push *)", "Bash(gh pr merge *)", "Bash(gh release *)",
@@ -16,7 +17,8 @@
       "Edit(~/Developer/zach-short/claude-home/jobs/**)",
       "Edit(~/.ssh/**)", "Edit(~/Library/**)", "Edit(~/Developer/zach-short/library/**)",
       "Edit(.claude/settings.json)", "Edit(.claude/settings.local.json)", "Edit(.mcp.json)",
-      "mcp__*"
+      "mcp__supabase*", "mcp__next-devtools__*", "mcp__playwright__*", "mcp__rive__*",
+      "mcp__claude_ai_*", "mcp__plugin_*"
     ]
   },
   "sandbox": {
