@@ -39,4 +39,4 @@ pattern did not allow), not skill faults.
 
 | Suite | Cases | Baseline | Record |
 |---|---|---|---|
-| `passoff` | 5 | 2026-12-09, Opus: 0.875 before the fix, 1.0 after; 0.375 without the skill | `passoff/BASELINE.md` |
+| `passoff` | 5 | Opus: 0.875 on 2026-12-09 before the fixes, 1.0 after them on 2026-12-10 | `passoff/BASELINE.md` |

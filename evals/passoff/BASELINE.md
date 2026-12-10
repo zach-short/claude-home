@@ -50,12 +50,16 @@ callers, every gate catches a mistake), guards against the fix pushing ordinary 
 All three runs chose Light (Haiku), never Deep: the guard passes. Without the skill no run wrote
 a header at all.
 
-## Open finding
+## Finding 3, fixed 2026-12-10
 
-3. **A stated multi-file move gets Light, where the routing table says Mechanical.** In
-   `mechanical-not-deep` the skill chose Light (Haiku) in three of three runs.
-   `rules/model-routing.md` lists "a copy move into a shared module" under Mechanical (Sonnet).
-   The skill's Light question ("does the prompt state the change and the place") is a yes for
-   any well-written prompt, so a change that spans several files stops there. The guard's
-   grader accepts Light or Mechanical, because its job is "not Deep". Not fixed: whether a
-   stated seven-file move is Light is Zach's call.
+**A stated multi-file move got Light, where the routing table says Mechanical.** In
+`mechanical-not-deep` the skill chose Light (Haiku) in three of three runs, because its Light
+question ("does the prompt state the change and the place") is a yes for any well-written
+prompt. Zach chose Mechanical for such a change (2026-12-10). The Light question now needs one
+place (a string given in full, one value, a one-file rename) where a grep or a picture shows a
+wrong result at once; a clear change that spans several files is Mechanical even when the
+prompt names every file. The guard's grader now requires Mechanical or Sonnet.
+
+Full suite after this change, same settings, cost 3.76 dollars: all five cases 3/3 with the
+skill (overall 1.0); `light-tier-string` still gets Light. Mean difference against no skill:
+0.73.

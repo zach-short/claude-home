@@ -22,8 +22,10 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
    and a message that must never send are the usual yes. A yes is Deep, however clear the
    change is, because a clear change on such a path still fails silently; a test the builder
    writes for its own fix does not count as a gate. **Only if no:** ask three questions in order
-   and take the tier of the first yes: does the prompt state the change and the place (Light,
-   where configured); does it have to place a clear change (Mechanical); does it have to find a
+   and take the tier of the first yes: does the prompt state the change and its one place, such
+   as a string given in full, one value or a one-file rename, so a grep or a picture shows a
+   wrong result at once (Light, where configured); is the change clear but it has to be placed,
+   or does it span several files, even when the prompt names every file (Mechanical); does it have to find a
    cause or choose a design (Default). When two of these fit, take the lower and name the gate
    or picture that catches a wrong answer; if none does, take the higher. After a failed build, escalation goes up one tier and
    never down. **Important:** Never assign a model tier above the
