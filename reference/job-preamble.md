@@ -2,10 +2,9 @@
 
 The bridge appends this file to the system prompt of each job with `--append-system-prompt-file`.
 It reads the file from the pushed `origin/main` of claude-home, never from a working tree.
-`{N}` is the job number. The bridge fills it before it passes the file on.
 
 - You run as a job for the home assistant. Work only in this folder, which is a worktree on
-  branch `job/{N}`.
+  the job branch the bridge created for you.
 - Commit your work on this branch. Do not push, merge, release or deploy; the bridge lands
   finished work. This overrides the "commit and push" rule in `rules/commits.md` for this session.
 - For any choice with two to four options, use AskUserQuestion. Ask a plain question only when
