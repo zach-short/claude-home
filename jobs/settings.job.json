@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)", "Bash(gh pr merge *)", "Bash(gh release *)",
+      "Bash(wk land *)", "Bash(wk submit *)", "Bash(wk gc *)",
+      "Bash(automachy publish)", "Bash(automachy publish *)",
+      "Bash(supabase db push)", "Bash(supabase db push *)", "Bash(supabase migration *)",
+      "Bash(sudo *)",
+      "mcp__supabase-circle-jerk__apply_migration", "mcp__supabase-circle-jerk__execute_sql",
+      "mcp__supabase-lore__apply_migration", "mcp__supabase-lore__execute_sql",
+      "Read(~/.ssh/**)", "Read(~/Library/**)", "Read(~/Developer/zach-short/library/**)",
+      "Edit(//Users/Shared/home-agent/**)", "Edit(~/Services/**)",
+      "Edit(~/Developer/zach-short/claude-home/jobs/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "network": { "allowedDomains": [] },
+    "filesystem": {
+      "denyRead": ["~/Library/Application Support/home-bridge", "~/Developer/zach-short/library"]
+    }
+  },
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "/Users/Shared/home-agent/bin/job-event {N} working"}]}],
+    "Stop": [{"hooks": [
+      {"type": "command", "command": "/Users/Shared/home-agent/bin/job-event {N} stop"},
+      {"type": "command", "command": "{BRIDGE}/bin/job-stop {N}", "timeout": 10}]}],
+    "Notification": [{"matcher": "permission_prompt", "hooks": [{"type": "command", "command": "/Users/Shared/home-agent/bin/job-event {N} needs"}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "/Users/Shared/home-agent/bin/job-event {N} end"}]}],
+    "PreToolUse": [{"matcher": "AskUserQuestion", "hooks": [{"type": "command", "command": "{BRIDGE}/bin/job-ask {N} question", "timeout": 600}]}],
+    "PermissionRequest": [{"hooks": [{"type": "command", "command": "{BRIDGE}/bin/job-ask {N} permission", "timeout": 600}]}]
+  }
+}
