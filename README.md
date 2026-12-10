@@ -44,6 +44,12 @@ are the two full texts today.
 `hooks/personal-config/`. Each one carries a stamp on its first line. A stamp that ends in
 `· adapted` marks a file that I changed by hand, and `personal-config` does not write it again.
 
+`jobs/settings.job.json` and `reference/job-preamble.md` belong to the home assistant's jobs. The
+first is the settings template for a job: deny rules, the Bash sandbox and the hooks. The second
+is the text that is appended to a job's system prompt. Neither is linked into `~/.claude`, and no
+interactive session reads them. The bridge fills `{N}` and `{BRIDGE}`, and reads both files from
+the pushed `origin/main`, never from a working tree. A change is live only after it is pushed.
+
 ## Shared settings
 
 `settings.base.json` holds the part of `~/.claude/settings.json` that both Macs share: the
