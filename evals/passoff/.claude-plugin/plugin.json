@@ -1,0 +1,5 @@
+{
+  "name": "passoff-eval",
+  "description": "Eval wrapper for the personal passoff skill. The skill is a link to skills/passoff.",
+  "version": "0.1.0"
+}
