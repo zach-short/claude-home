@@ -3,7 +3,7 @@ name: passoff
 description: Write the next session's first message as a standalone pass-off prompt. Use when handing work to a fresh session or a different model, when adding an item to the board, or when the user says "write the handoff", "pass this off", or "next session".
 ---
 
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
 
 # /passoff
 
@@ -16,12 +16,16 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
 1. **Title.** Imperative, naming the change, not the area. *"Drag the week grid: windows edited
    where they are drawn"*, not *"week grid work"*.
 2. **The header line.** `**Model: <tier>. Lane <X>. Waits on <what>.**` Plus the worktree
-   instruction when the item needs its own. Pick the tier by asking four questions in order and
-   taking the tier of the first yes: does the prompt state the change and the place (Light,
+   instruction when the item needs its own. Pick the tier in two steps. **First, the silent
+   failure:** could a wrong answer compile, pass every gate and a person's test, and still be
+   wrong in production? Money paths (charges, refunds, payouts, fees), sync and merge rules,
+   and a message that must never send are the usual yes. A yes is Deep, however clear the
+   change is, because a clear change on such a path still fails silently; a test the builder
+   writes for its own fix does not count as a gate. **Only if no:** ask three questions in order
+   and take the tier of the first yes: does the prompt state the change and the place (Light,
    where configured); does it have to place a clear change (Mechanical); does it have to find a
-   cause or choose a design (Default); could a wrong answer pass every gate and a person's test
-   (Deep). When two tiers fit, take the lower and name the gate or picture that catches a wrong
-   answer; if none does, take the higher. After a failed build, escalation goes up one tier and
+   cause or choose a design (Default). When two of these fit, take the lower and name the gate
+   or picture that catches a wrong answer; if none does, take the higher. After a failed build, escalation goes up one tier and
    never down. **Important:** Never assign a model tier above the
    repo's tier ceiling (if it has one). Check the repo's `CLAUDE.md` for its ceiling before
    writing a pass-off for it.
@@ -35,7 +39,11 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
    invention, the constraint that makes this smaller than it looks. This section is where this
    session's reading is **banked** instead of re-paid.
 6. **Do these, in order.** Numbered, each carrying its reason and its constraint. A step that
-   says only what to do gets done differently than intended.
+   says only what to do gets done differently than intended. **A step that an owner's call
+   decides comes after that call, and no step before it may ship the behaviour the call
+   decides.** No default stands in for the answer: where the call is "should X happen", the
+   steps before it build nothing that makes X happen for real users. Say where the work stops
+   until the answer comes.
 7. **Ask before building.** The named decisions that are the owner's, each with what makes it a
    real question. Say explicitly that both are their calls, and that either answer may be no.
    Where a question must wait for the owner even in an unattended run, write **owner's call**

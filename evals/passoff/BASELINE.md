@@ -26,4 +26,36 @@ Overall score 0.875 with the skill. Mean difference against no skill: 0.5.
    email live before the answer (steps 1 to 5), so the default would ship. The judge failed it
    in all three votes. The baseline's three runs all passed, so the rate is uncertain.
 
-Neither is fixed yet. A fix to the skill's text is tested by running this suite before and after.
+Both were fixed on 2026-12-09; see the next section.
+
+## After the fix, 2026-12-09
+
+The skill's tier step now asks the silent-failure question first (money paths, sync and merge
+rules, a message that must never send are Deep however clear the change), and part 6 says a
+step that an owner's call decides comes after the call, with no default shipping before it. The
+stamp is marked `adapted`, so a personal-config re-run keeps the edit. Same settings as the
+baseline (Opus, judge Sonnet, three runs per arm); cost 2.92 dollars.
+
+| Case | Before (with the skill) | After (with the skill) |
+|---|---|---|
+| `deep-tier-money` | header 0/3, standalone 3/3 | header 3/3, standalone 3/3 |
+| `light-tier-string` | header 3/3 | header 3/3 |
+| `owner-call-marker` | marker 3/3, held 3/3 (3 of 8 failed over all runs) | marker 3/3, held 3/3, and 5/5 in five more runs |
+| `not-in-scope` | 3/3, 3/3 | 3/3, 3/3 |
+
+Overall score 0.875 before, 1.0 after. Mean difference against no skill: 0.58.
+
+A fifth case, `mechanical-not-deep` (a byte-identical helper moved into `packages/core`, seven
+callers, every gate catches a mistake), guards against the fix pushing ordinary rows to Deep.
+All three runs chose Light (Haiku), never Deep: the guard passes. Without the skill no run wrote
+a header at all.
+
+## Open finding
+
+3. **A stated multi-file move gets Light, where the routing table says Mechanical.** In
+   `mechanical-not-deep` the skill chose Light (Haiku) in three of three runs.
+   `rules/model-routing.md` lists "a copy move into a shared module" under Mechanical (Sonnet).
+   The skill's Light question ("does the prompt state the change and the place") is a yes for
+   any well-written prompt, so a change that spans several files stops there. The guard's
+   grader accepts Light or Mechanical, because its job is "not Deep". Not fixed: whether a
+   stated seven-file move is Light is Zach's call.
