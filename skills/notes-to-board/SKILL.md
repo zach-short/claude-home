@@ -1,6 +1,7 @@
 ---
 name: notes-to-board
 description: Turn phone-walk notes (an Apple Notes folder, or pasted text) into a ledger board row in the shape of row 179, with each lane routed to a Haiku, Sonnet or Opus subagent by how much judgment the fix needs. Use when the user says "file my notes", "board my ezh notes", "turn these notes into rows", "I walked the app", or pastes a list of short defect notes.
+disable-model-invocation: true
 ---
 
 # /notes-to-board

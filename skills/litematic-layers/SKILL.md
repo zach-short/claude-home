@@ -1,6 +1,7 @@
 ---
 name: litematic-layers
 description: Build a Minecraft litematic from the bottom up, one layer at a time. Backs up the original, replaces the file in the schematics folder with only its lowest layer, then adds one layer each time the user says "next". Use when the user names a litematic or schematic and wants to build it layer by layer, says "start layers on X", "just the bottom layer of X" or "build X from the bottom", or says "next", "next layer", "back", "layer 5" or "put the full schematic back" while a layer build is active.
+disable-model-invocation: true
 ---
 
 # Litematic layers

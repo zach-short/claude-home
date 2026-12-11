@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0
+# personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted
 # Stop hook: refuses to end a turn on work that is visibly unfinished.
 #
 # Two checks, cheapest first. It scans the source files this working tree has changed for the
@@ -309,6 +309,36 @@ case "$LIMIT" in "" | *[!0-9]*) LIMIT=570 ;; esac
 # captured so a failure can quote it; a pass prints nothing, because a Stop hook's stdout is
 # noise on every successful turn. `set -m` gives the gate its own process group, so a timeout
 # stops the whole tree it started and not only the shell around it.
+# A green gate on the same tree is not run again. The key is the gate command, the folder it runs
+# in, HEAD, the working-tree diff and the content of every untracked file, hashed. It is kept in
+# this checkout's own git dir (a linked worktree has its own), so a stop with no change since the
+# last pass costs a few git calls instead of the whole suite (cost audit 2026-12-11: 3,857 runs and
+# 896 minutes in October, about 14 seconds each). Any failure to build the key means no cache: the
+# gate runs, the closed direction. Outside git there is no key and the gate always runs.
+tree_key() {
+  (
+    cd "$run_dir" || exit 1
+    unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR
+    git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 1
+    {
+      printf '%s\n%s\n' "$gate" "$run_dir"
+      git rev-parse HEAD 2>/dev/null || echo no-head
+      git diff HEAD --binary 2>/dev/null || git diff --binary
+      git ls-files --others --exclude-standard -z | xargs -0 shasum 2>/dev/null || true
+    } | shasum | cut -d' ' -f1
+  ) 2>/dev/null
+}
+green_file() {
+  (cd "$run_dir" && unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR &&
+    printf '%s/completion-gate-green\n' "$(git rev-parse --path-format=absolute --git-dir)") 2>/dev/null
+}
+key="$(tree_key || true)"
+green="$(green_file || true)"
+if [ -n "$key" ] && [ -n "$green" ] && [ -f "$green" ] && [ "$(cat "$green" 2>/dev/null)" = "$key" ]; then
+  log "config=$config gate=$gate result=cached ran=$run_dir"
+  exit 0
+fi
+
 output_file="$(mktemp "${TMPDIR:-/tmp}/completion-gate.XXXXXX")"
 trap 'rm -f "$output_file"' EXIT
 set -m
@@ -345,4 +375,9 @@ $(tail -20 "$output_file")"
 fi
 
 log "config=$config gate=$gate result=pass ran=$run_dir"
+# The key is taken again after the run, so a gate that writes files (a build, a formatter) records
+# the tree it left. Where that differs from the tree it started on, nothing is cached.
+if [ -n "$key" ] && [ -n "$green" ] && [ "$(tree_key || true)" = "$key" ]; then
+  printf '%s\n' "$key" >"$green" 2>/dev/null || true
+fi
 exit 0

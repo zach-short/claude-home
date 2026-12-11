@@ -4,7 +4,7 @@ description: Run the board unattended: each open row goes to its model in a work
 disable-model-invocation: true
 ---
 
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
 
 # /autopilot
 
@@ -145,7 +145,7 @@ defaults are `/audit`'s.
 
    | Tier | Model |
    |---|---|
-   | Deep | Fable 5.1 |
+   | Deep | Fable 5.2 |
    | Default | Opus 5.5 |
    | Mechanical | Sonnet 5.5 |
    | Light | Haiku 5.5 |
@@ -234,7 +234,9 @@ one message.
 share no path, each built and tested on its own, and one integration sub-row that owns the shared
 wiring, such as an entry point, a registry, an index or the README, and runs last. Together the
 cells hold every path the row's cell held, and none twice. Plan it from the row's item file and
-its cell, not from the source. The row runs whole when its files do not split that way (one file,
+its cell, not from the source. The row runs whole by default when its "Files it owns" cell holds
+fewer than 6 files: each extra sub-row is another full subagent start plus its own discovery. The
+row also runs whole when its files do not split that way (one file,
 or files that each need the others to build), and also when it is Deep, when its prompt says to
 build it whole, when it is a sub-row already, when its launch is a scoping run, a relay pass or a
 fix round, or when the agents-in-flight answer was one at a time or said to run rows whole. A

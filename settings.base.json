@@ -4,7 +4,8 @@
     "attribution": {
       "commit": "",
       "pr": ""
-    }
+    },
+    "cleanupPeriodDays": 365
   },
   "hooks": {
     "Notification": [

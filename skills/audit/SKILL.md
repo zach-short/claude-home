@@ -3,7 +3,7 @@ name: audit
 description: Audit the repo in the lanes its lane file names, verify each finding, write a dated report and board rows. Use only when the person types /audit, or when /autopilot loads it after the person chose audit first.
 ---
 
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
 
 # /audit
 
@@ -35,7 +35,7 @@ and the rest of this skill and `/autopilot` name them.
 
 | Tier | Model |
 |---|---|
-| Deep | Fable 5.1 |
+| Deep | Fable 5.2 |
 | Default | Opus 5.5 |
 | Mechanical | Sonnet 5.5 |
 | Light | Haiku 5.5 |

@@ -1,6 +1,7 @@
 ---
 name: scope
 description: Open a piece of work the right way — ground truth first, then a scope document that makes the owner's decisions cheap. Use when the user says "let's build X", "I want to add X", or asks to plan a feature, before any code is written.
+disable-model-invocation: true
 ---
 
 <!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->

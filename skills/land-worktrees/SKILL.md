@@ -1,6 +1,7 @@
 ---
 name: land-worktrees
 description: Use when the user says "merge the worktrees", "land the branches", "clean up the worktrees", "delete the merged branches" or "what can I delete", or subagents left worktrees behind. Merges finished branches, deletes fully merged worktrees, keeps real uncommitted work, and commits uncommitted work whose board item is done.
+disable-model-invocation: true
 ---
 
 # /land-worktrees

@@ -16,7 +16,7 @@ parallel sessions and closing work. It replaces none of them.
 
 | Tier | Model |
 |---|---|
-| Deep | Fable 5.1 |
+| Deep | Fable 5.2 |
 | Default | Opus 5.5 |
 | Mechanical | Sonnet 5.5 |
 | Light | Haiku 5.5 |
@@ -73,7 +73,8 @@ that file.
 
 ## 2. Build, in a subagent
 
-Spawn one Agent with `model` from the tiers above and `isolation: "worktree"`. A worktree holds
+Spawn the `builder` agent (`subagent_type: "builder"`) with `model` from the tiers above and
+`isolation: "worktree"`. The `model` you pass overrides the profile's default. A worktree holds
 only the files git tracks, and an agent in one cannot run git on another worktree. So before you
 write the brief:
 
@@ -90,7 +91,19 @@ write the brief:
   so a cleanup that finds worktrees by their folder name still finds it. From here on, a
   subagent's branch is the name its report gives, never the one the Agent tool returned.
 
-Its brief is the item's own prompt in full, then the relay contract below, then these rules:
+Its brief opens with this template, filled in, then the item's own prompt in full, then the relay
+contract below, then these rules:
+
+```
+Goal: <one sentence>
+Files it owns: <paths>
+Facts already established: <what the parent read or decided, with paths and lines>
+Acceptance check: <exact gate commands, and the proof a gate cannot give>
+Not in scope: <list>
+Report: diffstat, gate commands with output, files added, open questions. At most 60 lines.
+Turn limit: <n> (stop and report at the limit)
+```
+
 
 - Before anything else, from your worktree's own directory, run
   `git branch -m <name>` as one plain command. If git refuses because the name exists, add
@@ -140,13 +153,18 @@ sign-off names them.
 
 ## 3. Audit, in a second subagent
 
-Spawn a second Agent with its own `isolation: "worktree"`, never the builder's. A subagent in a
-shared worktree edits source even when it is told only to review. Use the Default tier, or Deep
-for a Deep item and for an item the owner named load-bearing. Where the repo's tier ceiling is
-below Deep, an item that needs a Deep review is held, never reviewed on a lower tier.
+Spawn the `auditor` agent with its own `isolation: "worktree"`, never the builder's. Use the
+Default tier, or Deep for a Deep item and for an item the owner named load-bearing. A Mechanical
+or Light item lands on its gates with no auditor unless a trigger fires (the triggers listed
+for /autopilot below, which now apply to every /delegate run). The auditor reads the diff and
+the builder's gate output, runs the test-weakening script, and reruns a gate only when the
+builder's report lacks its output or the base moved. Its report is at most 60 lines.
+A subagent in a shared worktree edits source even when it is told only to review. Where the
+repo's tier ceiling is below Deep, an item that needs a Deep review is held, never reviewed on a
+lower tier.
 
-Under `/autopilot`, where its opening round chose audits by tier, a Mechanical or Light item
-lands on its gates with no auditor unless a trigger fires: a file changed outside its "Files it
+The triggers, for every run (under `/autopilot` too, unless the owner chose to audit every row in
+its opening round): a Mechanical or Light item gets an auditor only when one fires: a file changed outside its "Files it
 owns", a fix round or a relay pass, a number claimed, a diffstat above `/autopilot`'s audit
 trigger, a decider's load-bearing mark, or a `tests_removed` or `skip_added` line from
 `python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base> <builder's branch>`,
@@ -172,8 +190,10 @@ base branch's name, the absolute paths of the documents step 2 found untracked, 
   run `git apply <patch>`, then `git add -N` on each file the builder listed as added.
   Never run `git -C` on the builder's worktree: worktree isolation refuses it. Where the change
   does not apply, report the command's output, and never copy files across by hand.
-- Re-run every gate yourself. Report each command with its output, and the diffstat of your
-  worktree after the change is reproduced.
+- Use the builder's gate output, given below, where the base has not moved since the builder
+  ran its gates. Re-run a gate yourself only when the builder's report lacks its output or the
+  base moved. Report each gate you ran with its output, each gate you took from the builder by
+  name, and the diffstat of your worktree after the change is reproduced.
 - Run `python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base>` from your
   worktree's own directory as one plain command, and report its output. It lists test cases
   removed, skip or only markers added, and gate config changed, including changes a hook cannot
@@ -183,7 +203,7 @@ base branch's name, the absolute paths of the documents step 2 found untracked, 
 - Return one of: clean, non-blocking findings, or blocking findings, each with a citation.
 
 When it returns, check that its diffstat matches the builder's and that its verdict carries the
-gate output. A verdict without them is not a reproduction: audit again with a fresh auditor,
+gate output, its own or the builder's by name. A verdict without them is not a reproduction: audit again with a fresh auditor,
 once. A second verdict without them holds the item.
 The auditor's branch now holds the builder's commits, so step 7 keeps the auditor's
 worktree until the builder's branch is merged. Expect that.

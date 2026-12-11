@@ -1,4 +1,4 @@
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
 # Run the model the task asks for
 
 **Before starting any task that names a model, check your own model against it.** Tasks are
@@ -48,3 +48,6 @@ that fits. Sizing by fear over-assigns the expensive tier.
 | Default | Opus 5.5 | The task has to find a cause or choose between designs, and a wrong answer would look right until a person tests it: a stale cache, a flow or auth change, a new shared primitive, a scope or design document, the lead of a multi-lane row. The fallback when no lower row fits, never the first pick. |
 | Mechanical | Sonnet 5.5 | The change is clear but the task has to place it, or it spans several files, and the whole check is the gates and reading the output: the same fix on two platforms, a removal a grep proves safe, a copy move into a shared module, a sweep, a ratchet edit, doc reconciliation. |
 | Light | Haiku 5.5 | The task states the change and the place. Nothing to find, nothing to choose, and a gate or a picture shows a wrong result at once: a spacing or token value, a string given in full, a one-file rename checked by a grep, a read-only report. |
+
+The main thread runs Opus 5.5 by default. A session moves to Fable 5.2 only for a Deep row or
+a Deep review, and returns to Opus after it.

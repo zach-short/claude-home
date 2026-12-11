@@ -1,6 +1,7 @@
 ---
 name: deep-prompt
 description: Turn a rough idea, a thin request or an existing prompt into a complete, copy-ready prompt that a downstream agent can execute well. Finds the real objective, surfaces the decisions and missing context, picks the depth the task deserves, and delivers one self-contained prompt. Use when the user types /deep-prompt, or says "write me a prompt for", "make this prompt better", "turn this into a prompt", "prompt for another agent" or "spec this out for an agent".
+disable-model-invocation: true
 ---
 
 # /deep-prompt
@@ -164,7 +165,7 @@ The failure mode of this skill is silent. A weak prompt produces a downstream re
 | 1 Simple | Sonnet 5.5 or above | The prompt is short and the user can check it at a glance. |
 | 2 Moderate | Opus 5.5 | Requires finding the real objective and a few decisions, but a miss is visible in the prompt itself. |
 | 3 Complex | Opus 5.5 | Competing approaches and research design. Opus is the default; move up when a wrong framing would pass unnoticed into a long downstream run. |
-| 4 High-stakes or open-ended | Fable 5.1 | Architecture decisions, consequential financial or operational choices, long autonomous workflows. A wrong framing here compiles, passes every gate and is wrong in production. |
+| 4 High-stakes or open-ended | Fable 5.2 | Architecture decisions, consequential financial or operational choices, long autonomous workflows. A wrong framing here compiles, passes every gate and is wrong in production. |
 
 Auditing an existing prompt whose strategy may be flawed is Tier 4 work regardless of its length, because the flaw is the thing that hides. Haiku is never the right model for this skill. Its whole value is judgment.
 

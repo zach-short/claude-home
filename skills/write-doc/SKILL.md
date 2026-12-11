@@ -1,6 +1,7 @@
 ---
 name: write-doc
 description: Write a paper, document, README, report or other long-form text in Zach's writing style, with a provenance gate for claims only Zach can make, a review against the AI-writing tells, a source and citation check, and a hook-backed check of the saved file. Use when the user types /write-doc, or asks to write, draft or rewrite a paper, doc, essay, report, README or proposal.
+disable-model-invocation: true
 ---
 
 # /write-doc
