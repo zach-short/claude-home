@@ -12,7 +12,7 @@
       "mcp__supabase-circle-jerk__apply_migration", "mcp__supabase-circle-jerk__execute_sql",
       "mcp__supabase-lore__apply_migration", "mcp__supabase-lore__execute_sql",
       "Read(~/.ssh/**)", "Read(~/Library/**)", "Read(~/Developer/zach-short/library/**)",
-      "Edit(//Users/Shared/home-agent/**)", "Edit(~/Services/**)",
+      "Edit(//Users/Shared/home-agent/**)", "Edit(~/Services/**)", "Edit(~/.gitconfig)", "Edit(~/.config/git/**)",
       "Edit(~/Developer/zach-short/claude-home/jobs/**)",
       "Edit(~/.ssh/**)", "Edit(~/Library/**)", "Edit(~/Developer/zach-short/library/**)",
       "Edit(.claude/settings.json)", "Edit(.claude/settings.local.json)", "Edit(.mcp.json)",
