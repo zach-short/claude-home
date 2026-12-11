@@ -1,5 +1,6 @@
 {
   "disableAllHooks": false,
+  "disableSkillShellExecution": true,
   "permissions": {
     "defaultMode": "auto",
     "blockReadsOutsideWorkingDirectories": true,
@@ -22,7 +23,7 @@
       "Edit(.claude/hooks/**)", "Edit(.claude/skills/**)", "Edit(.claude/agents/**)", "Edit(.claude/commands/**)",
       "Edit(.git/hooks/**)", "Edit(.git/config)", "Edit(**/.git/hooks/**)", "Edit(**/.git/config)",
       "Edit(**/.git/modules/**/config)", "Edit(**/.git/modules/**/hooks/**)",
-      "SendMessage", "RemoteTrigger", "CronCreate", "CronDelete", "ScheduleWakeup", "PushNotification", "Workflow",
+      "SendMessage", "RemoteTrigger", "CronCreate", "CronDelete", "ScheduleWakeup", "PushNotification", "Workflow", "Skill",
       "mcp__*"
     ]
   },
