@@ -20,7 +20,8 @@
       "Edit(.claude/settings.json)", "Edit(.claude/settings.local.json)", "Edit(.mcp.json)",
       "Edit(**/.personal-config.json)", "Edit(.envrc)", "Edit(.husky/**)",
       "Edit(.claude/hooks/**)", "Edit(.claude/skills/**)", "Edit(.claude/agents/**)", "Edit(.claude/commands/**)",
-      "Edit(.git/hooks/**)", "Edit(.git/config)",
+      "Edit(.git/hooks/**)", "Edit(.git/config)", "Edit(**/.git/hooks/**)", "Edit(**/.git/config)",
+      "Edit(**/.git/modules/**/config)", "Edit(**/.git/modules/**/hooks/**)",
       "SendMessage", "RemoteTrigger", "CronCreate", "CronDelete", "ScheduleWakeup", "PushNotification", "Workflow",
       "mcp__*"
     ]
