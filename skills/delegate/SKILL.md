@@ -3,7 +3,7 @@ name: delegate
 description: Build one ratified board row or planned phase with a builder subagent and a separate auditor, each in its own worktree on the right model, then sign it off. Use when a row has cleared its gate and you want it built, reviewed and recorded without opening a new session.
 ---
 
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
+<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
 
 # /delegate
 
@@ -148,7 +148,9 @@ below Deep, an item that needs a Deep review is held, never reviewed on a lower 
 Under `/autopilot`, where its opening round chose audits by tier, a Mechanical or Light item
 lands on its gates with no auditor unless a trigger fires: a file changed outside its "Files it
 owns", a fix round or a relay pass, a number claimed, a diffstat above `/autopilot`'s audit
-trigger, or a decider's load-bearing mark. Read the triggers from the builder's report, which
+trigger, a decider's load-bearing mark, or a `tests_removed` or `skip_added` line from
+`python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base> <builder's branch>`,
+run in the main checkout. Read the triggers from the builder's report, which
 carries the diffstat, the files changed, the relay passes and the numbers claimed. A report
 that lacks the diffstat or the file list is itself a trigger. With no trigger, step 4 signs it
 off on the builder's report, with the verdict
@@ -172,6 +174,12 @@ base branch's name, the absolute paths of the documents step 2 found untracked, 
   does not apply, report the command's output, and never copy files across by hand.
 - Re-run every gate yourself. Report each command with its output, and the diffstat of your
   worktree after the change is reproduced.
+- Run `python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base>` from your
+  worktree's own directory as one plain command, and report its output. It lists test cases
+  removed, skip or only markers added, and gate config changed, including changes a hook cannot
+  see (git rm, sed). Each `tests_removed` or `skip_added` line needs a reason in the builder's
+  report or the item: a move, a replaced test, the owner's request. A line without one is a
+  blocking finding. A `gate_config` line is a finding to judge, not a block.
 - Return one of: clean, non-blocking findings, or blocking findings, each with a citation.
 
 When it returns, check that its diffstat matches the builder's and that its verdict carries the

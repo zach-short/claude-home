@@ -1,0 +1,7 @@
+{
+  "test-guard": {
+    "mode": "observe",
+    "since": "2026-12-10",
+    "review": "2026-12-17: run scripts/hook-observe.py test-guard, then set block or fix the false findings"
+  }
+}

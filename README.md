@@ -67,6 +67,26 @@ A hook that only one Mac needs stays out of the base. The check lists it as a lo
 `settings.json` in this repository is a different file: it is the small hook set for a cloud
 session, and `scripts/cloud-setup.sh` reads it.
 
+## New hooks start in observe mode
+
+A hook that blocks wrongly gets switched off, and the checks that worked go with it. So a new
+blocking hook reads its mode from `hooks/modes.json` through `hooks/lib/hook_mode.py`, and starts
+in `observe`: it logs what it would have blocked to `~/.local/state/claude-hooks/<hook>.jsonl`
+and allows the call. After the review date in `modes.json`, look at the log:
+
+```bash
+python3 scripts/hook-observe.py test-guard
+```
+
+Then set `"mode": "block"`, or fix the false findings first. `CLAUDE_HOOK_MODE_<NAME>=off` in
+the environment turns one hook off for a session.
+
+`test-guard.sh` is the first hook that works this way. It flags an edit that removes test cases or
+adds a skip or only marker (blocked once in block mode; the same edit made again passes and is
+logged), and logs an edit to gate config. `scripts/test-weakening.py <base> [<head>]` runs the same
+check over a whole branch for the `delegate` auditor. Tests: `python3 -m unittest discover -s
+hooks/tests`.
+
 ## What is not here
 
 Credentials, history, projects, plugins and the rest of `~/.claude/settings.json` stay on each

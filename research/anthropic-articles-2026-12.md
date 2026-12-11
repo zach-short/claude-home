@@ -206,6 +206,8 @@ Model tier: Opus (Default). A hook that blocks wrongly fails loudly, but one tha
 
 Overlap: extends `ratchet-guard.sh` and `completion-gate.sh`.
 
+Status, 2026-12-10: built in claude-home as `hooks/test-guard.sh` (observe mode until 2026-12-17), `hooks/modes.json` with `scripts/hook-observe.py` for the observe switch, and `scripts/test-weakening.py` for a whole branch, which the `delegate` auditor now runs. On the last 150 ezhomesteading commits the branch check found one test removal (a move, which it marks) and nine gate-config edits, which it reports and never blocks.
+
 ### 5. A different model for the `delegate` auditor
 
 Form: edit to `skills/delegate/SKILL.md` step 3.
