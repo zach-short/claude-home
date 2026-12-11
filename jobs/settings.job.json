@@ -26,7 +26,8 @@
     "autoAllowBashIfSandboxed": false,
     "network": { "allowedDomains": [], "strictAllowlist": true },
     "filesystem": {
-      "denyRead": ["~/Library/Application Support/home-bridge", "~/Developer/zach-short/library"]
+      "denyRead": ["~/Library/Application Support/home-bridge", "~/Developer/zach-short/library"],
+      "denyWrite": [".claude", ".mcp.json"]
     }
   },
   "hooks": {
