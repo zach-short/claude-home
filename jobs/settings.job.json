@@ -1,8 +1,9 @@
 {
   "disableAllHooks": false,
   "permissions": {
-    "defaultMode": "default",
-    "disableAutoMode": "disable",
+    "defaultMode": "auto",
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
     "deny": [
       "Bash(git push *)", "Bash(gh pr merge *)", "Bash(gh release *)",
       "Bash(wk land *)", "Bash(wk submit *)", "Bash(wk gc *)",
@@ -11,11 +12,14 @@
       "Bash(sudo *)",
       "mcp__supabase-circle-jerk__apply_migration", "mcp__supabase-circle-jerk__execute_sql",
       "mcp__supabase-lore__apply_migration", "mcp__supabase-lore__execute_sql",
+      "WebFetch", "WebSearch",
       "Read(~/.ssh/**)", "Read(~/Library/**)", "Read(~/Developer/zach-short/library/**)",
       "Edit(//Users/Shared/home-agent/**)", "Edit(~/Services/**)", "Edit(~/.gitconfig)", "Edit(~/.config/git/**)",
       "Edit(~/Developer/zach-short/claude-home/jobs/**)",
       "Edit(~/.ssh/**)", "Edit(~/Library/**)", "Edit(~/Developer/zach-short/library/**)",
       "Edit(.claude/settings.json)", "Edit(.claude/settings.local.json)", "Edit(.mcp.json)",
+      "Edit(**/.personal-config.json)", "Edit(.envrc)", "Edit(.husky/**)",
+      "Edit(.claude/hooks/**)", "Edit(.claude/skills/**)", "Edit(.claude/agents/**)", "Edit(.claude/commands/**)",
       "mcp__*"
     ]
   },
@@ -26,7 +30,11 @@
     "autoAllowBashIfSandboxed": false,
     "network": { "allowedDomains": [], "strictAllowlist": true },
     "filesystem": {
-      "denyRead": ["~/Library/Application Support/home-bridge", "~/Developer/zach-short/library"]
+      "denyRead": ["~/", "~/Library", "~/.ssh", "~/Library/Application Support/home-bridge", "~/Developer/zach-short/library",
+                   "/private/tmp/claude-*/s", "/private/tmp/claude-*/-*"],
+      "denyWrite": ["/private/tmp/claude-*/s", "/private/tmp/claude-*/-*"],
+      "allowRead": ["~/Developer/sandbox/jobs/job-{N}", "~/.gitconfig", "~/.config/git/config",
+                    "~/.config/git/ignore", "~/.config/git/attributes"]
     }
   },
   "hooks": {
