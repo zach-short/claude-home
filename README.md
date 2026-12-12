@@ -67,6 +67,8 @@ A hook that only one Mac needs stays out of the base. The check lists it as a lo
 `settings.json` in this repository is a different file: it is the small hook set for a cloud
 session, and `scripts/cloud-setup.sh` reads it.
 
+`scripts/usage-reading.py` is a status line command. It writes the usage windows that Claude Code reports to `~/.claude/usage/<subscription>.json` after each reply, and it prints them as the status line. The `statusLine` field that calls it is a machine setting and is not in `settings.base.json`.
+
 ## New hooks start in observe mode
 
 A hook that blocks wrongly gets switched off, and the checks that worked go with it. So a new
