@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from brief import Refusal, build
+from brief import Refusal, build, build_task
 
 
 def decision(name, **changes):
@@ -52,6 +52,12 @@ class BriefTests(unittest.TestCase):
     def brief(self, destination="cloud"):
         self.path.write_text(json.dumps(self.task))
         return build(self.path, self.directory, destination)
+
+    def test_project_caller_uses_the_same_validation(self):
+        self.assertEqual(build_task(self.task, self.directory, "cloud"), self.brief())
+        for change in ({"cloud_allowed": False}, {"extra": "unsupported"}, {"inventory": {}}):
+            with self.subTest(change=change), self.assertRaises(Refusal):
+                build_task({**self.task, **change}, self.directory, "cloud")
 
     def test_e07_synthetic_signing(self):
         self.add(decision("Z1", scope={"repo": "*", "paths": ["*"]}, check=None))

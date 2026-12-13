@@ -158,8 +158,13 @@ def render(task, decisions):
 
 
 def build(task_file, directory, destination):
+    return build_task(load(task_file.read_bytes(), TASK), directory, destination)
+
+
+def build_task(task, directory, destination):
+    """Apply the same checks to a task already read by a project caller."""
     require(destination in ("local", "cloud"), "Unknown destination")
-    task = load(task_file.read_bytes(), TASK)
+    require(isinstance(task, dict) and task.keys() == TASK, "Invalid fields")
     today = validate_task(task)
     if destination == "cloud":
         require(task["cloud_allowed"], "Local processing required")
