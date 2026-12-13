@@ -4,9 +4,11 @@ import argparse
 import json
 import os
 from pathlib import Path
+import queue
 import selectors
 import signal
 import subprocess
+import threading
 import time
 
 
@@ -175,6 +177,31 @@ def admit(plan, root):
     return cwd, calls, total_seconds, verification_seconds, max_attempts, usage_units
 
 
+def exited_by(pid, deadline):
+    # EOF can precede exit. An empty selector would sleep through a short deadline.
+    # Observe exit without reaping the leader needed for process-group cleanup.
+    flags = os.WEXITED | os.WNOWAIT
+    if os.waitid(os.P_PID, pid, flags | os.WNOHANG) is not None:
+        return time.monotonic() < deadline
+    observed = queue.SimpleQueue()
+
+    def wait_for_exit():
+        try:
+            os.waitid(os.P_PID, pid, flags)
+            observed.put(time.monotonic())
+        except OSError as error:
+            observed.put(error)
+
+    threading.Thread(target=wait_for_exit, daemon=True).start()
+    try:
+        result = observed.get(timeout=max(0, deadline - time.monotonic()))
+    except queue.Empty:
+        return False
+    if isinstance(result, OSError):
+        raise result
+    return result < deadline
+
+
 def monitor(process, stream, started, stop_at, stop_reason, silent_seconds):
     fd = process.stdout.fileno()
     os.set_blocking(fd, False)
@@ -185,12 +212,12 @@ def monitor(process, stream, started, stop_at, stop_reason, silent_seconds):
             now = time.monotonic()
             silent_at = last_activity + silent_seconds
             deadline = min(stop_at, silent_at)
+            if now < deadline and not selector.get_map():
+                if exited_by(process.pid, deadline):
+                    return "exited", "process_exited"
+                now = time.monotonic()
             if now >= deadline:
                 return "timeout", stop_reason if stop_at <= silent_at else "silent_deadline"
-            if not selector.get_map() and os.waitid(
-                os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT
-            ) is not None:
-                return "exited", "process_exited"
 
             for event, _ in selector.select(min(deadline - now, POLL_SECONDS)):
                 if time.monotonic() >= deadline:

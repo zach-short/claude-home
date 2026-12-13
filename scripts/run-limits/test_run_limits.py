@@ -5,6 +5,9 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
+
+import run_limits
 
 
 RUNNER = Path(__file__).with_name("run_limits.py")
@@ -74,6 +77,29 @@ class RunLimitsTest(unittest.TestCase):
         self.assertEqual(report["allocated_usage_units"], 3)
         self.assertEqual((self.output / "attempt-001.log").read_bytes(), b"built\n")
         self.assertEqual((self.output / "attempt-002.log").read_bytes(), b"checked\n")
+
+    def test_exit_after_output_closes_before_next_poll(self):
+        argv = call("check", "import os, time; os.close(1); os.close(2); time.sleep(0.1)")["argv"]
+        # Exaggerate the polling interval so the race needs no millisecond timing.
+        with patch.object(run_limits, "POLL_SECONDS", 2):
+            start = time.monotonic()
+            result = run_limits.run_call(
+                argv, self.work, self.root / "early.log", start, start + 1, "wall_deadline", 3,
+            )
+        self.assertEqual(result, ("done", "process_succeeded", 0))
+
+    def test_closed_output_still_obeys_deadlines(self):
+        for wall, silent, reason in ((0.5, 3, "wall_deadline"), (3, 0.5, "silent_deadline")):
+            with self.subTest(reason=reason):
+                self.output = self.root / reason
+                self.plan["calls"] = [call(
+                    "check", "import os, time; os.close(1); os.close(2); time.sleep(10)",
+                    wall_seconds=wall, silent_seconds=silent, usage_units=1,
+                )]
+                report = self.invoke()
+                self.assert_stopped(report, "timeout", reason, 1)
+                self.assertEqual(report["attempts"][0]["reason"], reason)
+                self.assertEqual(report["allocated_usage_units"], 1)
 
     def test_wall_limit_preserves_partial_work_and_prevents_next_call(self):
         self.plan["calls"] = [
