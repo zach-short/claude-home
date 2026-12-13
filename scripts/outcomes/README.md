@@ -66,6 +66,10 @@ every optimization record.
 | `target_attained`, `bound_proven` | Separate booleans for stretch target attainment and proof of a bound. |
 | `stop_reason` | `target_met`, `budget`, `bound`, `no_improvement`, `completed`, `blocked`, or `failed`. |
 
+The ledger rejects `target_met` when the reported gap is positive or the verified result
+misses the target. This check applies even when `target_attained` is null. Totals keep
+that flag unknown.
+
 For a verified improvement that meets acceptance and stops at the budget below its target,
 set `accepted` to true, `target_attained` to false, and `stop_reason` to `budget`.
 Record `bound_proven` as false if the work produced no proof.

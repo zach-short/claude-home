@@ -80,8 +80,8 @@ class OutcomeCLI(unittest.TestCase):
         self.assertEqual(totals["by_engine_model"][0]["engine"], "claude")
         self.assertEqual(totals["by_engine_model"][1]["rows"], 1)
 
-    def test_budget_stop_with_accepted_improvement_and_no_bound(self):
-        record = {
+    def optimization_record(self):
+        return {
             **self.sample, "mode": "optimize", "accepted": True,
             "optimization": {
                 "metric": "wall time", "unit": "seconds", "direction": "lower",
@@ -92,6 +92,9 @@ class OutcomeCLI(unittest.TestCase):
                 "stop_reason": "budget", "bound_proven": False,
             },
         }
+
+    def test_budget_stop_with_accepted_improvement_and_no_bound(self):
+        record = self.optimization_record()
         for stop_reason in ("target_met", "bound"):
             with self.subTest(stop_reason=stop_reason):
                 invalid = {**record["optimization"], "stop_reason": stop_reason}
@@ -103,6 +106,38 @@ class OutcomeCLI(unittest.TestCase):
         self.assertEqual(totals["optimization"]["target_attained"]["no"], 1)
         self.assertEqual(totals["optimization"]["bound_proven"]["no"], 1)
         self.assertEqual(totals["optimization"]["stop_reasons"]["budget"], 1)
+
+    def test_target_met_cannot_hide_a_miss_with_an_unknown_flag(self):
+        record = self.optimization_record()
+        for index, (direction, result, gap) in enumerate((
+            ("lower", 70, 20), ("higher", 30, 20),
+            ("lower", 70, None), ("higher", 30, None), ("lower", None, 20),
+        )):
+            with self.subTest(direction=direction, result=result, gap=gap):
+                record["row_id"] = f"miss/{index}"
+                record["optimization"].update(
+                    direction=direction, verified_result=result, remaining_gap=gap,
+                    target_attained=None, stop_reason="target_met",
+                )
+                rejected = self.append(record, succeeds=False)
+                self.assertIn("target_met", rejected.stderr)
+        self.assertFalse(self.ledger.exists())
+
+    def test_unknown_attainment_stays_unknown(self):
+        for index, (direction, result, gap, reason) in enumerate((
+            ("lower", 50, 0, "target_met"), ("higher", 60, None, "target_met"),
+            ("lower", 70, 20, "budget"), ("higher", None, None, "budget"),
+        )):
+            record = self.optimization_record()
+            record["row_id"] = f"unknown/{index}"
+            record["optimization"].update(
+                direction=direction, verified_result=result, remaining_gap=gap,
+                target_attained=None, stop_reason=reason,
+            )
+            self.append(record)
+        totals = json.loads(self.run_cli("totals").stdout)
+        self.assertEqual(totals["optimization"]["target_attained"]["unknown"], 4)
+        self.assertEqual(totals["optimization"]["stop_reasons"]["budget"], 2)
 
     def test_bad_input_cannot_change_ledger(self):
         self.append()

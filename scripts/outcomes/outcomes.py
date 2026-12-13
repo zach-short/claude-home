@@ -151,6 +151,7 @@ def validate_optimization(value):
         raise InvalidRecord("optimization.target_met conflicts with target_attained")
     if value["stop_reason"] == "bound" and value["bound_proven"] is False:
         raise InvalidRecord("optimization.bound conflicts with bound_proven")
+    gap = value["remaining_gap"]
     if value["target"] is not None and value["verified_result"] is not None:
         target, result = value["target"], value["verified_result"]
         gap = max(0, result - target if value["direction"] == "lower" else target - result)
@@ -158,6 +159,8 @@ def validate_optimization(value):
             raise InvalidRecord("optimization.target_attained disagrees with the verified result")
         if value["remaining_gap"] is not None and not math.isclose(value["remaining_gap"], gap):
             raise InvalidRecord("optimization.remaining_gap disagrees with the verified result")
+    if value["stop_reason"] == "target_met" and gap is not None and gap > 0:
+        raise InvalidRecord("optimization.target_met conflicts with a positive gap")
 
 
 def validate(record):
