@@ -36,8 +36,8 @@ on Stop and the prose check on Write and Edit).
 
 `rules/` is loaded into every session, so each file there is short. A rule that needs a long
 text keeps the lines that always apply and points to the full text in `reference/`, which a
-session reads only when the work needs it. `reference/wk.md` and `reference/writing-style.md`
-are the two full texts today.
+session reads only when the work needs it. See [worktrees](reference/wk.md),
+[writing style](reference/writing-style.md) and [website and app design](reference/product-design.md).
 
 `personal-config` writes some of these files: `rules/commits.md`, `rules/model-routing.md`,
 `rules/docs-lookup.md`, `rules/language-style.md`, the workflow skills and
