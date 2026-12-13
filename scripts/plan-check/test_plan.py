@@ -4,8 +4,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from plan_check import plan
+from plan_check import parse_board, plan, verify_folded
 
 HERE = Path(__file__).resolve().parent
 HEADER = "| # | Task | Status | Model | Lane | Waits on | Files it owns |\n"
@@ -74,6 +75,36 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(result["blocked"]["a:2"], ["a:1"])
         self.assertEqual(result["board_held"], ["a:2"])
         self.assertIn("owner decision", result["start_holds"]["a:2"][0])
+
+    def test_folded_rejections(self):
+        commits = {}
+        text = HEADER + (
+            "| 1 | Test | COMMITTED, 2026-12-10, abcdef0 (other) | Default | L | - | - |\n"
+            "| 2 | Test | DONE, 2026-12-10 | Default | L | - | - |\n"
+            "| 3 | Test | COMMITTED, 2026-12-10, abcdef0 | Default | L | - | - |\n")
+        list(parse_board("a", "fixture", text, commits))
+        self.assertEqual(set(commits), {"a:3"})
+        for name in ("a:1", "a:2", "a:4", "b:3"):
+            with self.assertRaisesRegex(ValueError, "No committed archive proof"):
+                verify_folded(name, (self.path, commits), {})
+        with patch("plan_check.git", return_value=b""):
+            with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+                verify_folded("a:3", (self.path, commits), {})
+        with patch("plan_check.git", side_effect=[b"abcdef0" + b"1" * 33, b"commit",
+                                                  ValueError("Unreachable")]):
+            with self.assertRaisesRegex(ValueError, "Unreachable"):
+                verify_folded("a:3", (self.path, commits), {"before": "1" * 40})
+
+    def test_folded_scope(self):
+        self.board("a", ["4", "1", "1"])
+        self.config["archives"] = {"a": {}}
+        with patch("plan_check.archived_board", return_value=(self.path, {})):
+            with self.assertRaisesRegex(ValueError, "No committed archive proof for a:4"):
+                self.check()
+        self.config["archives"] = {"a": dict(checkout="wrong", revision="a" * 40,
+                                             before="b" * 40, board="PASSOFF.md")}
+        with self.assertRaisesRegex(ValueError, "Invalid pins"):
+            self.check()
 
     def test_cli(self):
         for verdict, code in [("clear", 0), ("held", 1), ("invalid", 2)]:

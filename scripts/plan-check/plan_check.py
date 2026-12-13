@@ -3,6 +3,8 @@
 import argparse
 import json
 import re
+import os
+import subprocess
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
@@ -26,9 +28,13 @@ def unique(pairs):
 
 
 def read_board(repo, path):
+    yield from parse_board(repo, path, path.read_text(encoding="utf-8"))
+
+
+def parse_board(repo, path, content, commits=None):
     found = False
     active = False
-    for line, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for line, raw in enumerate(content.splitlines(), 1):
         text = raw.strip()
         where = f"{path}:{line}"
         if not text.startswith("|"):
@@ -47,7 +53,10 @@ def read_board(repo, path):
         number, _, status, model, _, waits, _ = cells
         if status.startswith("`") and status.endswith("`"):
             status = status[1:-1]
-        if re.fullmatch(r"COMMITTED, \d{4}-\d\d-\d\d, [0-9a-f]{7,64}(?: \([^)]+\))?", status):
+        commit = re.fullmatch(r"COMMITTED, \d{4}-\d\d-\d\d, ([0-9a-f]{7,64})(?: \(([^)]+)\))?", status)
+        if commit:
+            if commits is not None and commit[2] in (None, repo):
+                commits[f"{repo}:{number}"] = (where, commit[1])
             status = "COMMITTED"
         elif re.fullmatch(r"DONE, [0-9]{4}-[0-9]{2}-[0-9]{2}", status):
             status = "DONE"
@@ -65,17 +74,66 @@ def read_board(repo, path):
     require(found, f"No board rows in {path}")
 
 
+def git(checkout, *args):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0")
+    result = subprocess.run(["git", "-C", checkout, *args], capture_output=True, env=env)
+    require(result.returncode == 0, f"Cannot verify Git evidence in {checkout} with {args}")
+    return result.stdout
+
+
+def archived_board(repo, spec, directory, active):
+    require(isinstance(spec, dict) and spec.keys() == {"checkout", "revision", "before", "board"}
+            and all(isinstance(v, str) and v for v in spec.values()), f"Invalid archive for {repo}")
+    checkout = (directory / spec["checkout"]).resolve()
+    before, revision, board = spec["before"], spec["revision"], spec["board"]
+    require(checkout.name == repo and board in ("PASSOFF.md", "passoff/README.md")
+            and before != revision and all(re.fullmatch("[0-9a-f]{40}", sha)
+                                           for sha in (before, revision)), f"Invalid pins for {repo}")
+    require(Path(git(checkout, "rev-parse", "--show-toplevel").decode().strip()) == checkout,
+            f"Wrong checkout for {repo}")
+    git(checkout, "merge-base", "--is-ancestor", before, revision)
+    require(git(checkout, "cat-file", "blob", f"{revision}:{board}") == active,
+            f"Active snapshot mismatch for {repo}")
+    source = f"{before}:{board}"
+    commits = {}
+    seen = set()
+    content = git(checkout, "cat-file", "blob", source).decode()
+    for name, _ in parse_board(repo, source, content, commits):
+        require(name not in seen, f"Duplicate archive row {name}")
+        seen.add(name)
+    return checkout, commits
+
+
+def verify_folded(name, archive, spec):
+    checkout, commits = archive
+    require(name in commits, f"No committed archive proof for {name}")
+    where, short = commits[name]
+    commit = git(checkout, "rev-parse", "--disambiguate=" + short).decode().strip()
+    require(re.fullmatch("[0-9a-f]{40}", commit) and commit.startswith(short)
+            and git(checkout, "cat-file", "-t", commit).strip() == b"commit",
+            f"Missing or ambiguous commit for {name}")
+    git(checkout, "merge-base", "--is-ancestor", commit, spec["before"])
+    return dict(source=where, commit=commit, revision=spec["revision"], dependents=[])
+
+
 def plan(path):
     config = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
-    fields = {"boards", "target", "aliases", "conditions", "holds"}
+    fields = {"boards", "target", "aliases", "conditions", "holds", "archives"}
     require(isinstance(config, dict) and config.keys() <= fields, "Invalid manifest fields")
     for name in fields - {"target"}:
         require(isinstance(config.setdefault(name, {}), dict), f"Invalid {name}")
     aliases = config["aliases"]
     rows = {}
+    archives = {}
+    require(config["archives"].keys() <= config["boards"].keys(), "Archive has no active board")
     for repo, file in config["boards"].items():
         require(re.fullmatch(REPO, repo) and isinstance(file, str), "Invalid board")
-        for name, row in read_board(repo, path.parent / file):
+        board = path.parent / file
+        content = board.read_bytes()
+        if repo in config["archives"]:
+            archives[repo] = archived_board(repo, config["archives"][repo], path.parent, content)
+        for name, row in parse_board(repo, board, content.decode()):
             require(name not in rows, f"Duplicate row {name}")
             rows[name] = row
     require(aliases.keys() <= rows.keys(), "Unknown alias source")
@@ -112,6 +170,7 @@ def plan(path):
                 and (phase == "start" or affected), f"Invalid scope for {label}")
         explicit[label] = set(affected)
 
+    folded = {}
     deps = {}
     for k, (where, _, _, waits) in rows.items():
         deps[k] = set()
@@ -131,9 +190,19 @@ def plan(path):
                 explicit[ref].add(k)
                 continue
             ref = aliases.get(ref, ref)
-            require(ref in rows, f"Unresolved dependency {ref} at {where}")
+            if ref not in rows:
+                repo = ref.split(":")[0]
+                require(repo in archives, f"Unresolved dependency {ref} at {where}")
+                if ref not in folded:
+                    folded[ref] = verify_folded(ref, archives[repo], config["archives"][repo])
+                folded[ref]["dependents"].append(k)
             require(ref not in deps[k], f"Repeated dependency {ref} at {where}")
             deps[k].add(ref)
+
+    for name, proof in folded.items():
+        deps[name] = set()
+        rows[name] = (proof["source"], "COMMITTED", "", "-")
+        done.add(name)
 
     for label, affected in explicit.items():
         require(affected, f"Unused condition {label}")
@@ -176,7 +245,7 @@ def plan(path):
     blockers = scope & (missing.keys() | reasons.keys())
     return dict(verdict="held" if blockers else "clear",
                 reason="Resolve objective blockers" if blockers else "No recorded objective holds",
-                target=target, objective_blockers=sorted(blockers), scope=sorted(scope),
+                target=target, folded=folded, objective_blockers=sorted(blockers), scope=sorted(scope),
                 assumption="One unit per unfinished row. Ignore resource and approval delays.",
                 critical_path=paths[target], board_held=sorted(held), complete=sorted(done),
                 uncommitted=sorted(k for k in rows if rows[k][1] == "DONE"),

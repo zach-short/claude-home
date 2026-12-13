@@ -88,3 +88,42 @@ sets of IDs with `expected.json` at each checkpoint. The test uses Kessik 50 as 
 sample objective downstream of home-server 106. It obtains edges from Markdown.
 The separate smoke check reads the December 13 snapshots pinned in `smoke.py`. It expects a refusal
 because Kessik references home-server 102 and that row is absent.
+
+## Verify folded prerequisites
+
+When a repository removes finished rows from its board, supply a local Git checkout
+and two full commit IDs under the optional `archives` field. The checkout directory
+name must match the board ID. For example, with the manifest in the directory
+that contains the home-server checkout, add this field to the manifest.
+
+```json
+{
+  "archives": {
+    "home-server": {
+      "checkout": "home-server",
+      "board": "passoff/README.md",
+      "before": "b6b60a8b37d72f7b0c2c0b277f5137b12b6252a4",
+      "revision": "11b6caf115b550937fe06237fb7ab460ff1686f5"
+    }
+  }
+}
+```
+
+The board file supplied under `boards` must match the Git blob at `revision` byte
+for byte. The same path at `before` supplies the pre-fold record. Choose the last
+board before the fold. C1 verifies ancestry and the board contents. It does not
+check intervening changes for a reopened task or inspect the code diff.
+
+C1 checks only missing prerequisites. Each needs a dated `COMMITTED` entry for the
+same repository and an unambiguous commit reachable from the earlier revision.
+The earlier revision must be an ancestor of the later revision. A verified row
+ends that dependency branch. C1 reports its full commit, source line, revision
+and dependent IDs under `folded`. The active board keeps precedence for every
+row it contains. This option reads local Git objects and disables lazy fetching.
+
+The second pass in `smoke.py` uses this evidence to resolve 28 waits on 14 rows.
+Kessik 90 still waits for Kessik 67. Its objective includes home-server 173, held
+for the signed P5 start. The test treats the gate command on 107 and the owner
+installation step on 205 as pending. Home-server 205, 217 and 227 and Kessik 59, 60
+and 80 have dated `DONE` records. None of these records proves a commit.
+The last check changes a temporary board copy and requires rejection.
