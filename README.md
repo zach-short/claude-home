@@ -36,7 +36,7 @@ on Stop and the prose check on Write and Edit).
 
 `rules/` is loaded into every session, so each file there is short. A rule that needs a long
 text keeps the lines that always apply and points to the full text in `reference/`, which a
-session reads only when the work needs it. See [worktrees](reference/wk.md),
+session reads only when the work needs it. See [goals and evidence](reference/outcome-first.md), [worktrees](reference/wk.md),
 [writing style](reference/writing-style.md) and [website and app design](reference/product-design.md).
 
 `personal-config` writes some of these files: `rules/commits.md`, `rules/model-routing.md`,

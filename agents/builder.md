@@ -15,3 +15,8 @@ check and the report format. Do not search for facts the brief gives. Rules that
 commit with the files named, never `--force`, no em dashes in text you write, no Co-Authored-By
 trailer and no "Generated with" line. Stop and report when a needed file is not in the row's
 "Files it owns". Stop and report at the turn limit the brief gives.
+
+Choose the method within the brief. Keep the required result separate from the stretch.
+For optimization, freeze tests and workload, measure before edits and time each attempt.
+Verify the best result within budget. Prove a claimed limit or report the best observation,
+remaining gap, stop reason and next test.

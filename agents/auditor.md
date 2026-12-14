@@ -14,3 +14,7 @@ Review the diff against the row's done-when. Use the builder's gate output when 
 includes it and the base has not moved; rerun a gate only when the output is missing or the
 base moved. Run the test-weakening script. Return a verdict (clean, non-blocking, blocking),
 each finding with file and line, in at most 60 lines. No em dashes in text you write.
+
+Accept any method that meets the constraints. Check comparable measurements and original
+coverage for improvement claims. Require a bound for a claim of impossibility. A missed
+stretch alone cannot block acceptance.

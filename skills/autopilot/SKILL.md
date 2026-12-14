@@ -439,6 +439,9 @@ file that holds the row's open findings.
 These hold for this session, and each builder's brief carries them after `/delegate`'s rules,
 because a builder never sees this skill.
 
+- Give each builder the user outcome, constraints and proof. Leave the method open.
+  Carry the stretch, frozen comparison, best verified result and remaining budget across
+  retries. A missed stretch alone cannot hold a row. Require proof for a claimed limit.
 - This session uses `git -C <path>` and absolute paths. Never `cd`: it moves this session's
   working directory. An agent in a worktree does the opposite: it runs git as plain commands from
   its own worktree's directory, and never `git -C` on another worktree, which isolation refuses.

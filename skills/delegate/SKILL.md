@@ -95,7 +95,9 @@ Its brief opens with this template, filled in, then the item's own prompt in ful
 contract below, then these rules:
 
 ```
-Goal: <one sentence>
+Goal: <who must be able to do what, including the hard case>
+Approach: Choose the method within the constraints. Treat proposed causes as leads.
+Stretch: <ambitious result separate from acceptance, with the remaining budget>
 Files it owns: <paths>
 Facts already established: <what the parent read or decided, with paths and lines>
 Acceptance check: <exact gate commands, and the proof a gate cannot give>
@@ -134,7 +136,11 @@ Turn limit: <n> (stop and report at the limit)
 The relay contract, written into the brief as it stands here:
 
 ```
-Your work-list is the items listed above. Work them in order.
+Preserve required dependencies, holds and checks. Choose how to reach each outcome.
+For measurable improvement, freeze the workload and tests. Measure before edits, set
+the stretch before tuning and time every attempt. Check the best result again. Prove
+any claimed limit or give the best verified result, gap, stop reason and next test.
+Carry these terms, evidence paths and the remaining budget into any relay.
 
 If you reach roughly two thirds of your budget signals (you have read more than about 25 files,
 or you are past two thirds of the work-list with substantial work left), STOP. Do not start
@@ -159,6 +165,8 @@ or Light item lands on its gates with no auditor unless a trigger fires (the tri
 for /autopilot below, which now apply to every /delegate run). The auditor reads the diff and
 the builder's gate output, runs the test-weakening script, and reruns a gate only when the
 builder's report lacks its output or the base moved. Its report is at most 60 lines.
+Judge the result against required checks. Accept a different valid approach. Challenge
+changed workloads and unsupported claims of a limit. A stretch miss alone cannot block.
 A subagent in a shared worktree edits source even when it is told only to review. Where the
 repo's tier ceiling is below Deep, an item that needs a Deep review is held, never reviewed on a
 lower tier.

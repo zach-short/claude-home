@@ -202,7 +202,7 @@ For Tier 2 and above, build the prompt from these components as the task require
 
 **I. Evaluation criteria and decision rules.** Criteria that let the agent compare consistently, drawn from: outcome quality, reliability, total cost and maintenance, time to first result, time to full adoption, complexity, security, reversibility, scalability, operational burden, compatibility, evidence quality, long-term optionality. Only the relevant ones. Weights and a comparison matrix when useful. No numerical scores that imply precision the evidence does not support; require the agent to explain its scoring assumptions.
 
-**J. Execution plan.** For implementation tasks, a sensible sequence: establish current state, identify requirements and constraints, investigate important uncertainties, develop and compare alternatives, select and justify, plan the work and dependencies, execute the approved scope, verify, report outcomes and risks and next steps. Adapt it; do not force every task through every phase. Where the user wants research or recommendations only, forbid proceeding to implementation without authorization.
+**J. Outcome and proof.** State the hard case, required result and separate ambitious target. Leave the method open unless the owner or a real constraint fixes it. Keep dependencies, approvals and checks explicit. For optimization, freeze tests and workload, measure the baseline before edits, set the target before tuning, time each attempt and recheck the result within budget. Require proof for any claimed limit or the best verified result, gap and next test. Keep research-only tasks separate from implementation.
 
 **K. Deliverables.** What the agent must produce, concretely. Not "a comprehensive report" but the report's contents, the decisions it resolves and the artifacts the user needs. Candidates: executive summary, findings with evidence, current-state analysis, comparison of alternatives, recommendation with rationale, implementation specification, risk register, validation plan, migration strategy, prioritized roadmap, open questions, go/no-go call. Only the relevant ones, each with what makes it useful and complete.
 
@@ -288,7 +288,7 @@ Before presenting the prompt, review the draft against these questions. Do not e
 3. Did I ask only questions worth asking?
 4. Are important assumptions explicit?
 5. Have I challenged the framing where useful?
-6. Are the investigation steps right for this task?
+6. Could the agent choose a different method that meets the goal and all required checks?
 7. Are credible alternatives considered?
 8. Does it say how important decisions should be made?
 9. Are the deliverables concrete and useful?

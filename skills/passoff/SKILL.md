@@ -8,9 +8,8 @@ disable-model-invocation: true
 
 # /passoff
 
-**The single highest-leverage artifact there is.** The next agent will not see this
-conversation, this reasoning, or this context. A prompt that assumes any of it produces a
-session that rediscovers what you already knew.
+Write for an agent that has no access to this conversation. Include the evidence it
+needs and leave it free to find a better solution.
 
 Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
 
@@ -37,16 +36,15 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
    one file away is a rule that does not arrive.
 4. **Why this exists**, in product terms. This is what lets the next agent make a hundred small
    judgment calls the prompt does not cover.
-5. **What is fixed.** *"Read these before changing anything; do not relitigate them."* The
-   verified facts with citations, the invariants, the house precedent to copy in place of a new
-   invention, the constraint that makes this smaller than it looks. This section is where this
-   session's reading is **banked** instead of re-paid.
-6. **Do these, in order.** Numbered, each carrying its reason and its constraint. A step that
-   says only what to do gets done differently than intended. **A step that an owner's call
-   decides comes after that call, and no step before it may ship the behaviour the call
-   decides.** No default stands in for the answer: where the call is "should X happen", the
-   steps before it build nothing that makes X happen for real users. Say where the work stops
-   until the answer comes.
+5. **What is fixed.** Cite verified facts, required behavior and owner decisions.
+   Label precedents and suspected causes as leads unless a rule makes them binding.
+6. **Outcome and proof.** State what a person must be able to do, the hardest real
+   case and the evidence required. Distinguish acceptance from a stretch goal. Leave
+   implementation open. Order only required dependencies, checks and owner decisions.
+   No dependent behavior may ship before the owner's answer. State where to hold.
+   For measurable improvement, include the budget, frozen tests and workload, baseline,
+   target and timing of every attempt. If unknown, measure first and set the target before
+   edits. Require proof of any claimed limit or the best verified result, gap and next test.
 7. **Ask before building.** The named decisions that are the owner's, each with what makes it a
    real question. Say explicitly that both are their calls, and that either answer may be no.
    Where a question must wait for the owner even in an unattended run, write **owner's call**
