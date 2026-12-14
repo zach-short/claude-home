@@ -50,18 +50,22 @@ You may delegate one check to a subagent with the model parameter set to claude-
    python3 -m bridge.usage_write --read-at <check-epoch> --unavailable
    ```
 
-   Report any write failure. Never let a failure suppress a required stop. On a
-   helper error, retain the last boundary, stop on a known fresh high reading,
-   and otherwise wait. Never resume after a helper error or failed publication.
+   Report any write failure. A previous reading can remain valid for 15 minutes.
+   Never let a failure suppress a required stop. If the helper fails, stop
+   on a known fresh high reading. Keep a pending future boundary or set
+   `held_until` to zero for that stop. Otherwise wait with the previous
+   record intact. Never resume after a helper error or failed publication.
    Keep the previous stop record if a resume cannot proceed.
 4. Follow exactly one action. Use no local time-of-day rule.
    - `stop`. Call `mcp__ccd_session_mgmt__list_sessions` with `limit: 50`.
      For each currently running session except this coordinator, call
-     `mcp__ccd_session_mgmt__stop_session`. Keep the IDs of successful stops.
+     `mcp__ccd_session_mgmt__stop_session`. Add successful stops to the
+     saved IDs. Keep earlier IDs across repeated stops.
      A single fresh window at 95 percent or higher requires this action.
    - `hold` or `watch`. Leave session states unchanged.
    - `resume`. Require a fresh sample at or after the recorded reset, both
-     windows below 95 percent and a new future reset date. Use
+     windows below 95 percent and a new future reset date. Call
+     `mcp__ccd_session_mgmt__list_sessions` again. Use
      `mcp__ccd_session_mgmt__send_message` once per session this guard stopped
      that is still stopped. Say the weekly limit reset, the session may resume,
      all sessions together may use up to 50 percent of the new week and they
@@ -75,4 +79,5 @@ You may delegate one check to a subagent with the model parameter set to claude-
 - Never change any session's permissions, settings, or CLAUDE.md.
 - Never send a stop message to a session that is not running.
 - Report each usage reading in one short line.
-- The session list changes. Always use step 2, not a saved list of IDs.
+- Refresh the session list before any action. The saved IDs only identify
+  sessions this guard stopped. An absent session has no confirmed state.
