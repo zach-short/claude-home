@@ -48,7 +48,7 @@ Keep raw samples, prompts, transcripts, customer data, and credentials in their 
 | `tokens_by_role` | Total tokens per role across attempts. Supported roles are `plan`, `build`, `check`, `review`, `decide`, `report`, and `fix`. Count a call in one role. Use an unknown for a role if its total is unavailable. |
 | `fix_rounds`, `checker_findings`, `owner_findings`, `owner_taste_findings`, `owner_repair_messages` | Nonnegative integer counts. Count the owner's visual and behavioral defects in `owner_findings`. |
 | `usage_before`, `usage_after` | A reading with an offset timestamp in `read_at` and a `windows` object that maps window names to usage percentages. A window with an unknown percentage can have a null value. |
-| `follow_ups` | An object with `day_7` and `day_30` entries. Each entry has optional nonnegative integer counts for `regressions` and `maintenance_items`. The follow-up command updates the supplied counts on the existing row. |
+| `follow_ups` | An object with `day_7` and `day_30` entries. Each entry has optional nonnegative integer counts for `regressions` and `maintenance_items`. The follow-up command fills missing or unknown counts on the existing row. |
 
 ## Optimization fields
 
@@ -77,9 +77,10 @@ Record `bound_proven` as false if the work produced no proof.
 ## Ledger and totals
 
 The writer serializes changes with a lock and replaces the ledger atomically. Keep the ledger
-and its adjacent `.lock` file together. Resubmitting an identical current record succeeds
-without adding a line. A conflicting record for the same row ID is an error. Malformed
-ledgers produce a nonzero exit from all commands.
+and its adjacent `.lock` file together. You can replay the original row after a follow-up
+without losing measurements. A measured count, including zero, cannot change on retry.
+If one count conflicts, the entire update fails. Use `follow-up` to fill any unknowns.
+Conflicting rows and malformed ledgers produce a nonzero exit.
 
 `totals` prints JSON for the ledger and for each engine and model pair. A numeric total contains
 the sum of known values, the number of known rows, and the number of unknown rows. Missing

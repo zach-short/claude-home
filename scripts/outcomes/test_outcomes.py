@@ -80,6 +80,42 @@ class OutcomeCLI(unittest.TestCase):
         self.assertEqual(totals["by_engine_model"][0]["engine"], "claude")
         self.assertEqual(totals["by_engine_model"][1]["rows"], 1)
 
+    def test_follow_up_only_fills_unknown_counts(self):
+        original = {**self.sample, "follow_ups": {
+            "day_7": {"regressions": 0, "maintenance_items": None}, "day_30": None,
+        }}
+        self.append(original)
+        before = self.ledger.read_bytes()
+        self.run_cli("follow-up", "example/1", "day_7", "--maintenance-items", "2",
+                     "--regressions", "1", succeeds=False)
+        self.assertEqual(self.ledger.read_bytes(), before)
+        self.run_cli("follow-up", "example/1", "day_7", "--regressions", "0",
+                     "--maintenance-items", "2")
+        self.run_cli("follow-up", "example/1", "day_30", "--maintenance-items", "4")
+        current = self.ledger.read_bytes()
+        self.append(original)
+        self.run_cli("follow-up", "example/1", "day_7", "--maintenance-items", "2")
+        self.run_cli("follow-up", "example/1", "day_30", "--maintenance-items", "0", succeeds=False)
+        self.run_cli("follow-up", "missing", "day_7", "--regressions", "1", succeeds=False)
+        self.assertEqual(self.ledger.read_bytes(), current)
+        totals = json.loads(self.run_cli("totals").stdout)
+        self.assertEqual(totals["rows"], 1)
+        counts = totals["follow_ups"]
+        self.assertEqual(counts["day_7"]["regressions"]["sum"], 0)
+        self.assertEqual(counts["day_7"]["maintenance_items"]["sum"], 2)
+        self.assertEqual(counts["day_30"]["maintenance_items"]["sum"], 4)
+        self.assertEqual(counts["day_30"]["regressions"]["unknown_rows"], 1)
+
+    def test_baseline_retry_cannot_change_outcome_or_counts(self):
+        self.append()
+        self.run_cli("follow-up", "example/1", "day_7", "--regressions", "1")
+        current = self.ledger.read_bytes()
+        self.append()
+        self.append({**self.sample, "accepted": True}, succeeds=False)
+        for values in ({"regressions": 2}, {"maintenance_items": 0}):
+            self.append({**self.sample, "follow_ups": {"day_7": values}}, succeeds=False)
+        self.assertEqual(self.ledger.read_bytes(), current)
+
     def optimization_record(self):
         return {
             **self.sample, "mode": "optimize", "accepted": True,

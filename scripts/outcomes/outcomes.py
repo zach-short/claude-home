@@ -277,12 +277,24 @@ def write_records(path, records):
             temporary.unlink(missing_ok=True)
 
 
+def matching_retry(existing, submitted):
+    # A replay can predate follow-ups. It must agree on every count it supplies.
+    current, retry = existing.copy(), submitted.copy()
+    known = current.pop("follow_ups", None) or {}
+    supplied = retry.pop("follow_ups", None) or {}
+    return current == retry and all(
+        (known.get(day) or {}).get(field) == value
+        for day, counts in supplied.items()
+        for field, value in (counts or {}).items() if value is not None
+    )
+
+
 def append_record(path, record):
     row_id = record["row_id"]
     with locked(path):
         records = read_records(path, allow_missing=True)
         if row_id in records:
-            if records[row_id] != record:
+            if not matching_retry(records[row_id], record):
                 raise InvalidRecord("row_id already has a different record")
             return
         records[row_id] = record
@@ -299,7 +311,13 @@ def update_follow_up(path, row_id, day, values):
             raise InvalidRecord("row_id is absent from the ledger")
         record = records[row_id]
         follow_ups = record["follow_ups"] = record.get("follow_ups") or {}
-        follow_ups[day] = {**(follow_ups.get(day) or {}), **values}
+        counts = follow_ups.get(day) or {}
+        for field, value in values.items():
+            if counts.get(field) is not None and counts[field] != value:
+                raise InvalidRecord(f"{day}.{field} already has a different count")
+        if all(counts.get(field) == value for field, value in values.items()):
+            return
+        follow_ups[day] = {**counts, **values}
         write_records(path, records)
 
 
@@ -403,7 +421,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     append = commands.add_parser("append", help="read one row object from standard input")
     append.add_argument("ledger", type=Path)
-    followup = commands.add_parser("follow-up", help="update the counts for one row and day")
+    followup = commands.add_parser("follow-up", help="fill unknown counts for one row and day")
     followup.add_argument("ledger", type=Path)
     followup.add_argument("row_id")
     followup.add_argument("day", choices=DAYS)
