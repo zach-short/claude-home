@@ -44,7 +44,10 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
    No dependent behavior may ship before the owner's answer. State where to hold.
    For measurable improvement, include the budget, frozen tests and workload, baseline,
    target and timing of every attempt. If unknown, measure first and set the target before
-   edits. Require proof of any claimed limit or the best verified result, gap and next test.
+   edits. Consider 10x or 100x where meaningful. Include the shared counter, deadline,
+   reserve and usage cap. Default to six candidates and stop after two without a gain
+   in succession. On a miss require one proof pass with independent review. Without a
+   confirmed bound, report "unproven", the gap and next test. Never restart automatically.
 7. **Ask before building.** The named decisions that are the owner's, each with what makes it a
    real question. Say explicitly that both are their calls, and that either answer may be no.
    Where a question must wait for the owner even in an unattended run, write **owner's call**

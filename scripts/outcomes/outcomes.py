@@ -4,6 +4,7 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -124,7 +125,7 @@ def validate_optimization(value):
         "evidence_path", "attempts", "tokens_by_role", "target_attained", "bound_proven",
         "stop_reason", *OPTIMIZATION_NUMBERS,
     )
-    object_fields(value, "optimization", fields, fields)
+    object_fields(value, "optimization", (*fields, "proof_sha256"), fields)
     for field in ("metric", "unit"):
         label(value[field], f"optimization.{field}")
     choice(value["direction"], "optimization.direction", ("lower", "higher"))
@@ -149,8 +150,16 @@ def validate_optimization(value):
     ))
     if value["stop_reason"] == "target_met" and value["target_attained"] is False:
         raise InvalidRecord("optimization.target_met conflicts with target_attained")
-    if value["stop_reason"] == "bound" and value["bound_proven"] is False:
+    if value["stop_reason"] == "bound" and value["bound_proven"] is not True:
         raise InvalidRecord("optimization.bound conflicts with bound_proven")
+    if value["bound_proven"] is True:
+        label(value.get("proof_sha256"), "optimization.proof_sha256", r"[0-9a-f]{64}")
+        if any(value[k] is None for k in ("baseline", "target", "verified_result",
+                                          "evidence_path", "baseline_revision",
+                                          "candidate_revision")):
+            raise InvalidRecord("bound requires revisions, measurements and evidence")
+    elif "proof_sha256" in value:
+        raise InvalidRecord("proof digest without a bound")
     gap = value["remaining_gap"]
     if value["target"] is not None and value["verified_result"] is not None:
         target, result = value["target"], value["verified_result"]
@@ -289,8 +298,56 @@ def matching_retry(existing, submitted):
     )
 
 
+def verify_bound(path, record):
+    """Check a reviewed proof packet. The reviewer must verify the premises."""
+    opt = record.get("optimization")
+    if not opt or opt["bound_proven"] is not True:
+        return
+    try:
+        packet = (path.parent / opt["evidence_path"]).resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise InvalidRecord("missing private bound evidence") from error
+    if path.parent not in packet.parents or not packet.is_file():
+        raise InvalidRecord("missing private bound evidence")
+    raw = packet.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != opt["proof_sha256"]:
+        raise InvalidRecord("bound evidence changed")
+    proof = parse_json(raw)
+    keys = ("row_id", "measurement", "claim", "bound", "scope", "constraint", "derivation",
+            "challenge", "reproduction", "author", "reviewer", "review", "verdict")
+    object_fields(proof, "bound evidence", keys, keys)
+    for field in keys:
+        if field not in ("measurement", "bound"):
+            if not isinstance(proof[field], str) or not proof[field].strip():
+                raise InvalidRecord(f"missing bound evidence: {field}")
+    if (proof["author"].strip().casefold() == proof["reviewer"].strip().casefold()
+            or proof["verdict"] != "confirmed"):
+        raise InvalidRecord("bound lacks independent confirmation")
+    expected = {key: opt[key] for key in ("metric", "unit", "direction", "baseline_revision",
+                                        "candidate_revision", "baseline", "target", "verified_result")}
+    measurement = object_fields(proof["measurement"], "measurement", expected, expected)
+    for name in ("baseline", "target", "verified_result"):
+        number(measurement[name], name, signed=True)
+    if proof["row_id"] != record["row_id"] or measurement != expected:
+        raise InvalidRecord("bound evidence does not match the row")
+    bound = proof["bound"]
+    number(bound, "bound", signed=True)
+    if bound is None:
+        raise InvalidRecord("missing numeric bound")
+    sign = 1 if opt["direction"] == "lower" else -1
+    if any(sign * bound > sign * opt[k] for k in ("baseline", "verified_result")):
+        raise InvalidRecord("a measured result contradicts the bound")
+    choice(proof["claim"], "claim", ("target_excluded", "optimum"))
+    if proof["claim"] == "optimum":
+        if bound != opt["verified_result"]:
+            raise InvalidRecord("best result does not attain the claimed optimum")
+    elif sign * bound <= sign * opt["target"]:
+        raise InvalidRecord("bound does not exclude the target")
+
+
 def append_record(path, record):
     row_id = record["row_id"]
+    verify_bound(path, record)
     with locked(path):
         records = read_records(path, allow_missing=True)
         if row_id in records:

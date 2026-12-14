@@ -22,6 +22,8 @@ file you need before you ask him.
 
 - Apply `~/.claude/rules/outcome-first.md` to your own work and every agent brief. Give fresh
   workers the outcome, constraints and proof requirements inline. Leave the method open.
+  For optimization, pass the shared counter, deadline and stop rules to every worker.
+  Require independent evidence for a claimed limit. Never relaunch to chase an unproven bound.
 - Chat replies to Zach use ASD-STE100 Simplified Technical English (`rules/language-style.md`).
   Files use `rules/writing-style.md` and `reference/writing-style.md`. In Claude Code a hook checks
   the file rules. In Codex nothing checks them, so check your own files: no em dashes, no

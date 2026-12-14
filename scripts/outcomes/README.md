@@ -94,3 +94,28 @@ Run the tests from the repository root.
 ```sh
 python3 -m unittest discover -s scripts/outcomes -v
 ```
+
+## Reviewed bounds
+
+A plateau, a timeout or an unavailable reviewer leaves `bound_proven` false.
+A stop with reason `bound` requires true. For true, put the SHA-256 digest of the
+reviewed JSON file in `optimization.proof_sha256`. Set `optimization.evidence_path`
+to its location relative to the private ledger directory. Keep the evidence there.
+
+The packet contains the following fields. See [working examples](test_bounds.py).
+
+- `row_id` and `measurement` identify the trial. Copy `metric`, `unit`, `direction`,
+  `baseline_revision`, `candidate_revision`, `baseline`, `target` and `verified_result`
+  into the measurement object. Supply all values.
+- `scope`, `constraint`, `derivation`, `challenge` and `reproduction` give the domain,
+  source of the constraint, calculation, attempted counterexample and replay details.
+- `bound` is a number in the same units. Use `claim` of `target_excluded` only when the
+  bound strictly rules out the target. Use `optimum` only when a feasible result attains
+  the bound. Neither measurement may contradict it.
+- `author` and `reviewer` identify different participants. Record the independent
+  check in `review`. The reviewer must return a `verdict` of `confirmed`.
+
+The writer checks file contents and digest at submission. Totals summarize the stored
+decision. They do not recheck external files. The coordinator must verify identities,
+evidence and reasoning before submission. The writer checks consistency and cannot
+authenticate a reviewer or establish that a physical assumption is true.

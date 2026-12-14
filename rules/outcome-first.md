@@ -7,15 +7,22 @@ real dependencies, safety, explicit instructions or required checks. This applie
 an older template asks for numbered steps. Preserve approvals, scope, privacy and budgets.
 Keep frozen experiments on their assigned instructions and scoring.
 
-Aim well beyond the obvious first answer. Separate required acceptance from an ambitious
-stretch goal. For design or writing, name a demanding real use case and judge the result
-against it. Keep simple tasks brief. Never invent a score or widen the task.
+Aim beyond the first workable result. Keep acceptance separate from a stretch. For a
+measurable improvement, consider 10x and test whether 100x would change the outcome.
+Keep owner targets. Choose a meaningful target after the baseline and before tuning.
+For design or prose, use a demanding real task. Never invent a score or widen scope.
 
-For measurable improvement, freeze the tests and workload. Measure the baseline before
-edits. Set the stretch target before tuning. Time every attempt and compare like with like.
-If short, test a different explanation while budget permits. To claim a floor or ceiling,
-prove the bound under the stated constraints. Otherwise report the best verified result,
-gap, stop reason and next test. Reserve time for checks. Stop at the cap.
+Freeze tests, workload and scoring. Time the baseline and every attempt. Verify the
+best result under the same conditions. On a miss, make one bounded attempt to derive
+and challenge a floor or ceiling. An independent check must confirm the premises and
+calculation. Otherwise say "unproven" and give the gap, stop reason and next test.
+A bound that rules out a target need not prove the best result is optimal.
 
-Carry these terms into fresh briefs, including those for workers without global rules.
+Before optional tuning, set a deadline, usage cap and verification reserve. Share one
+budget across retries and workers. Default to six candidates at most. Stop earlier at
+the target, two consecutive attempts without verified gain, a hold or the reserve.
+Allow one final proof review. Never restart a stopped search automatically. Preserve
+required work and checks. Carry these limits and evidence into fresh briefs.
+
 For optimization or a disputed limit, read `~/.claude/reference/outcome-first.md`.
+Use its local counter for repeated searches. No proof or tool is needed for routine tasks.

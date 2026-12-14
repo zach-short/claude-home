@@ -18,5 +18,7 @@ trailer and no "Generated with" line. Stop and report when a needed file is not 
 
 Choose the method within the brief. Keep the required result separate from the stretch.
 For optimization, freeze tests and workload, measure before edits and time each attempt.
-Verify the best result within budget. Prove a claimed limit or report the best observation,
-remaining gap, stop reason and next test.
+Use the shared counter. Stop optional work after two consecutive attempts without gain
+or at the reserve or cap. Verify the best result. On a miss submit one bound, derivation
+and counterexample test for independent review. Without confirmation give the best
+observation, remaining gap, stop reason and next test. Never reset the budget.

@@ -96,3 +96,37 @@ deadline. Output size is limited by available disk space.
 
 Run `python3 -B test_run_limits.py` in this directory. The tests use local Python processes
 and temporary files.
+
+## Optional search
+
+For repeated optimization, use one private SQLite file per objective. Keep its path
+with the task across sessions. The coordinator sets a finite duration, reserve and
+attempt limit before tuning. Use the actual remaining budget. The example allows
+30 minutes including 10 for verification. Six candidates is the default ceiling.
+
+```sh
+counter=~/Developer/zach-short/claude-home/scripts/run-limits/search_budget.py
+db=/path/to/private/run/search.db
+python3 -B "$counter" "$db" init --seconds 1800 --reserve 600 --attempts 6
+python3 -B "$counter" "$db" reserve
+python3 -B "$counter" "$db" finish 1 flat
+python3 -B "$counter" "$db" status
+python3 -B "$counter" "$db" review
+```
+
+Run each command when its event occurs. Only a successful `reserve` returning
+`reserved` permits another trial. Use `charged` as its ID. Record `gain` for a
+verified improvement, `flat` for no verified gain, `met` for verified success or
+`stop` to end the search. Finish only the pending ID. After a crash check whether
+the worker finished. Retain its charge. If the effect is uncertain, hold the work.
+Never replace the database on a refusal. Missing or invalid output means stop.
+
+After two consecutive flat results, a stop, success, the cap or the reserve, no
+more trials can start. One successful `review` returns `review_reserved` and closes
+the search before the final proof review. No pending trial may remain. It cannot
+run after the deadline. Both times in the output are Unix seconds. Check usage
+separately. Reserve the time and authorization for checks before starting anything.
+
+This counter controls admission. It cannot cancel a running process or enforce
+provider usage. Use the existing command deadlines and usage controls as well.
+The task owner controls the ledger path and the evidence for a reported gain.

@@ -16,5 +16,7 @@ base moved. Run the test-weakening script. Return a verdict (clean, non-blocking
 each finding with file and line, in at most 60 lines. No em dashes in text you write.
 
 Accept any method that meets the constraints. Check comparable measurements and original
-coverage for improvement claims. Require a bound for a claim of impossibility. A missed
-stretch alone cannot block acceptance.
+coverage for improvement claims. Reproduce the claimed bound and challenge the premises
+once. Check direction, strict target exclusion and whether the result attains the bound.
+Reject unsupported claims as unproven. Never request another search just to prove a limit.
+A missed stretch alone cannot block acceptance.

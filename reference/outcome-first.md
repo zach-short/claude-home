@@ -23,9 +23,10 @@ or do and whether the source supports it.
 
 ## Measure an improvement
 
-- Use the owner's target as given. If none exists, measure first and choose a stretch
-  that would change the user experience or cost. State why it matters. Keep it separate
-  from the required minimum. Record what counts before changing the product.
+- Keep the owner's target. Otherwise measure first. Consider reducing the limiting cost
+  tenfold or a rare failure a hundredfold. Pick the ambitious result that matters most.
+  Explain the choice. Use an absolute target when a ratio has a zero baseline, hides
+  a small sample or exceeds a known maximum. Keep required checks separate.
 - Fix the starting revision, metric, units, inputs, environment, timing boundary, warm-up,
   repeats and statistic. Keep tests, expected results, coverage and scoring unchanged.
   Add new checks separately. If the comparison is flawed, disclose it and establish a
@@ -37,15 +38,56 @@ or do and whether the source supports it.
   approach when time permits. Protect the verification budget. Keep the best verified
   version, including the original if necessary. A relay cannot reset the budget.
 
+## Stop the search
+
+Apply these limits to extra optimization, including a study of a limit. Keep the
+original deadline, attempt budget, usage limit and verification reserve if stricter.
+If unspecified, choose a finite time box and usage allowance within existing authority
+before starting. Keep time for the final replay, proof and required checks. Unknown
+capacity cannot authorize extra calls. Do the required work even if a stretch is missed.
+
+Use one private ledger for the objective across engines, metrics, retries and handoffs.
+The coordinator reserves each candidate before work starts. A distinct proposed change
+or experiment counts once. The repetitions fixed for its measurement count together.
+An interruption still costs an attempt. Do not split a search to gain more attempts.
+Keep a short record of each hypothesis, timing, result and evidence path.
+
+On this Mac use `~/Developer/zach-short/claude-home/scripts/run-limits/search_budget.py`.
+Read the [counter instructions](../scripts/run-limits/README.md#optional-search) for commands.
+Where unavailable, record the same limits in the shared task record. Use one coordinator.
+If the record cannot be recovered, stop optional trials. Never infer unused budget.
+
+Stop on the first applicable condition. The candidate meets the stretch, the next trial
+cannot fit, the usage cap or reserve starts, the work is held, or the trial cap is reached.
+Default to six candidates total. After one attempt without a verified gain, change the
+hypothesis. After two in succession stop tuning. A noisy result, failure or interrupted
+candidate counts as no gain. These are search limits, never evidence of impossibility.
+For a blocked dependency, continue unrelated approved work.
+
 ## Test a claim of a limit
 
-A limit needs a constraint that applies to every allowed method. Show the derivation,
-assumptions and units. Try to disprove it. For example, a mandatory wait of 40 ms inside
-the timed interval rules out a 30 ms result if every valid run must wait the full time.
-It does not prove that a 65 ms run is optimal. Show the remaining 25 ms. If the wait can
-overlap other work, do not add the overlapping durations.
+On any missed target, use the reserve for one proof pass, including one independent
+review. If time or evidence is missing, mark the claim unproven immediately. A rejected
+proof ends the pass. No automatic retry, new worker or reset. A later investigation
+needs new evidence or changed constraints and a fresh authorized budget.
 
-A profiler, a hardware estimate, a few failed attempts or an exhausted budget alone
-cannot prove a floor. Report the best verified observation, the gap, what stopped the
-work and the next test. Reviewers must return unsupported claims for correction.
-A missed stretch alone never fails work that meets all required checks.
+1. State what must hold for every allowed solution. Cite the source, metric, units,
+   workload and scope. Derive the inequality. Account for overlap, measurement error
+   and uncertainty. A model of one machine cannot establish a limit on another.
+2. Try to break the argument with a different valid method. Supply reproducible inputs,
+   result and counterexample search. Have a separate authorized checker reproduce the
+   calculation and challenge each premise. If unavailable, mark the claim unproven.
+3. For smaller-is-better, a proven lower bound strictly above the target excludes it.
+   For larger-is-better, an upper bound strictly below the target excludes it. Equality
+   leaves the target possible. An exact optimum needs a valid result attaining the bound.
+   An uncertainty interval only supports a claim as strong as its conservative endpoint.
+
+A mandatory 40 ms wait inside every valid run rules out 30 ms. A measured 65 ms run
+still leaves 25 ms unexplained. For throughput, a hard capacity of 600 units per second
+and a mandatory 3 units per item allow at most 200 items per second. A verified 180
+does not prove 180 is the ceiling. Either proof fails if a valid method escapes its premise.
+
+Report the required checks, best verified result, target and gap, bound and its scope
+or "unproven", stop reason and next test. Keep raw evidence private. Use the
+[reviewed proof format](../scripts/outcomes/README.md#reviewed-bounds) for Kessik B6.
+Missing a stretch alone cannot block acceptance. Missing required evidence still can.

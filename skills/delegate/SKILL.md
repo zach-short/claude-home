@@ -138,9 +138,12 @@ The relay contract, written into the brief as it stands here:
 ```
 Preserve required dependencies, holds and checks. Choose how to reach each outcome.
 For measurable improvement, freeze the workload and tests. Measure before edits, set
-the stretch before tuning and time every attempt. Check the best result again. Prove
-any claimed limit or give the best verified result, gap, stop reason and next test.
-Carry these terms, evidence paths and the remaining budget into any relay.
+the stretch before tuning and time every attempt. Consider 10x or 100x when meaningful.
+Use one coordinator and counter across relays. Stop at the target, deadline, reserve,
+usage cap, two consecutive misses without gain or the attempt cap (default six).
+Recheck the best result. On a miss make one proof pass with independent review.
+Report an unsupported bound as unproven. Include the gap, stop reason and next test.
+Carry the counter, limits and evidence into any relay. Never reset or retry a closed search.
 
 If you reach roughly two thirds of your budget signals (you have read more than about 25 files,
 or you are past two thirds of the work-list with substantial work left), STOP. Do not start
