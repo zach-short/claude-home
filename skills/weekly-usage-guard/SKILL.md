@@ -17,22 +17,58 @@ You may delegate one check to a subagent with the model parameter set to claude-
 ## Inputs
 
 - Threshold: 95 percent of the weekly limit. Either "Weekly · all models" or "Weekly · Fable" counts.
-- Resume time: 3:01 AM Eastern, the weekly reset.
 - Share after reset: up to 50 percent of next week's limit, collectively, for all sessions.
+- Use the provider's dated weekly reset. If the windows have different resets, use the later
+  one. An ambiguous date or a clock time without a date is unknown.
 
 ## Steps
 
-1. Call `mcp__ccd_session_mgmt__get_usage`. Note both weekly percentages and the reset time.
-2. Call `mcp__ccd_session_mgmt__list_sessions` with `limit: 50`. Keep the rows where `isRunning` is true. Do not stop the coordinating session itself.
-3. If either weekly window is at 95 percent or higher:
-   - Call `mcp__ccd_session_mgmt__stop_session` on every running session from step 2.
-   - Schedule a wakeup for 3:01 AM Eastern at the weekly reset.
-4. If both weekly windows are below 95 percent and the time is before 3:01 AM Eastern:
-   - Schedule another check in 180 seconds.
-5. If the time is 3:01 AM Eastern or later:
-   - Send each stopped session a message with `mcp__ccd_session_mgmt__send_message`.
-   - The message says the weekly limit reset. It says the session may resume. It says the session may use up to 50 percent of next week's limit collectively, and must stop at 95 percent.
-   - End the guard.
+1. Record Unix seconds with `date +%s` immediately before calling
+   `mcp__ccd_session_mgmt__get_usage`. Request a fresh reading. Record the original
+   measurement time, or use the time just before the call if the fresh result has no
+   timestamp. Never reuse a cached sample. Use null for each missing or invalid value.
+2. Run `python3 -IB schedule.py` in this skill's directory with one JSON object on stdin.
+   Supply `now` (current Unix seconds), `read_at`, `weekly_all`, `weekly_fable`,
+   `reset_at` and the previous `held_until`. Use Unix seconds for dates and percentages
+   used from 0 to 100. Start with `held_until` null for a new watch. Zero means a stop
+   with an unknown reset date. Keep the returned boundary and the IDs this guard
+   actually stopped for the next check. If that record is lost, report the gap.
+   Never infer permission to resume a session from an empty record.
+3. On the mini only, run the writer from `~/Services/home-bridge`. For a fresh,
+   complete pair, pass the original measurement time and both measured percentages,
+   including values at or above 95. Replace the arguments below with numbers.
+
+   ```sh
+   python3 -m bridge.usage_write --read-at <epoch> --weekly-all <percent> --weekly-fable <percent>
+   ```
+
+   If either value is missing, the sample is outside the last 180 seconds, the helper
+   fails or its action is `hold`, record an unavailable check instead. Use the time
+   of this check. This command writes no measured percentages.
+
+   ```sh
+   python3 -m bridge.usage_write --read-at <check-epoch> --unavailable
+   ```
+
+   Report any write failure. Never let a failure suppress a required stop. On a
+   helper error, retain the last boundary, stop on a known fresh high reading,
+   and otherwise wait. Never resume after a helper error or failed publication.
+   Keep the previous stop record if a resume cannot proceed.
+4. Follow exactly one action. Use no local time-of-day rule.
+   - `stop`. Call `mcp__ccd_session_mgmt__list_sessions` with `limit: 50`.
+     For each currently running session except this coordinator, call
+     `mcp__ccd_session_mgmt__stop_session`. Keep the IDs of successful stops.
+     A single fresh window at 95 percent or higher requires this action.
+   - `hold` or `watch`. Leave session states unchanged.
+   - `resume`. Require a fresh sample at or after the recorded reset, both
+     windows below 95 percent and a new future reset date. Use
+     `mcp__ccd_session_mgmt__send_message` once per session this guard stopped
+     that is still stopped. Say the weekly limit reset, the session may resume,
+     all sessions together may use up to 50 percent of the new week and they
+     must stop at 95 percent. Record each result. Report uncertain delivery
+     without repeating a message.
+5. Schedule the next check in 180 seconds, including after a missing reading,
+   error, stop or reset. If scheduling fails, report that monitoring has stopped.
 
 ## Rules
 
