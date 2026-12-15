@@ -1,6 +1,7 @@
 ---
 name: autopilot
-description: Run the board unattended: each open row goes to its model in a worktree, is reviewed, and is reported back. Stops when the board is done or the budget you set is spent.
+description: Run eligible board rows unattended in separate worktrees with assigned models, effort and review. Stop when the board is done or the budget is spent.
+effort: medium
 disable-model-invocation: true
 ---
 
@@ -17,6 +18,17 @@ until the board is done or a cap is reached, then a rundown. Every row still get
 own worktree and an auditor. Only this session writes the board and the ledger
 (`HANDOFF.md`). Where the repo has a lane file, the person can choose to run `/audit` first:
 its rows join the board, and the run builds the ones it can.
+
+## Coordinator and workers
+
+The coordinator uses medium on the skill turn. Later wakes use the session setting.
+If the session differs, mention `/effort medium` once in the opening round. Preserve
+the owner's choice. Never change global settings.
+
+Apply the Agent effort table in `/delegate` to every launch. Pass both `model` and
+`effort` to the Agent tool, even for scope, split rows, integration, audit lanes,
+deciders and relays. Select effort per assignment, never for a batch. On wake,
+keep the recorded assignments for agents already running. Preserve budget limits.
 
 ## The defaults
 
@@ -186,14 +198,14 @@ Make `docs/incomplete/autopilot-<YYYY-MM-DD>/`. Where a folder for that date exi
 the next free number. `STATE.md` in it has these sections:
 
 - **Run**: the start time, the folder, a sentinel phrase for `personal-config context`, and the
-  timer and usage tool found.
+  timer and usage tool found. Include the coordinator effort and any known override.
 - **Caps**: each cap, as answered.
-- **Audit**: "not run", or the audit folder, and one line for each lane: the step, the agent ids,
-  and whether the step is done or in progress.
+- **Audit**: "not run", or the audit folder, and one line for each lane: the step, each agent ID
+  with model and requested effort, and whether the step is done or in progress.
 - **Standing orders**: the lifted rows, the load-bearing rows, the rows left out, and the answers
   to the row questions.
-- **Rows**: one line for each row: number, tier, status, agent ids, worktree path, branch, patch
-  path, relay passes, review rounds, verdict.
+- **Rows**: one line for each row: number, tier, status, each agent ID with model and requested
+  effort, worktree path, branch, patch path, relay passes, review rounds, verdict.
   A row a run scoped (section 5) adds "scoped: <path>" to its line.
 - **Waits elsewhere**: one line for each row whose "Waits on" names another board: the row,
   the board's path, the item, and whether the wait was met on the last wake.
@@ -405,8 +417,8 @@ file that holds the row's open findings.
    7. **Decisions taken for the owner**, each with its reversal and its decider, followed by the
       decisions still waiting, under **Decisions waiting for the owner**, copy variants among
       them.
-   8. **Budget**: the usage readings or "not measured", agents by model, hours, this session's
-      peak context, and the owner's attention from **Owner**: the messages counted, the questions
+   8. **Budget**: the usage readings or "not measured", agents by model and requested effort,
+      hours, this session's peak context, and the owner's attention from **Owner**: the messages counted, the questions
       answered with the minutes from each question to its answer and their sum, and the message
       count and the minutes' sum each divided by the rows this run marked `DONE` or `COMMITTED`, a row and its
       sub-rows counting as one, as against a cap on rows, or "no row done". Then this sentence,

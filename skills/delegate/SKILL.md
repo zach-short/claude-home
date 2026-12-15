@@ -1,5 +1,6 @@
 ---
 name: delegate
+effort: medium
 description: Build one ratified board row or planned phase with a builder subagent and a separate auditor, each in its own worktree on the right model, then sign it off. Use when a row has cleared its gate and you want it built, reviewed and recorded without opening a new session.
 ---
 
@@ -24,6 +25,32 @@ parallel sessions and closing work. It replaces none of them.
 Pass the Agent tool's `model` parameter the family each name belongs to, as that parameter lists
 its values. Where a name maps to no family the tool lists, or a tier is `<unset>`, ask the owner
 before step 2, or, under `/autopilot`, hold the row. Never guess.
+
+## Agent effort
+
+Use this table for every new Agent call here and under `/autopilot`. Set `model` and
+`effort` on each call, including parallel calls. Use named or other non-fork agents.
+A sentence in a brief cannot set effort. Keep the assigned tier, review rules and caps.
+
+| Assignment | Agent effort |
+|---|---|
+| Light builder or scout doing a simple factual lookup | `low` |
+| Mechanical or Default builder, integration, scope or Default decision | `medium` |
+| Standard auditor, audit sweep, triage or verification | `medium` |
+| Deep builder, Deep decision or Deep review | `high` |
+
+An explicit owner or approved experiment assignment takes precedence. Otherwise use
+the role above, with Deep taking priority. Reserve low for simple work with an immediate
+check. Use medium when a lookup or check requires judgment. Use high for a difficult
+diagnosis or conflicting evidence that the assigned worker must resolve. Record the
+reason. A retry, long run or large diff alone never raises effort. Never select
+`xhigh` or `max` automatically.
+
+A fresh relay keeps its assignment. Choose a fresh reviewer's effort independently.
+A resumed agent keeps its launch effort, including during fixes and landing. Do not
+restart it to change effort or reset a budget. Record requested effort beside the model
+and flag any known override or unavailable control. If a required setting cannot be
+honored, hold only that assignment. Never claim an unobserved effective level.
 
 ## 0. Preconditions
 
@@ -73,7 +100,7 @@ that file.
 
 ## 2. Build, in a subagent
 
-Spawn the `builder` agent (`subagent_type: "builder"`) with `model` from the tiers above and
+Spawn the `builder` agent (`subagent_type: "builder"`) with the assigned `model`, `effort` and
 `isolation: "worktree"`. The `model` you pass overrides the profile's default. A worktree holds
 only the files git tracks, and an agent in one cannot run git on another worktree. So before you
 write the brief:
@@ -156,14 +183,14 @@ not see this conversation.
 ```
 
 Two shapes come back. **A finished report** goes to step 3. **A relayed pass-off** goes to a
-fresh subagent of the same model, with that prompt as its whole brief, plus the builder rule
-that renames the branch, with `<name>` as `row-<N>-build-pass<k>`. Count the passes: the
+fresh builder with the same `model` and `effort`, with that prompt as its whole brief, plus the
+builder rule that renames the branch, with `<name>` as `row-<N>-build-pass<k>`. Count the passes: the
 sign-off names them.
 
 ## 3. Audit, in a second subagent
 
-Spawn the `auditor` agent with its own `isolation: "worktree"`, never the builder's. Use the
-Default tier, or Deep for a Deep item and for an item the owner named load-bearing. A Mechanical
+Spawn the `auditor` agent with its own `model`, `effort` and `isolation: "worktree"`.
+Never share the builder's worktree. Use the Default tier, or Deep for a Deep item and for an item the owner named load-bearing. A Mechanical
 or Light item lands on its gates with no auditor unless a trigger fires (the triggers listed
 for /autopilot below, which now apply to every /delegate run). The auditor reads the diff and
 the builder's gate output, runs the test-weakening script, and reruns a gate only when the
@@ -222,7 +249,7 @@ worktree until the builder's branch is merged. Expect that.
 ## 4. Sign off
 
 - **Clean, or non-blocking findings.**
-  Write the record: the builder's and the auditor's models, the worktree, the branch, the
+  Write the record: each agent's model and requested effort, the worktree, the branch, the
   commit state (landed on <base> at <hash>, or held at the land step), the relay passes, the
   verdict, each finding as `open`, and a Deep lift as the person's call. Where the item's file
   is tracked, these lines go into the land message (step 6), and the builder commits them.
