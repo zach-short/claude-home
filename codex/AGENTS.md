@@ -39,8 +39,10 @@ file you need before you ask him.
   has no such hook, so you must do it yourself: in a repository that has
   `~/.wk/<repo>.slots.toml`, run each command that the slots file names through
   `wk run --slot <class> -- <command>`. In Kessik that is every `xcodebuild` and every script that
-  calls it, such as `UITests/walk.sh` (class `xcode`). If the output says
-  `wk run: waiting for a xcode place`, wait. Do not kill or retry the command.
+  calls it. Use `xcode` for simulator runs, including `UITests/walk.sh`. On machines that list
+  `xcode-phone` in `~/.wk/kessik.slots.toml`, use that class for `scripts/kessik phone` and
+  physical iPhone builds. Keep their build directories separate from simulator builds. Use
+  `xcode` for all other Xcode commands. When a slot is busy, wait. Do not kill or retry the command.
 - Rules that name a Claude-only tool (Agent, SendMessage, ScheduleWakeup, skills, the usage tool,
   MCP connectors): follow the intent with the tools Codex has. If the intent needs a tool you do
   not have, stop and say so.
