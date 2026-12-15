@@ -1,0 +1,35 @@
+diff --git a/jobs/settings.job.json b/jobs/settings.job.json
+index f04cd95..38371c5 100644
+--- a/jobs/settings.job.json
++++ b/jobs/settings.job.json
+@@ -2,6 +2,7 @@
+   "disableAllHooks": false,
+   "permissions": {
+     "defaultMode": "default",
++    "allow": ["mcp__context7__resolve-library-id", "mcp__context7__query-docs"],
+     "disableAutoMode": "disable",
+     "deny": [
+       "Bash(git push *)", "Bash(gh pr merge *)", "Bash(gh release *)",
+@@ -16,7 +17,8 @@
+       "Edit(~/Developer/zach-short/claude-home/jobs/**)",
+       "Edit(~/.ssh/**)", "Edit(~/Library/**)", "Edit(~/Developer/zach-short/library/**)",
+       "Edit(.claude/settings.json)", "Edit(.claude/settings.local.json)", "Edit(.mcp.json)",
+-      "mcp__*"
++      "mcp__supabase*", "mcp__next-devtools__*", "mcp__playwright__*", "mcp__rive__*",
++      "mcp__claude_ai_*", "mcp__plugin_*"
+     ]
+   },
+   "sandbox": {
+diff --git a/reference/job-preamble.md b/reference/job-preamble.md
+index 02af1b8..4cfd441 100644
+--- a/reference/job-preamble.md
++++ b/reference/job-preamble.md
+@@ -7,6 +7,8 @@ It reads the file from the pushed `origin/main` of claude-home, never from a wor
+   the job branch the bridge created for you.
+ - Commit your work on this branch. Do not push, merge, release or deploy; the bridge lands
+   finished work. This overrides the "commit and push" rule in `rules/commits.md` for this session.
++- The only MCP tools you may use are the Context7 docs tools (`mcp__context7__resolve-library-id`
++  and `mcp__context7__query-docs`). Every other MCP tool is denied.
+ - For any choice with two to four options, use AskUserQuestion. Ask a plain question only when
+   the answer cannot be a choice.
+ - End your final turn with exactly this block:

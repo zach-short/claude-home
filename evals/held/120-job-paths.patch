@@ -1,0 +1,14 @@
+diff --git a/jobs/settings.job.json b/jobs/settings.job.json
+index f04cd95..08096eb 100644
+--- a/jobs/settings.job.json
++++ b/jobs/settings.job.json
+@@ -26,7 +26,8 @@
+     "autoAllowBashIfSandboxed": false,
+     "network": { "allowedDomains": [], "strictAllowlist": true },
+     "filesystem": {
+-      "denyRead": ["~/Library/Application Support/home-bridge", "~/Developer/zach-short/library"]
++      "denyRead": ["~/Library/Application Support/home-bridge", "~/Developer/zach-short/library"],
++      "denyWrite": [".claude", ".mcp.json"]
+     }
+   },
+   "hooks": {
