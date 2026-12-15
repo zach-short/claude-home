@@ -12,6 +12,14 @@ measurable improvement, consider 10x and test whether 100x would change the outc
 Keep owner targets. Choose a meaningful target after the baseline and before tuning.
 For design or prose, use a demanding real task. Never invent a score or widen scope.
 
+Before claiming a benchmark proves success, check that it measures the user's
+outcome. Show that a plausible failure would score worse. Keep expected answers
+hidden from the system under test. If a shortcut can meet the target, stop tuning
+against that score. Keep the regression test and report only what it proves.
+Check the broader claim separately within the remaining scope and budget.
+If evidence is insufficient, mark it unproven. Include this rule in measurement
+and review briefs.
+
 Freeze tests, workload and scoring. Time the baseline and every attempt. Verify the
 best result under the same conditions. On a miss, make one bounded attempt to derive
 and challenge a floor or ceiling. An independent check must confirm the premises and
@@ -20,7 +28,7 @@ A bound that rules out a target need not prove the best result is optimal.
 
 Before optional tuning, set a deadline, usage cap and verification reserve. Share one
 budget across retries and workers. Default to six candidates at most. Stop earlier at
-the target, two consecutive attempts without verified gain, a hold or the reserve.
+the verified target, two consecutive attempts without verified gain, a hold or the reserve.
 Allow one final proof review. Never restart a stopped search automatically. Preserve
 required work and checks. Carry these limits and evidence into fresh briefs.
 

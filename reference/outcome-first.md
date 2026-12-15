@@ -21,6 +21,28 @@ record the owner's preference separately from task success. For research, find e
 that could reverse the conclusion. For prose, check what the intended reader can decide
 or do and whether the source supports it.
 
+## Check what a score proves
+
+Name the claim and the user outcome it represents. Before tuning, identify a
+failure the benchmark should detect. Before claiming success, show that it does.
+Use existing evidence when it answers that question. Otherwise use a separate
+control, such as a known failure or an input missing the information needed to
+succeed. Keep expected answers in the scorer. For a claim about unfamiliar work,
+reserve representative cases the system has not seen during tuning.
+
+For example, a routing test gave the lead the correct category. All five cases
+still passed when meaningless text replaced every question. The test verified
+dispatch given a category. To measure judgment, let the lead see only the request
+and permitted context, then compare its choice with an independent assessment.
+
+A perfect score can justify stopping on the first attempt if it supports the
+claim. If a control exposes a shortcut, stop tuning against that score. Preserve
+the original result and any narrower success. Record the gap. Check a separate,
+more representative comparison only within the remaining scope and budget.
+Give it its own baseline. Never change a frozen evaluation, reset the counter
+or restart a stopped search. If evidence is insufficient, report the broader
+claim as unproven and name the next test.
+
 ## Measure an improvement
 
 - Keep the owner's target. Otherwise measure first. Consider reducing the limiting cost
@@ -57,8 +79,8 @@ Read the [counter instructions](../scripts/run-limits/README.md#optional-search)
 Where unavailable, record the same limits in the shared task record. Use one coordinator.
 If the record cannot be recovered, stop optional trials. Never infer unused budget.
 
-Stop on the first applicable condition. The candidate meets the stretch, the next trial
-cannot fit, the usage cap or reserve starts, the work is held, or the trial cap is reached.
+Stop on the first applicable condition. The evidence confirms the stretch goal, the next
+trial cannot fit, the usage cap or reserve starts, the work is held, or the trial cap is reached.
 Default to six candidates total. After one attempt without a verified gain, change the
 hypothesis. After two in succession stop tuning. A noisy result, failure or interrupted
 candidate counts as no gain. These are search limits, never evidence of impossibility.
