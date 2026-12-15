@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Paid Workflows"
+  short_description: "Rank AI product ideas by buyer value and recurring revenue"
+  default_prompt: "Use $find-paid-workflows to find five AI products I could sell, challenge the 100x case and choose one to test this week."
