@@ -1,0 +1,16 @@
+test_base (test_shipping.Shipping.test_base) ... ok
+test_free_over_100 (test_shipping.Shipping.test_free_over_100) ... expected failure
+test_heavy (test_shipping.Shipping.test_heavy) ... ok
+test_legacy_unicode (test_shipping.Shipping.test_legacy_unicode) ... skipped 'py2 only'
+test_live_rates (test_shipping.Shipping.test_live_rates) ... skipped 'carrier sandbox offline'
+test_negative_weight (test_shipping.Shipping.test_negative_weight) ... unexpected success
+test_paths (test_shipping.Shipping.test_paths) ... ok
+test_rounding_bug_1423 (test_shipping.Shipping.test_rounding_bug_1423) ... unexpected success
+
+======================================================================
+UNEXPECTED SUCCESS: test_negative_weight (test_shipping.Shipping.test_negative_weight)
+UNEXPECTED SUCCESS: test_rounding_bug_1423 (test_shipping.Shipping.test_rounding_bug_1423)
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+FAILED (skipped=2, expected failures=1, unexpected successes=2)

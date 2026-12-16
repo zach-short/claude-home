@@ -1,0 +1,2 @@
+Swift/ContiguousArrayBuffer.swift:695: Fatal error: Index out of range
+bash: line 1: 55261 Trace/BPT trap: 5       ./app 2>&1

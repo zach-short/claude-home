@@ -1,0 +1,9 @@
+{"kind": "goal", "id": "G", "text": "Fix invoice totals that differ from the ledger by one cent."}
+{"kind": "req", "id": "R1", "text": "Invoice total equals the sum of rounded line totals.", "replaces": null}
+{"kind": "decision", "id": "D1", "text": "Round each line half to even with Decimal, then sum.", "replaces": null}
+{"kind": "ruled_out", "id": "X1", "text": "Float math with round(): fails for 2.675 and 1.005.", "replaces": null}
+{"kind": "req", "id": "R1", "text": "Invoice total equals the ledger total; round once at the end, half up.", "replaces": "R1"}
+{"kind": "decision", "id": "D1", "text": "Sum unrounded Decimal line totals, then round half up once.", "replaces": "D1"}
+{"kind": "evidence", "id": "E1", "text": "python -m unittest tests.test_invoice passed 31 tests at revision 77c0b2e.", "replaces": null}
+{"kind": "open", "id": "O1", "text": "Credit notes still round each line.", "replaces": null}
+{"kind": "req", "id": "R3", "text": "Do not change totals of invoices already sent.", "replaces": null}

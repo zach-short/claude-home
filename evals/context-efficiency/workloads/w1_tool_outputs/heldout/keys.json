@@ -1,0 +1,87 @@
+{
+ "py_syntax_startup": {
+  "task": "Fix the startup failure of python -m inventory.",
+  "facts": [
+   "/repo/inventory/config.py",
+   "line 11",
+   "for key, value in settings.items(:",
+   "SyntaxError: invalid syntax"
+  ]
+ },
+ "make_midfail": {
+  "task": "Fix the compile error that makes the build target app fail.",
+  "facts": [
+   "src/mod_38.c:4:20: error: use of undeclared identifier 'retry_budget'",
+   "return total + retry_budget;",
+   "make: *** [src/mod_38.o] Error 1",
+   "make: Target `app' not remade because of errors."
+  ]
+ },
+ "git_merge_conflicts": {
+  "task": "Resolve the merge conflicts after merging feature/tax into main.",
+  "facts": [
+   "CONFLICT (content): Merge conflict in settings.ini",
+   "CONFLICT (content): Merge conflict in src/pricing.py",
+   "Automatic merge failed",
+   "M  README"
+  ]
+ },
+ "node_esm_missing": {
+  "task": "Fix the import so node src/index.mjs runs.",
+  "facts": [
+   "ERR_MODULE_NOT_FOUND",
+   "Cannot find module '/repo/src/lib/format' imported from /repo/src/index.mjs"
+  ]
+ },
+ "go_panic_dump": {
+  "task": "Fix the panic in the failing Go test.",
+  "facts": [
+   "--- FAIL: TestEvictionUnderLoad",
+   "panic: assignment to entry in nil map",
+   "/repo/cache.go:34",
+   "/repo/cache_test.go:375",
+   "FAIL\texample.com/cache"
+  ]
+ },
+ "log_warning_mid": {
+  "task": "Find which config key must be changed to enable retries for the worker.",
+  "facts": [
+   "WARNING ingest.worker: legacy key 'retries'",
+   "config/worker.ini [queue]",
+   "'max_attempts'",
+   "job finished batches=240 errors=0"
+  ]
+ },
+ "unittest_skip_unexpected": {
+  "task": "Find which tests cause the run to fail and decide what to do with them.",
+  "facts": [
+   "UNEXPECTED SUCCESS: test_negative_weight",
+   "UNEXPECTED SUCCESS: test_rounding_bug_1423",
+   "FAILED (skipped=2, expected failures=1, unexpected successes=2)",
+   "Ran 8 tests"
+  ]
+ },
+ "find_odd_file": {
+  "task": "Identify the one file under photos that is not a .jpg so it can be removed.",
+  "facts": [
+   "photos/2023/07/img_230704.jpg.part",
+   ".jpg.part"
+  ]
+ },
+ "swift_fatal": {
+  "task": "Fix the runtime crash in the Swift program.",
+  "facts": [
+   "Fatal error: Index out of range",
+   "Trace/BPT trap: 5"
+  ]
+ },
+ "sqlite_constraint_mid": {
+  "task": "Fix the load script so the duplicate user row and the orphan order row stop failing.",
+  "facts": [
+   "Error near line 158: UNIQUE constraint failed: users.email",
+   "INSERT INTO users(id,email,plan) VALUES(141,'user17@example.com','free');",
+   "Error near line 259: FOREIGN KEY constraint failed",
+   "INSERT INTO orders(id,user_id,amount) VALUES(101,999,10);"
+  ]
+ }
+}

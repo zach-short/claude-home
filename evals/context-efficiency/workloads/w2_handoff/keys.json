@@ -1,0 +1,61 @@
+{
+ "csv_export": {
+  "live": [
+   "date, amount and status",
+   "50,000 rows",
+   "byte order mark",
+   "pandas",
+   "generator",
+   "3f2a9c1",
+   "14 s",
+   "PDF button"
+  ],
+  "stale": [
+   "10,000 rows"
+  ]
+ },
+ "login_rate_limit": {
+  "live": [
+   "30 minutes",
+   "per account only",
+   "Redis",
+   "login-fail:",
+   "support role",
+   "9b1e77d",
+   "returns 500"
+  ],
+  "stale": [
+   "15 minutes",
+   "per account and per IP"
+  ]
+ },
+ "ios_offline_sync": {
+  "live": [
+   "10 seconds",
+   "keep both versions",
+   "conflict copy",
+   "pendingSync",
+   "Background URLSession",
+   "a41c0de",
+   "first edit twice",
+   "cloud icon"
+  ],
+  "stale": [
+   "the newest edit wins"
+  ]
+ },
+ "invoice_rounding": {
+  "live": [
+   "round once at the end, half up",
+   "Sum unrounded Decimal",
+   "2.675",
+   "77c0b2e",
+   "Credit notes still round",
+   "already sent"
+  ],
+  "stale": [
+   "sum of rounded line totals",
+   "half to even"
+  ]
+ }
+}

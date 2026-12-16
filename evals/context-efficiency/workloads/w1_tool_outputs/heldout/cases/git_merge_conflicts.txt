@@ -1,0 +1,9 @@
+Auto-merging settings.ini
+CONFLICT (content): Merge conflict in settings.ini
+Auto-merging src/pricing.py
+CONFLICT (content): Merge conflict in src/pricing.py
+Automatic merge failed; fix conflicts and then commit the result.
+---
+M  README
+UU settings.ini
+UU src/pricing.py

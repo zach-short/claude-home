@@ -1,0 +1,81 @@
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/main.c -o src/main.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_01.c -o src/mod_01.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_02.c -o src/mod_02.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_03.c -o src/mod_03.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_04.c -o src/mod_04.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_05.c -o src/mod_05.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_06.c -o src/mod_06.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_07.c -o src/mod_07.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_08.c -o src/mod_08.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_09.c -o src/mod_09.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_10.c -o src/mod_10.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_11.c -o src/mod_11.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_12.c -o src/mod_12.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_13.c -o src/mod_13.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_14.c -o src/mod_14.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_15.c -o src/mod_15.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_16.c -o src/mod_16.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_17.c -o src/mod_17.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_18.c -o src/mod_18.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_19.c -o src/mod_19.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_20.c -o src/mod_20.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_21.c -o src/mod_21.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_22.c -o src/mod_22.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_23.c -o src/mod_23.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_24.c -o src/mod_24.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_25.c -o src/mod_25.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_26.c -o src/mod_26.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_27.c -o src/mod_27.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_28.c -o src/mod_28.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_29.c -o src/mod_29.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_30.c -o src/mod_30.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_31.c -o src/mod_31.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_32.c -o src/mod_32.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_33.c -o src/mod_33.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_34.c -o src/mod_34.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_35.c -o src/mod_35.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_36.c -o src/mod_36.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_37.c -o src/mod_37.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_38.c -o src/mod_38.o
+src/mod_38.c:4:20: error: use of undeclared identifier 'retry_budget'
+    4 |     return total + retry_budget;
+      |                    ^~~~~~~~~~~~
+1 error generated.
+make: *** [src/mod_38.o] Error 1
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_39.c -o src/mod_39.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_40.c -o src/mod_40.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_41.c -o src/mod_41.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_42.c -o src/mod_42.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_43.c -o src/mod_43.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_44.c -o src/mod_44.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_45.c -o src/mod_45.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_46.c -o src/mod_46.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_47.c -o src/mod_47.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_48.c -o src/mod_48.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_49.c -o src/mod_49.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_50.c -o src/mod_50.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_51.c -o src/mod_51.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_52.c -o src/mod_52.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_53.c -o src/mod_53.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_54.c -o src/mod_54.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_55.c -o src/mod_55.o
+src/mod_55.c:3:9: warning: unused variable 'unused_slot' [-Wunused-variable]
+    3 |     int unused_slot;
+      |         ^~~~~~~~~~~
+1 warning generated.
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_56.c -o src/mod_56.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_57.c -o src/mod_57.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_58.c -o src/mod_58.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_59.c -o src/mod_59.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_60.c -o src/mod_60.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_61.c -o src/mod_61.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_62.c -o src/mod_62.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_63.c -o src/mod_63.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_64.c -o src/mod_64.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_65.c -o src/mod_65.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_66.c -o src/mod_66.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_67.c -o src/mod_67.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_68.c -o src/mod_68.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_69.c -o src/mod_69.o
+cc -Wall -Wextra -O2 -g -std=c11 -Iinclude -DBUILD_ID=\"release-candidate\" -DENABLE_METRICS=1 -fno-omit-frame-pointer -c src/mod_70.c -o src/mod_70.o
+make: Target `app' not remade because of errors.

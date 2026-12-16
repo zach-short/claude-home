@@ -1,0 +1,9 @@
+{"kind": "goal", "id": "G", "text": "Make the iOS notes app save offline and sync later."}
+{"kind": "req", "id": "R1", "text": "Notes edited offline sync within 10 seconds of reconnecting.", "replaces": null}
+{"kind": "req", "id": "R2", "text": "On a conflict the newest edit wins.", "replaces": null}
+{"kind": "decision", "id": "D1", "text": "Queue edits in SwiftData with a pendingSync flag.", "replaces": null}
+{"kind": "ruled_out", "id": "X1", "text": "Background URLSession upload: it cannot retry after the app is killed on iOS 18.", "replaces": null}
+{"kind": "evidence", "id": "E1", "text": "xcodebuild test passed on iPhone 16 simulator at revision a41c0de.", "replaces": null}
+{"kind": "req", "id": "R2", "text": "On a conflict keep both versions and mark the older one as a conflict copy.", "replaces": "R2"}
+{"kind": "open", "id": "O1", "text": "Two quick edits while offline send the first edit twice.", "replaces": null}
+{"kind": "req", "id": "R6", "text": "Show a cloud icon with a slash while offline.", "replaces": null}

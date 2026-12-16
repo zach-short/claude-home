@@ -1,3 +1,4 @@
 private/
 work/
 __pycache__/
+workloads/w2_handoff/*/transcript.jsonl

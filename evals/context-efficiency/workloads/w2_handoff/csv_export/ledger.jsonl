@@ -1,0 +1,10 @@
+{"kind": "goal", "id": "G", "text": "Add CSV export to the reports page."}
+{"kind": "req", "id": "R1", "text": "Columns are date, amount and status, in that order.", "replaces": null}
+{"kind": "req", "id": "R2", "text": "Export at most 10,000 rows.", "replaces": null}
+{"kind": "req", "id": "R3", "text": "Write UTF-8 with a byte order mark so Excel opens it.", "replaces": null}
+{"kind": "ruled_out", "id": "X1", "text": "pandas: owner said no new dependencies.", "replaces": null}
+{"kind": "decision", "id": "D1", "text": "Stream rows from a generator instead of building the file in memory.", "replaces": null}
+{"kind": "req", "id": "R2", "text": "Export at most 50,000 rows.", "replaces": "R2"}
+{"kind": "evidence", "id": "E1", "text": "go test ./reports passed at revision 3f2a9c1.", "replaces": null}
+{"kind": "open", "id": "O1", "text": "An export of 50,000 rows takes 14 s; the budget is 5 s.", "replaces": null}
+{"kind": "req", "id": "R4", "text": "Keep the existing PDF button where it is.", "replaces": null}

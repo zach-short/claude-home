@@ -1,0 +1,113 @@
+=== RUN   TestLookupCase01
+--- PASS: TestLookupCase01 (0.00s)
+=== RUN   TestLookupCase02
+--- PASS: TestLookupCase02 (0.00s)
+=== RUN   TestLookupCase03
+--- PASS: TestLookupCase03 (0.00s)
+=== RUN   TestLookupCase04
+--- PASS: TestLookupCase04 (0.00s)
+=== RUN   TestLookupCase05
+--- PASS: TestLookupCase05 (0.00s)
+=== RUN   TestLookupCase06
+--- PASS: TestLookupCase06 (0.00s)
+=== RUN   TestLookupCase07
+--- PASS: TestLookupCase07 (0.00s)
+=== RUN   TestLookupCase08
+--- PASS: TestLookupCase08 (0.00s)
+=== RUN   TestLookupCase09
+--- PASS: TestLookupCase09 (0.00s)
+=== RUN   TestLookupCase10
+--- PASS: TestLookupCase10 (0.00s)
+=== RUN   TestLookupCase11
+--- PASS: TestLookupCase11 (0.00s)
+=== RUN   TestLookupCase12
+--- PASS: TestLookupCase12 (0.00s)
+=== RUN   TestLookupCase13
+--- PASS: TestLookupCase13 (0.00s)
+=== RUN   TestLookupCase14
+--- PASS: TestLookupCase14 (0.00s)
+=== RUN   TestLookupCase15
+--- PASS: TestLookupCase15 (0.00s)
+=== RUN   TestLookupCase16
+--- PASS: TestLookupCase16 (0.00s)
+=== RUN   TestLookupCase17
+--- PASS: TestLookupCase17 (0.00s)
+=== RUN   TestLookupCase18
+--- PASS: TestLookupCase18 (0.00s)
+=== RUN   TestLookupCase19
+--- PASS: TestLookupCase19 (0.00s)
+=== RUN   TestLookupCase20
+--- PASS: TestLookupCase20 (0.00s)
+=== RUN   TestLookupCase21
+--- PASS: TestLookupCase21 (0.00s)
+=== RUN   TestLookupCase22
+--- PASS: TestLookupCase22 (0.00s)
+=== RUN   TestLookupCase23
+--- PASS: TestLookupCase23 (0.00s)
+=== RUN   TestLookupCase24
+--- PASS: TestLookupCase24 (0.00s)
+=== RUN   TestLookupCase25
+--- PASS: TestLookupCase25 (0.00s)
+=== RUN   TestLookupCase26
+--- PASS: TestLookupCase26 (0.00s)
+=== RUN   TestLookupCase27
+--- PASS: TestLookupCase27 (0.00s)
+=== RUN   TestLookupCase28
+--- PASS: TestLookupCase28 (0.00s)
+=== RUN   TestLookupCase29
+--- PASS: TestLookupCase29 (0.00s)
+=== RUN   TestLookupCase30
+--- PASS: TestLookupCase30 (0.00s)
+=== RUN   TestLookupCase31
+--- PASS: TestLookupCase31 (0.00s)
+=== RUN   TestLookupCase32
+--- PASS: TestLookupCase32 (0.00s)
+=== RUN   TestLookupCase33
+--- PASS: TestLookupCase33 (0.00s)
+=== RUN   TestLookupCase34
+--- PASS: TestLookupCase34 (0.00s)
+=== RUN   TestLookupCase35
+--- PASS: TestLookupCase35 (0.00s)
+=== RUN   TestLookupCase36
+--- PASS: TestLookupCase36 (0.00s)
+=== RUN   TestLookupCase37
+--- PASS: TestLookupCase37 (0.00s)
+=== RUN   TestLookupCase38
+--- PASS: TestLookupCase38 (0.00s)
+=== RUN   TestLookupCase39
+--- PASS: TestLookupCase39 (0.00s)
+=== RUN   TestLookupCase40
+--- PASS: TestLookupCase40 (0.00s)
+=== RUN   TestLookupCase41
+--- PASS: TestLookupCase41 (0.00s)
+=== RUN   TestLookupCase42
+--- PASS: TestLookupCase42 (0.00s)
+=== RUN   TestLookupCase43
+--- PASS: TestLookupCase43 (0.00s)
+=== RUN   TestLookupCase44
+--- PASS: TestLookupCase44 (0.00s)
+=== RUN   TestLookupCase45
+--- PASS: TestLookupCase45 (0.00s)
+=== RUN   TestLookupCase46
+--- PASS: TestLookupCase46 (0.00s)
+=== RUN   TestEvictionUnderLoad
+--- FAIL: TestEvictionUnderLoad (0.00s)
+panic: assignment to entry in nil map [recovered, repanicked]
+
+goroutine 172 [running]:
+testing.tRunner.func1.2({0x1009dee60, 0x100a28e90})
+	/home/.local/share/mise/installs/go/1.26.11/src/testing/testing.go:1974 +0x1a0
+testing.tRunner.func1()
+	/home/.local/share/mise/installs/go/1.26.11/src/testing/testing.go:1977 +0x318
+panic({0x1009dee60?, 0x100a28e90?})
+	/home/.local/share/mise/installs/go/1.26.11/src/runtime/panic.go:860 +0x12c
+example.com/cache.(*Cache).Put(0x31747eb914b8, {0x1008adbe4, 0x1}, {0x1008bb9f8, 0x1})
+	/repo/cache.go:34 +0x104
+example.com/cache.TestEvictionUnderLoad(0x31747ec3cb48)
+	/repo/cache_test.go:375 +0x40
+testing.tRunner(0x31747ec3cb48, 0x100a084f8)
+	/home/.local/share/mise/installs/go/1.26.11/src/testing/testing.go:2036 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/home/.local/share/mise/installs/go/1.26.11/src/testing/testing.go:2101 +0x3a8
+FAIL	example.com/cache	0.073s
+FAIL

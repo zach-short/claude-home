@@ -1,0 +1,10 @@
+{"kind": "goal", "id": "G", "text": "Rate-limit failed logins."}
+{"kind": "req", "id": "R1", "text": "Lock an account for 15 minutes after 5 failed logins.", "replaces": null}
+{"kind": "req", "id": "R2", "text": "Count failures per account and per IP address.", "replaces": null}
+{"kind": "ruled_out", "id": "X1", "text": "In-memory counter: the app runs on 3 instances, so counts must live in Redis.", "replaces": null}
+{"kind": "decision", "id": "D1", "text": "Use the existing Redis client in lib/cache.ts with key prefix login-fail:.", "replaces": null}
+{"kind": "req", "id": "R1", "text": "Lock an account for 30 minutes after 5 failed logins.", "replaces": "R1"}
+{"kind": "req", "id": "R5", "text": "Admins in the support role can unlock an account.", "replaces": null}
+{"kind": "evidence", "id": "E1", "text": "npm test auth passed 48 of 48 at revision 9b1e77d.", "replaces": null}
+{"kind": "open", "id": "O1", "text": "The unlock endpoint returns 500 when the key has expired.", "replaces": null}
+{"kind": "req", "id": "R2", "text": "Count failures per account only; drop the per-IP count.", "replaces": "R2"}

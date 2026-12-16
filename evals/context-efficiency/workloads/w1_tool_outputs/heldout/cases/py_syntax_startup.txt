@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 192, in _run_module_as_main
+  File "<frozen runpy>", line 150, in _get_module_details
+  File "<frozen runpy>", line 113, in _get_module_details
+  File "/repo/inventory/__init__.py", line 1, in <module>
+    from .config import load_settings
+  File "/repo/inventory/config.py", line 11
+    for key, value in settings.items(:
+                                     ^
+SyntaxError: invalid syntax

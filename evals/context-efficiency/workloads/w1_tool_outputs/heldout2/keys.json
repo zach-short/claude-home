@@ -1,0 +1,91 @@
+{
+ "diff_config": {
+  "task": "Change the config value that differs between old.yml and new.yml back to the old value.",
+  "facts": [
+   "-  retry_backoff_ms: 250",
+   "+  retry_backoff_ms: 2500"
+  ]
+ },
+ "csv_rows": {
+  "task": "Fix the one malformed row in items.csv.",
+  "facts": [
+   "234 6 ['233', 'Widget 233', ' large', '69', '63.64', 'SKU-00233']",
+   "SKU-00233",
+   "Widget 233"
+  ]
+ },
+ "du_listing": {
+  "task": "Delete the file that uses most of the disk space.",
+  "facts": [
+   "30720\tdata/part07/snap/restore.tmp",
+   "restore.tmp",
+   "data/part07/snap"
+  ]
+ },
+ "http_server_log": {
+  "task": "Debug the request that returned a server failure.",
+  "facts": [
+   "\"GET /api/orders/187 HTTP/1.1\" 500",
+   "/api/orders/187"
+  ]
+ },
+ "json_tool": {
+  "task": "Remove the legacy authentication flag from the config.",
+  "facts": [
+   "\"use_deprecated_auth\": true",
+   "\"region-09\""
+  ]
+ },
+ "tar_listing": {
+  "task": "Remove the private key from the archive contents.",
+  "facts": [
+   "proj/deploy/prod_key.pem",
+   "proj/deploy",
+   "prod_key.pem"
+  ]
+ },
+ "node_progress": {
+  "task": "Investigate why the sync job stopped and which batch it reached.",
+  "facts": [
+   "checksum mismatch expected=9f3a1c got=77c10e",
+   "batch 412"
+  ]
+ },
+ "sort_check": {
+  "task": "Fix the out-of-order line in events.txt.",
+  "facts": [
+   "sort: events.txt:302: disorder: 2024-03-16T01:00:00 evt300",
+   "evt300",
+   "disorder"
+  ]
+ },
+ "table_nan": {
+  "task": "Find the service whose p95 latency is missing and investigate it.",
+  "facts": [
+   "svc-ledger-171     12.9      nan   0.0133",
+   "svc-ledger-171",
+   "nan"
+  ]
+ },
+ "make_dry": {
+  "task": "Decide whether make all removes data a user needs.",
+  "facts": [
+   "rm -rf ./data/snapshots",
+   "cc -O2 -c src119.c -o obj119.o"
+  ]
+ },
+ "git_log": {
+  "task": "Find the revert commit and its hash.",
+  "facts": [
+   "ae6d6eb Revert \"Add cache layer for ledger\"",
+   "Add cache layer for ledger"
+  ]
+ },
+ "go_flaky": {
+  "task": "Find which subtest fails and why.",
+  "facts": [
+   "--- FAIL: TestLease/shard_097",
+   "lease wait exceeded 2s deadline (waited 2.004s)"
+  ]
+ }
+}

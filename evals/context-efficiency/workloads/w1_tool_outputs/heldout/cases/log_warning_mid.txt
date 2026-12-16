@@ -1,0 +1,323 @@
+16:37:12 INFO    ingest.worker: starting worker pid=4121 config=config/worker.ini
+16:37:12 INFO    ingest.worker: batch 001 loaded rows=511 shard=1
+16:37:12 INFO    ingest.worker: batch 002 loaded rows=334 shard=2
+16:37:12 INFO    ingest.worker: batch 003 loaded rows=584 shard=3
+16:37:12 INFO    ingest.worker: batch 003 committed in 353 ms
+16:37:12 INFO    ingest.worker: batch 004 loaded rows=229 shard=4
+16:37:12 INFO    ingest.worker: batch 005 loaded rows=254 shard=5
+16:37:12 INFO    ingest.worker: batch 006 loaded rows=728 shard=6
+16:37:12 INFO    ingest.worker: batch 006 committed in 68 ms
+16:37:12 INFO    ingest.worker: batch 007 loaded rows=554 shard=7
+16:37:12 INFO    ingest.worker: batch 008 loaded rows=776 shard=0
+16:37:12 INFO    ingest.worker: batch 009 loaded rows=239 shard=1
+16:37:12 INFO    ingest.worker: batch 009 committed in 279 ms
+16:37:12 INFO    ingest.worker: batch 010 loaded rows=399 shard=2
+16:37:12 INFO    ingest.worker: batch 011 loaded rows=218 shard=3
+16:37:12 INFO    ingest.worker: batch 012 loaded rows=268 shard=4
+16:37:12 INFO    ingest.worker: batch 012 committed in 242 ms
+16:37:12 INFO    ingest.worker: batch 013 loaded rows=608 shard=5
+16:37:12 INFO    ingest.worker: batch 014 loaded rows=251 shard=6
+16:37:12 INFO    ingest.worker: batch 015 loaded rows=426 shard=7
+16:37:12 INFO    ingest.worker: batch 015 committed in 66 ms
+16:37:12 INFO    ingest.worker: batch 016 loaded rows=744 shard=0
+16:37:12 INFO    ingest.worker: batch 017 loaded rows=614 shard=1
+16:37:12 INFO    ingest.worker: batch 018 loaded rows=240 shard=2
+16:37:12 INFO    ingest.worker: batch 018 committed in 309 ms
+16:37:12 INFO    ingest.worker: batch 019 loaded rows=306 shard=3
+16:37:12 INFO    ingest.worker: batch 020 loaded rows=408 shard=4
+16:37:12 INFO    ingest.worker: batch 021 loaded rows=825 shard=5
+16:37:12 INFO    ingest.worker: batch 021 committed in 341 ms
+16:37:12 INFO    ingest.worker: batch 022 loaded rows=776 shard=6
+16:37:12 INFO    ingest.worker: batch 023 loaded rows=243 shard=7
+16:37:12 INFO    ingest.worker: batch 024 loaded rows=770 shard=0
+16:37:12 INFO    ingest.worker: batch 024 committed in 319 ms
+16:37:12 INFO    ingest.worker: batch 025 loaded rows=586 shard=1
+16:37:12 INFO    ingest.worker: batch 026 loaded rows=230 shard=2
+16:37:12 INFO    ingest.worker: batch 027 loaded rows=406 shard=3
+16:37:12 INFO    ingest.worker: batch 027 committed in 43 ms
+16:37:12 INFO    ingest.worker: batch 028 loaded rows=750 shard=4
+16:37:12 INFO    ingest.worker: batch 029 loaded rows=316 shard=5
+16:37:12 INFO    ingest.worker: batch 030 loaded rows=476 shard=6
+16:37:12 INFO    ingest.worker: batch 030 committed in 234 ms
+16:37:12 INFO    ingest.worker: batch 031 loaded rows=327 shard=7
+16:37:12 INFO    ingest.worker: batch 032 loaded rows=733 shard=0
+16:37:12 INFO    ingest.worker: batch 033 loaded rows=300 shard=1
+16:37:12 INFO    ingest.worker: batch 033 committed in 312 ms
+16:37:12 INFO    ingest.worker: batch 034 loaded rows=495 shard=2
+16:37:12 INFO    ingest.worker: batch 035 loaded rows=753 shard=3
+16:37:12 INFO    ingest.worker: batch 036 loaded rows=878 shard=4
+16:37:12 INFO    ingest.worker: batch 036 committed in 112 ms
+16:37:12 INFO    ingest.worker: batch 037 loaded rows=285 shard=5
+16:37:12 INFO    ingest.worker: batch 038 loaded rows=775 shard=6
+16:37:12 INFO    ingest.worker: batch 039 loaded rows=764 shard=7
+16:37:12 INFO    ingest.worker: batch 039 committed in 347 ms
+16:37:12 INFO    ingest.worker: batch 040 loaded rows=372 shard=0
+16:37:12 INFO    ingest.worker: batch 041 loaded rows=561 shard=1
+16:37:12 INFO    ingest.worker: batch 042 loaded rows=279 shard=2
+16:37:12 INFO    ingest.worker: batch 042 committed in 300 ms
+16:37:12 INFO    ingest.worker: batch 043 loaded rows=244 shard=3
+16:37:12 INFO    ingest.worker: batch 044 loaded rows=757 shard=4
+16:37:12 INFO    ingest.worker: batch 045 loaded rows=241 shard=5
+16:37:12 INFO    ingest.worker: batch 045 committed in 336 ms
+16:37:12 INFO    ingest.worker: batch 046 loaded rows=390 shard=6
+16:37:12 INFO    ingest.worker: batch 047 loaded rows=688 shard=7
+16:37:12 INFO    ingest.worker: batch 048 loaded rows=876 shard=0
+16:37:12 INFO    ingest.worker: batch 048 committed in 292 ms
+16:37:12 INFO    ingest.worker: batch 049 loaded rows=617 shard=1
+16:37:12 INFO    ingest.worker: batch 050 loaded rows=501 shard=2
+16:37:12 INFO    ingest.worker: batch 051 loaded rows=656 shard=3
+16:37:12 INFO    ingest.worker: batch 051 committed in 319 ms
+16:37:12 INFO    ingest.worker: batch 052 loaded rows=644 shard=4
+16:37:12 INFO    ingest.worker: batch 053 loaded rows=550 shard=5
+16:37:12 INFO    ingest.worker: batch 054 loaded rows=486 shard=6
+16:37:12 INFO    ingest.worker: batch 054 committed in 147 ms
+16:37:12 INFO    ingest.worker: batch 055 loaded rows=364 shard=7
+16:37:12 INFO    ingest.worker: batch 056 loaded rows=895 shard=0
+16:37:12 INFO    ingest.worker: batch 057 loaded rows=429 shard=1
+16:37:12 INFO    ingest.worker: batch 057 committed in 61 ms
+16:37:12 INFO    ingest.worker: batch 058 loaded rows=768 shard=2
+16:37:12 INFO    ingest.worker: batch 059 loaded rows=487 shard=3
+16:37:12 INFO    ingest.worker: batch 060 loaded rows=717 shard=4
+16:37:12 INFO    ingest.worker: batch 060 committed in 273 ms
+16:37:12 INFO    ingest.worker: batch 061 loaded rows=531 shard=5
+16:37:12 INFO    ingest.worker: batch 062 loaded rows=639 shard=6
+16:37:12 INFO    ingest.worker: batch 063 loaded rows=474 shard=7
+16:37:12 INFO    ingest.worker: batch 063 committed in 331 ms
+16:37:12 INFO    ingest.worker: batch 064 loaded rows=254 shard=0
+16:37:12 INFO    ingest.worker: batch 065 loaded rows=300 shard=1
+16:37:12 INFO    ingest.worker: batch 066 loaded rows=704 shard=2
+16:37:12 INFO    ingest.worker: batch 066 committed in 234 ms
+16:37:12 INFO    ingest.worker: batch 067 loaded rows=348 shard=3
+16:37:12 INFO    ingest.worker: batch 068 loaded rows=530 shard=4
+16:37:12 INFO    ingest.worker: batch 069 loaded rows=335 shard=5
+16:37:12 INFO    ingest.worker: batch 069 committed in 270 ms
+16:37:12 INFO    ingest.worker: batch 070 loaded rows=611 shard=6
+16:37:12 INFO    ingest.worker: batch 071 loaded rows=220 shard=7
+16:37:12 INFO    ingest.worker: batch 072 loaded rows=864 shard=0
+16:37:12 INFO    ingest.worker: batch 072 committed in 59 ms
+16:37:12 INFO    ingest.worker: batch 073 loaded rows=751 shard=1
+16:37:12 INFO    ingest.worker: batch 074 loaded rows=766 shard=2
+16:37:12 INFO    ingest.worker: batch 075 loaded rows=501 shard=3
+16:37:12 INFO    ingest.worker: batch 075 committed in 194 ms
+16:37:12 INFO    ingest.worker: batch 076 loaded rows=891 shard=4
+16:37:12 INFO    ingest.worker: batch 077 loaded rows=538 shard=5
+16:37:12 INFO    ingest.worker: batch 078 loaded rows=788 shard=6
+16:37:12 INFO    ingest.worker: batch 078 committed in 274 ms
+16:37:12 INFO    ingest.worker: batch 079 loaded rows=773 shard=7
+16:37:12 INFO    ingest.worker: batch 080 loaded rows=647 shard=0
+16:37:12 INFO    ingest.worker: batch 081 loaded rows=250 shard=1
+16:37:12 INFO    ingest.worker: batch 081 committed in 67 ms
+16:37:12 INFO    ingest.worker: batch 082 loaded rows=456 shard=2
+16:37:12 INFO    ingest.worker: batch 083 loaded rows=665 shard=3
+16:37:12 INFO    ingest.worker: batch 084 loaded rows=893 shard=4
+16:37:12 INFO    ingest.worker: batch 084 committed in 360 ms
+16:37:12 INFO    ingest.worker: batch 085 loaded rows=246 shard=5
+16:37:12 INFO    ingest.worker: batch 086 loaded rows=242 shard=6
+16:37:12 INFO    ingest.worker: batch 087 loaded rows=898 shard=7
+16:37:12 INFO    ingest.worker: batch 087 committed in 178 ms
+16:37:12 INFO    ingest.worker: batch 088 loaded rows=842 shard=0
+16:37:12 INFO    ingest.worker: batch 089 loaded rows=771 shard=1
+16:37:12 INFO    ingest.worker: batch 090 loaded rows=877 shard=2
+16:37:12 INFO    ingest.worker: batch 090 committed in 248 ms
+16:37:12 INFO    ingest.worker: batch 091 loaded rows=471 shard=3
+16:37:12 INFO    ingest.worker: batch 092 loaded rows=575 shard=4
+16:37:12 INFO    ingest.worker: batch 093 loaded rows=864 shard=5
+16:37:12 INFO    ingest.worker: batch 093 committed in 197 ms
+16:37:12 INFO    ingest.worker: batch 094 loaded rows=203 shard=6
+16:37:12 INFO    ingest.worker: batch 095 loaded rows=652 shard=7
+16:37:12 INFO    ingest.worker: batch 096 loaded rows=543 shard=0
+16:37:12 INFO    ingest.worker: batch 096 committed in 106 ms
+16:37:12 INFO    ingest.worker: batch 097 loaded rows=805 shard=1
+16:37:12 INFO    ingest.worker: batch 098 loaded rows=299 shard=2
+16:37:12 INFO    ingest.worker: batch 099 loaded rows=685 shard=3
+16:37:12 INFO    ingest.worker: batch 099 committed in 50 ms
+16:37:12 INFO    ingest.worker: batch 100 loaded rows=403 shard=4
+16:37:12 INFO    ingest.worker: batch 101 loaded rows=474 shard=5
+16:37:12 INFO    ingest.worker: batch 102 loaded rows=312 shard=6
+16:37:12 INFO    ingest.worker: batch 102 committed in 398 ms
+16:37:12 INFO    ingest.worker: batch 103 loaded rows=433 shard=7
+16:37:12 INFO    ingest.worker: batch 104 loaded rows=587 shard=0
+16:37:12 INFO    ingest.worker: batch 105 loaded rows=580 shard=1
+16:37:12 INFO    ingest.worker: batch 105 committed in 274 ms
+16:37:12 INFO    ingest.worker: batch 106 loaded rows=262 shard=2
+16:37:12 INFO    ingest.worker: batch 107 loaded rows=350 shard=3
+16:37:12 INFO    ingest.worker: batch 108 loaded rows=639 shard=4
+16:37:12 INFO    ingest.worker: batch 108 committed in 225 ms
+16:37:12 INFO    ingest.worker: batch 109 loaded rows=742 shard=5
+16:37:12 INFO    ingest.worker: batch 110 loaded rows=464 shard=6
+16:37:12 INFO    ingest.worker: batch 111 loaded rows=320 shard=7
+16:37:12 INFO    ingest.worker: batch 111 committed in 240 ms
+16:37:12 INFO    ingest.worker: batch 112 loaded rows=743 shard=0
+16:37:12 INFO    ingest.worker: batch 113 loaded rows=465 shard=1
+16:37:12 INFO    ingest.worker: batch 114 loaded rows=605 shard=2
+16:37:12 INFO    ingest.worker: batch 114 committed in 203 ms
+16:37:12 INFO    ingest.worker: batch 115 loaded rows=879 shard=3
+16:37:12 INFO    ingest.worker: batch 116 loaded rows=569 shard=4
+16:37:12 INFO    ingest.worker: batch 117 loaded rows=416 shard=5
+16:37:12 INFO    ingest.worker: batch 117 committed in 97 ms
+16:37:12 INFO    ingest.worker: batch 118 loaded rows=264 shard=6
+16:37:12 INFO    ingest.worker: batch 119 loaded rows=360 shard=7
+16:37:12 INFO    ingest.worker: batch 120 loaded rows=334 shard=0
+16:37:12 INFO    ingest.worker: batch 120 committed in 138 ms
+16:37:12 INFO    ingest.worker: batch 121 loaded rows=854 shard=1
+16:37:12 INFO    ingest.worker: batch 122 loaded rows=418 shard=2
+16:37:12 INFO    ingest.worker: batch 123 loaded rows=192 shard=3
+16:37:12 INFO    ingest.worker: batch 123 committed in 268 ms
+16:37:12 INFO    ingest.worker: batch 124 loaded rows=783 shard=4
+16:37:12 INFO    ingest.worker: batch 125 loaded rows=366 shard=5
+16:37:12 INFO    ingest.worker: batch 126 loaded rows=449 shard=6
+16:37:12 INFO    ingest.worker: batch 126 committed in 164 ms
+16:37:12 INFO    ingest.worker: batch 127 loaded rows=184 shard=7
+16:37:12 INFO    ingest.worker: batch 128 loaded rows=329 shard=0
+16:37:12 INFO    ingest.worker: batch 129 loaded rows=609 shard=1
+16:37:12 INFO    ingest.worker: batch 129 committed in 293 ms
+16:37:12 INFO    ingest.worker: batch 130 loaded rows=558 shard=2
+16:37:12 INFO    ingest.worker: batch 131 loaded rows=804 shard=3
+16:37:12 WARNING ingest.worker: legacy key 'retries' in config/worker.ini [queue] is ignored; retries are disabled until 'max_attempts' is set (removal of fallback in 3.0)
+16:37:12 INFO    ingest.worker: batch 132 loaded rows=759 shard=4
+16:37:12 INFO    ingest.worker: batch 132 committed in 183 ms
+16:37:12 INFO    ingest.worker: batch 133 loaded rows=308 shard=5
+16:37:12 INFO    ingest.worker: batch 134 loaded rows=887 shard=6
+16:37:12 INFO    ingest.worker: batch 135 loaded rows=707 shard=7
+16:37:12 INFO    ingest.worker: batch 135 committed in 336 ms
+16:37:12 INFO    ingest.worker: batch 136 loaded rows=850 shard=0
+16:37:12 INFO    ingest.worker: batch 137 loaded rows=872 shard=1
+16:37:12 INFO    ingest.worker: batch 138 loaded rows=235 shard=2
+16:37:12 INFO    ingest.worker: batch 138 committed in 253 ms
+16:37:12 INFO    ingest.worker: batch 139 loaded rows=876 shard=3
+16:37:12 INFO    ingest.worker: batch 140 loaded rows=752 shard=4
+16:37:12 INFO    ingest.worker: batch 141 loaded rows=581 shard=5
+16:37:12 INFO    ingest.worker: batch 141 committed in 223 ms
+16:37:12 INFO    ingest.worker: batch 142 loaded rows=588 shard=6
+16:37:12 INFO    ingest.worker: batch 143 loaded rows=583 shard=7
+16:37:12 INFO    ingest.worker: batch 144 loaded rows=286 shard=0
+16:37:12 INFO    ingest.worker: batch 144 committed in 266 ms
+16:37:12 INFO    ingest.worker: batch 145 loaded rows=829 shard=1
+16:37:12 INFO    ingest.worker: batch 146 loaded rows=590 shard=2
+16:37:12 INFO    ingest.worker: batch 147 loaded rows=243 shard=3
+16:37:12 INFO    ingest.worker: batch 147 committed in 117 ms
+16:37:12 INFO    ingest.worker: batch 148 loaded rows=248 shard=4
+16:37:12 INFO    ingest.worker: batch 149 loaded rows=393 shard=5
+16:37:12 INFO    ingest.worker: batch 150 loaded rows=631 shard=6
+16:37:12 INFO    ingest.worker: batch 150 committed in 103 ms
+16:37:12 INFO    ingest.worker: batch 151 loaded rows=292 shard=7
+16:37:12 INFO    ingest.worker: batch 152 loaded rows=528 shard=0
+16:37:12 INFO    ingest.worker: batch 153 loaded rows=795 shard=1
+16:37:12 INFO    ingest.worker: batch 153 committed in 46 ms
+16:37:12 INFO    ingest.worker: batch 154 loaded rows=284 shard=2
+16:37:12 INFO    ingest.worker: batch 155 loaded rows=180 shard=3
+16:37:12 INFO    ingest.worker: batch 156 loaded rows=760 shard=4
+16:37:12 INFO    ingest.worker: batch 156 committed in 97 ms
+16:37:12 INFO    ingest.worker: batch 157 loaded rows=729 shard=5
+16:37:12 INFO    ingest.worker: batch 158 loaded rows=283 shard=6
+16:37:12 INFO    ingest.worker: batch 159 loaded rows=552 shard=7
+16:37:12 INFO    ingest.worker: batch 159 committed in 334 ms
+16:37:12 INFO    ingest.worker: batch 160 loaded rows=206 shard=0
+16:37:12 INFO    ingest.worker: batch 161 loaded rows=252 shard=1
+16:37:12 INFO    ingest.worker: batch 162 loaded rows=392 shard=2
+16:37:12 INFO    ingest.worker: batch 162 committed in 334 ms
+16:37:12 INFO    ingest.worker: batch 163 loaded rows=565 shard=3
+16:37:12 INFO    ingest.worker: batch 164 loaded rows=332 shard=4
+16:37:12 INFO    ingest.worker: batch 165 loaded rows=829 shard=5
+16:37:12 INFO    ingest.worker: batch 165 committed in 149 ms
+16:37:12 INFO    ingest.worker: batch 166 loaded rows=535 shard=6
+16:37:12 INFO    ingest.worker: batch 167 loaded rows=796 shard=7
+16:37:12 INFO    ingest.worker: batch 168 loaded rows=552 shard=0
+16:37:12 INFO    ingest.worker: batch 168 committed in 262 ms
+16:37:12 INFO    ingest.worker: batch 169 loaded rows=305 shard=1
+16:37:12 INFO    ingest.worker: batch 170 loaded rows=298 shard=2
+16:37:12 INFO    ingest.worker: batch 171 loaded rows=679 shard=3
+16:37:12 INFO    ingest.worker: batch 171 committed in 258 ms
+16:37:12 INFO    ingest.worker: batch 172 loaded rows=671 shard=4
+16:37:12 INFO    ingest.worker: batch 173 loaded rows=675 shard=5
+16:37:12 INFO    ingest.worker: batch 174 loaded rows=499 shard=6
+16:37:12 INFO    ingest.worker: batch 174 committed in 63 ms
+16:37:12 INFO    ingest.worker: batch 175 loaded rows=327 shard=7
+16:37:12 INFO    ingest.worker: batch 176 loaded rows=284 shard=0
+16:37:12 INFO    ingest.worker: batch 177 loaded rows=530 shard=1
+16:37:12 INFO    ingest.worker: batch 177 committed in 399 ms
+16:37:12 INFO    ingest.worker: batch 178 loaded rows=451 shard=2
+16:37:12 INFO    ingest.worker: batch 179 loaded rows=670 shard=3
+16:37:12 INFO    ingest.worker: batch 180 loaded rows=888 shard=4
+16:37:12 INFO    ingest.worker: batch 180 committed in 102 ms
+16:37:12 INFO    ingest.worker: batch 181 loaded rows=708 shard=5
+16:37:12 INFO    ingest.worker: batch 182 loaded rows=203 shard=6
+16:37:12 INFO    ingest.worker: batch 183 loaded rows=390 shard=7
+16:37:12 INFO    ingest.worker: batch 183 committed in 290 ms
+16:37:12 INFO    ingest.worker: batch 184 loaded rows=550 shard=0
+16:37:12 INFO    ingest.worker: batch 185 loaded rows=330 shard=1
+16:37:12 INFO    ingest.worker: batch 186 loaded rows=886 shard=2
+16:37:12 INFO    ingest.worker: batch 186 committed in 298 ms
+16:37:12 INFO    ingest.worker: batch 187 loaded rows=207 shard=3
+16:37:12 INFO    ingest.worker: batch 188 loaded rows=720 shard=4
+16:37:12 INFO    ingest.worker: batch 189 loaded rows=485 shard=5
+16:37:12 INFO    ingest.worker: batch 189 committed in 349 ms
+16:37:12 INFO    ingest.worker: batch 190 loaded rows=273 shard=6
+16:37:12 INFO    ingest.worker: batch 191 loaded rows=892 shard=7
+16:37:12 INFO    ingest.worker: batch 192 loaded rows=447 shard=0
+16:37:12 INFO    ingest.worker: batch 192 committed in 285 ms
+16:37:12 INFO    ingest.worker: batch 193 loaded rows=555 shard=1
+16:37:12 INFO    ingest.worker: batch 194 loaded rows=351 shard=2
+16:37:12 INFO    ingest.worker: batch 195 loaded rows=544 shard=3
+16:37:12 INFO    ingest.worker: batch 195 committed in 134 ms
+16:37:12 INFO    ingest.worker: batch 196 loaded rows=725 shard=4
+16:37:12 INFO    ingest.worker: batch 197 loaded rows=734 shard=5
+16:37:12 INFO    ingest.worker: batch 198 loaded rows=694 shard=6
+16:37:12 INFO    ingest.worker: batch 198 committed in 188 ms
+16:37:12 INFO    ingest.worker: batch 199 loaded rows=831 shard=7
+16:37:12 INFO    ingest.worker: batch 200 loaded rows=408 shard=0
+16:37:12 INFO    ingest.worker: batch 201 loaded rows=807 shard=1
+16:37:12 INFO    ingest.worker: batch 201 committed in 119 ms
+16:37:12 INFO    ingest.worker: batch 202 loaded rows=425 shard=2
+16:37:12 INFO    ingest.worker: batch 203 loaded rows=590 shard=3
+16:37:12 INFO    ingest.worker: batch 204 loaded rows=412 shard=4
+16:37:12 INFO    ingest.worker: batch 204 committed in 122 ms
+16:37:12 INFO    ingest.worker: batch 205 loaded rows=710 shard=5
+16:37:12 INFO    ingest.worker: batch 206 loaded rows=684 shard=6
+16:37:12 INFO    ingest.worker: batch 207 loaded rows=544 shard=7
+16:37:12 INFO    ingest.worker: batch 207 committed in 394 ms
+16:37:12 INFO    ingest.worker: batch 208 loaded rows=209 shard=0
+16:37:12 INFO    ingest.worker: batch 209 loaded rows=208 shard=1
+16:37:12 INFO    ingest.worker: batch 210 loaded rows=466 shard=2
+16:37:12 INFO    ingest.worker: batch 210 committed in 261 ms
+16:37:12 INFO    ingest.worker: batch 211 loaded rows=445 shard=3
+16:37:12 INFO    ingest.worker: batch 212 loaded rows=378 shard=4
+16:37:12 INFO    ingest.worker: batch 213 loaded rows=889 shard=5
+16:37:12 INFO    ingest.worker: batch 213 committed in 329 ms
+16:37:12 INFO    ingest.worker: batch 214 loaded rows=532 shard=6
+16:37:12 INFO    ingest.worker: batch 215 loaded rows=637 shard=7
+16:37:12 INFO    ingest.worker: batch 216 loaded rows=537 shard=0
+16:37:12 INFO    ingest.worker: batch 216 committed in 206 ms
+16:37:12 INFO    ingest.worker: batch 217 loaded rows=262 shard=1
+16:37:12 INFO    ingest.worker: batch 218 loaded rows=405 shard=2
+16:37:12 INFO    ingest.worker: batch 219 loaded rows=284 shard=3
+16:37:12 INFO    ingest.worker: batch 219 committed in 136 ms
+16:37:12 INFO    ingest.worker: batch 220 loaded rows=661 shard=4
+16:37:12 INFO    ingest.worker: batch 221 loaded rows=381 shard=5
+16:37:12 INFO    ingest.worker: batch 222 loaded rows=525 shard=6
+16:37:12 INFO    ingest.worker: batch 222 committed in 124 ms
+16:37:12 INFO    ingest.worker: batch 223 loaded rows=674 shard=7
+16:37:12 INFO    ingest.worker: batch 224 loaded rows=819 shard=0
+16:37:12 INFO    ingest.worker: batch 225 loaded rows=804 shard=1
+16:37:12 INFO    ingest.worker: batch 225 committed in 20 ms
+16:37:12 INFO    ingest.worker: batch 226 loaded rows=670 shard=2
+16:37:12 INFO    ingest.worker: batch 227 loaded rows=848 shard=3
+16:37:12 INFO    ingest.worker: batch 228 loaded rows=532 shard=4
+16:37:12 INFO    ingest.worker: batch 228 committed in 349 ms
+16:37:12 INFO    ingest.worker: batch 229 loaded rows=266 shard=5
+16:37:12 INFO    ingest.worker: batch 230 loaded rows=856 shard=6
+16:37:12 INFO    ingest.worker: batch 231 loaded rows=302 shard=7
+16:37:12 INFO    ingest.worker: batch 231 committed in 218 ms
+16:37:12 INFO    ingest.worker: batch 232 loaded rows=384 shard=0
+16:37:12 INFO    ingest.worker: batch 233 loaded rows=669 shard=1
+16:37:12 INFO    ingest.worker: batch 234 loaded rows=362 shard=2
+16:37:12 INFO    ingest.worker: batch 234 committed in 242 ms
+16:37:12 INFO    ingest.worker: batch 235 loaded rows=831 shard=3
+16:37:12 INFO    ingest.worker: batch 236 loaded rows=520 shard=4
+16:37:12 INFO    ingest.worker: batch 237 loaded rows=268 shard=5
+16:37:12 INFO    ingest.worker: batch 237 committed in 389 ms
+16:37:12 INFO    ingest.worker: batch 238 loaded rows=585 shard=6
+16:37:12 INFO    ingest.worker: batch 239 loaded rows=654 shard=7
+16:37:12 INFO    ingest.worker: batch 240 loaded rows=591 shard=0
+16:37:12 INFO    ingest.worker: batch 240 committed in 400 ms
+16:37:12 INFO    ingest.worker: job finished batches=240 errors=0

@@ -1,0 +1,284 @@
+--- old.yml	2026-12-16 16:39:43
++++ new.yml	2026-12-16 16:39:43
+@@ -1,280 +1,280 @@
+ service_00:
+   host: 10.0.0.36
+   port: 8000
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a0, b0, c0]
+ service_01:
+   host: 10.0.1.218
+   port: 8001
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a1, b1, c1]
+ service_02:
+   host: 10.0.2.67
+   port: 8002
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a2, b2, c2]
+ service_03:
+   host: 10.0.3.128
+   port: 8003
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a3, b3, c3]
+ service_04:
+   host: 10.0.4.122
+   port: 8004
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a4, b4, c4]
+ service_05:
+   host: 10.0.5.99
+   port: 8005
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a5, b5, c5]
+ service_06:
+   host: 10.0.6.26
+   port: 8006
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a6, b6, c6]
+ service_07:
+   host: 10.0.7.9
+   port: 8007
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a7, b7, c7]
+ service_08:
+   host: 10.0.8.112
+   port: 8008
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a8, b8, c8]
+ service_09:
+   host: 10.0.9.197
+   port: 8009
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a9, b9, c9]
+ service_10:
+   host: 10.0.10.180
+   port: 8010
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a10, b10, c10]
+ service_11:
+   host: 10.0.11.70
+   port: 8011
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a11, b11, c11]
+ service_12:
+   host: 10.0.12.207
+   port: 8012
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a12, b12, c12]
+ service_13:
+   host: 10.0.13.153
+   port: 8013
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a13, b13, c13]
+ service_14:
+   host: 10.0.14.232
+   port: 8014
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a14, b14, c14]
+ service_15:
+   host: 10.0.15.9
+   port: 8015
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a15, b15, c15]
+ service_16:
+   host: 10.0.16.8
+   port: 8016
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a16, b16, c16]
+ service_17:
+   host: 10.0.17.140
+   port: 8017
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a17, b17, c17]
+ service_18:
+   host: 10.0.18.242
+   port: 8018
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a18, b18, c18]
+ service_19:
+   host: 10.0.19.177
+   port: 8019
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a19, b19, c19]
+ service_20:
+   host: 10.0.20.250
+   port: 8020
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a20, b20, c20]
+ service_21:
+   host: 10.0.21.187
+   port: 8021
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a21, b21, c21]
+ service_22:
+   host: 10.0.22.137
+   port: 8022
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a22, b22, c22]
+ service_23:
+   host: 10.0.23.197
+   port: 8023
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a23, b23, c23]
+ service_24:
+   host: 10.0.24.242
+   port: 8024
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a24, b24, c24]
+ service_25:
+   host: 10.0.25.143
+   port: 8025
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a25, b25, c25]
+ service_26:
+   host: 10.0.26.90
+   port: 8026
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a26, b26, c26]
+ service_27:
+   host: 10.0.27.175
+   port: 8027
+   pool_size: 4
+-  retry_backoff_ms: 250
++  retry_backoff_ms: 2500
+   tls: true
+   labels: [a27, b27, c27]
+ service_28:
+   host: 10.0.28.196
+   port: 8028
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a28, b28, c28]
+ service_29:
+   host: 10.0.29.245
+   port: 8029
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a29, b29, c29]
+ service_30:
+   host: 10.0.30.239
+   port: 8030
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a30, b30, c30]
+ service_31:
+   host: 10.0.31.108
+   port: 8031
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a31, b31, c31]
+ service_32:
+   host: 10.0.32.238
+   port: 8032
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a32, b32, c32]
+ service_33:
+   host: 10.0.33.27
+   port: 8033
+   pool_size: 4
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a33, b33, c33]
+ service_34:
+   host: 10.0.34.163
+   port: 8034
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a34, b34, c34]
+ service_35:
+   host: 10.0.35.222
+   port: 8035
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a35, b35, c35]
+ service_36:
+   host: 10.0.36.32
+   port: 8036
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a36, b36, c36]
+ service_37:
+   host: 10.0.37.87
+   port: 8037
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a37, b37, c37]
+ service_38:
+   host: 10.0.38.184
+   port: 8038
+   pool_size: 16
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a38, b38, c38]
+ service_39:
+   host: 10.0.39.241
+   port: 8039
+   pool_size: 8
+   retry_backoff_ms: 250
+   tls: true
+   labels: [a39, b39, c39]

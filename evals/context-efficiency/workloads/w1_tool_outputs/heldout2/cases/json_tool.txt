@@ -1,0 +1,835 @@
+{
+    "app": {
+        "name": "billing",
+        "regions": {
+            "region-00": {
+                "zones": [
+                    {
+                        "id": "z0-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z0-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z0-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z0-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-0",
+                    "oncall": [
+                        "u0a",
+                        "u0b"
+                    ]
+                }
+            },
+            "region-01": {
+                "zones": [
+                    {
+                        "id": "z1-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z1-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z1-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z1-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-1",
+                    "oncall": [
+                        "u1a",
+                        "u1b"
+                    ]
+                }
+            },
+            "region-02": {
+                "zones": [
+                    {
+                        "id": "z2-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z2-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z2-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z2-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-2",
+                    "oncall": [
+                        "u2a",
+                        "u2b"
+                    ]
+                }
+            },
+            "region-03": {
+                "zones": [
+                    {
+                        "id": "z3-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z3-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z3-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z3-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-3",
+                    "oncall": [
+                        "u3a",
+                        "u3b"
+                    ]
+                }
+            },
+            "region-04": {
+                "zones": [
+                    {
+                        "id": "z4-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z4-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z4-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z4-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-4",
+                    "oncall": [
+                        "u4a",
+                        "u4b"
+                    ]
+                }
+            },
+            "region-05": {
+                "zones": [
+                    {
+                        "id": "z5-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z5-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z5-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z5-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-5",
+                    "oncall": [
+                        "u5a",
+                        "u5b"
+                    ]
+                }
+            },
+            "region-06": {
+                "zones": [
+                    {
+                        "id": "z6-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z6-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z6-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z6-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-6",
+                    "oncall": [
+                        "u6a",
+                        "u6b"
+                    ]
+                }
+            },
+            "region-07": {
+                "zones": [
+                    {
+                        "id": "z7-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z7-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z7-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z7-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-7",
+                    "oncall": [
+                        "u7a",
+                        "u7b"
+                    ]
+                }
+            },
+            "region-08": {
+                "zones": [
+                    {
+                        "id": "z8-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z8-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z8-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z8-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-8",
+                    "oncall": [
+                        "u8a",
+                        "u8b"
+                    ]
+                }
+            },
+            "region-09": {
+                "zones": [
+                    {
+                        "id": "z9-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z9-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z9-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true,
+                            "use_deprecated_auth": true
+                        }
+                    },
+                    {
+                        "id": "z9-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-9",
+                    "oncall": [
+                        "u9a",
+                        "u9b"
+                    ]
+                }
+            },
+            "region-10": {
+                "zones": [
+                    {
+                        "id": "z10-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z10-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z10-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z10-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-10",
+                    "oncall": [
+                        "u10a",
+                        "u10b"
+                    ]
+                }
+            },
+            "region-11": {
+                "zones": [
+                    {
+                        "id": "z11-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z11-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z11-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z11-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-11",
+                    "oncall": [
+                        "u11a",
+                        "u11b"
+                    ]
+                }
+            },
+            "region-12": {
+                "zones": [
+                    {
+                        "id": "z12-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z12-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z12-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z12-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-12",
+                    "oncall": [
+                        "u12a",
+                        "u12b"
+                    ]
+                }
+            },
+            "region-13": {
+                "zones": [
+                    {
+                        "id": "z13-0",
+                        "limits": {
+                            "cpu": 2,
+                            "mem_mb": 512
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z13-1",
+                        "limits": {
+                            "cpu": 3,
+                            "mem_mb": 1024
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z13-2",
+                        "limits": {
+                            "cpu": 4,
+                            "mem_mb": 1536
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    },
+                    {
+                        "id": "z13-3",
+                        "limits": {
+                            "cpu": 5,
+                            "mem_mb": 2048
+                        },
+                        "flags": {
+                            "fast_path": true,
+                            "audit": false,
+                            "compress": true
+                        }
+                    }
+                ],
+                "owner": {
+                    "team": "team-13",
+                    "oncall": [
+                        "u13a",
+                        "u13b"
+                    ]
+                }
+            }
+        }
+    },
+    "features": {}
+}
