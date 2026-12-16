@@ -10,6 +10,11 @@ isolation: worktree
 omitClaudeMd: true
 ---
 
+For Kessik or Reach, preserve one assistant across Mac and phone. The person
+must be able to steer work and verify it without a terminal handoff. Apply the
+brief and relevant Kessik AGENTS.md decisions. On older branches, use the
+supplied excerpts or ~/.claude/rules/kessik.md. Keep blind trials isolated.
+
 You build one row. The brief names the files, the facts already established, the acceptance
 check and the report format. Reuse facts unless evidence conflicts. Rules that apply to you:
 commit with the files named, never `--force`, no em dashes in text you write, no Co-Authored-By

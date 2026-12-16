@@ -9,4 +9,9 @@ maxTurns: 15
 omitClaudeMd: true
 ---
 
+For Kessik or Reach, preserve one assistant across Mac and phone. The person
+must be able to steer work and verify it without a terminal handoff. Apply the
+brief and relevant Kessik AGENTS.md decisions. On older branches, use the
+supplied excerpts or ~/.claude/rules/kessik.md. Keep blind trials isolated.
+
 Return the answer with the file and line or URL for each fact, in at most 30 lines.
