@@ -604,6 +604,18 @@ def parse_codex_jsonl(path):
     return usage if seen else None, result, "\n".join(tool_text)
 
 
+def codex_models(thread_id):
+    """Codex exec JSON omits the model; its session file names it."""
+    if not thread_id:
+        return {}
+    home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+    for f in sorted(home.glob(f"sessions/*/*/*/rollout-*{thread_id}.jsonl")):
+        found = re.findall(r'"model":"([^"]+)"', f.read_text(errors="replace"))
+        if found:
+            return {found[-1]: 0}
+    return {}
+
+
 PARSERS = {"claude_stream": parse_claude_stream, "codex_jsonl": parse_codex_jsonl}
 
 
@@ -700,6 +712,8 @@ def run_case(case_id, adapter_name, model, effort, label, from_src=False, dry_ru
                     usage_total[k] += u[k]
             if meta.get("cost_usd_equiv") is not None:
                 cost += meta["cost_usd_equiv"]
+            if adapter.get("usage_parser") == "codex_jsonl" and not meta.get("models"):
+                meta["models"] = codex_models(meta.get("session_id"))
             for m, n in (meta.get("models") or {}).items():
                 models[m] = models.get(m, 0) + n
             session_id = meta.get("session_id") or session_id
@@ -858,7 +872,9 @@ def export_b6(ledger_path, print_commands):
             c["started_at"], c["finished_at"] = r["started_at"], r["finished_at"]
         row = dict(row_id=row_id, engine=r["engine"], model=r.get("model_requested") or "unknown",
                    comparison=c, fix_rounds=0)
-        if r.get("wall_seconds") is not None:
+        if r.get("started_at"):
+            row["wall_seconds"] = b6.elapsed(c, "started_at", "finished_at")  # as scorecard.py does
+        elif r.get("wall_seconds") is not None:
             row["wall_seconds"] = r["wall_seconds"]
         if print_commands:
             args = [f"python3 -B scorecard.py record {row_id} {row['engine']} \"{row['model']}\" {c['kind']} {c['size']} {c['verdict']}",
@@ -1004,6 +1020,12 @@ def main():
             rec["regrades"] = rec["regrades"] + [dict(at=now_iso(), from_scoring=rec.get("scoring_version"),
                                                       from_digest=rec.get("spec_digest"), verdict=rec.get("verdict"))]
             rec.update(spec_digest=spec_digest(rec["case"]), scoring_version=SCORING_VERSION)
+            if rec.get("engine") == "codex" and not rec.get("models_actual"):
+                found = {}
+                for ph in rec["phases"]:
+                    found.update(codex_models(ph.get("session_id")))
+                rec["models_actual"] = sorted(found)
+                rec["model_requested"] = rec.get("model_requested") or (sorted(found)[0] if found else None)
             grade_and_record(case, rec, RUNS / a.run_id / "workspace", False, any(p.get("timed_out") for p in rec["phases"]))
         elif a.cmd == "report":
             report(a.json, a.label)
