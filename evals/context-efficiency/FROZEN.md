@@ -45,3 +45,14 @@ Prices are API price ratios (`tools/usage_ledger.py`); subscription weights are 
 
 One ledger in `private/search.db`: 4 hours, 50 minute verification reserve, 6 candidates.
 Stop after two candidates in a row without a verified gain.
+
+## Addendum (2026-12-16, no criteria changed)
+
+- W2 was described above at freeze time, but its scenarios and scorer were written after this
+  file and committed together with the ledger tool (commit ecdd46d). The scenarios were written
+  before the capsule code and were not changed after it was scored.
+- W1 held-out set 1 was scored once against candidate 1, then used to diagnose candidate 2, so
+  it is a development set after that point. Held-out set 2 was built afterwards by another
+  separate agent and scored once against candidate 2.
+- The replay had two defects found during the work (reset loop, free requests after a real
+  compaction). Both were fixed with tests that fail on the old code; only fixed numbers are used.

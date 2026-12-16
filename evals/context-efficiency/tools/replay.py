@@ -11,10 +11,12 @@ Levers (each can be switched on alone or together):
            measured first-request context. --prefix-scope workers|all.
   digest   Replace each tool output above --pass-chars with --digest-ratio of its
            size. A fraction --miss of digested outputs lose a needed fact; the
-           replay then charges the full output again for the rest of the session.
-  reset    When a session's context grows --reset-at tokens above its start,
-           restart from the prefix plus a capsule of --capsule tokens, then pay
-           --rediscover tokens of fresh reading and --reorient output tokens.
+           replay then charges the full output again for the rest of the session
+           and one extra request to read it.
+  reset    When a session's context grows --reset-at tokens above its start (or
+           its last reset or real compaction), restart from the prefix plus a
+           capsule of --capsule tokens, then pay --rediscover tokens of fresh
+           reading, --reorient output tokens and --reorient-requests extra reads.
   cache    Upper bound: no cache rebuilds (rebuild writes become reads).
 
   replay.py [--since DATE] [--engine claude|codex] [--levers prefix,digest,reset]
@@ -43,6 +45,7 @@ def session_cost(s, w, a, levers):
     comp = sorted(s.compaction_times)
     n = len(reqs)
     removed = [0.0] * (n + 1)   # tokens removed from context at request i (difference array)
+    misses = [0.0] * (n + 1)    # expected extra requests at i from digest misses
 
     def remove_from(i, tokens):
         if i >= n or tokens <= 0:
@@ -67,6 +70,8 @@ def session_cost(s, w, a, levers):
             # Expected value of a miss: the agent reads the full output again.
             remove_from(i, saved * (1 - a.miss))
             extra_write += chars / 4 * a.miss
+            if i < n:
+                misses[i] += a.miss   # one more request to read the full log
 
     out_extra = 0
     write_extra = extra_write
@@ -76,9 +81,21 @@ def session_cost(s, w, a, levers):
     start = first - prefix_cut
     floor = start
     prev_ctx = None
+    extra_read = 0.0
+    ci = 0
     for i, r in enumerate(reqs):
         running += removed[i]
+        compacted = False
+        while ci < len(comp) and comp[ci] <= r.t:
+            # A real compaction already shrank the context: the counterfactual
+            # offset no longer applies, and growth restarts from here.
+            ci += 1
+            offset = 0.0
+            floor = None
+            compacted = True
         ctx = max(0.0, r.context - prefix_cut - running - offset)
+        if floor is None:
+            floor = ctx
         if 'reset' in levers and ctx - floor > a.reset_at:
             new_ctx = (a.prefix if prefix_cut else start) + a.capsule + a.rediscover
             offset += ctx - new_ctx
@@ -86,17 +103,19 @@ def session_cost(s, w, a, levers):
             floor = new_ctx  # growth is measured from the restarted context
             write_extra += a.capsule + a.rediscover
             out_extra += a.reorient
+            extra_read += a.reorient_requests * new_ctx
             prev_ctx = None
         # Split the new context into write and read like the original request:
         # its own new tokens are written, the rest is read from cache.
         own_new = r.input + r.cache_write
-        if 'cache' in levers and prev_ctx is not None:
+        if 'cache' in levers and prev_ctx is not None and not compacted and r.context >= reqs[i - 1].context:
             own_new = min(own_new, max(0.0, r.context - (reqs[i - 1].context if i else 0)))
         write = min(ctx, own_new)
         read = max(0.0, ctx - write)
         total += cost(w, 0, write, read, r.output)
+        extra_read += misses[i] * ctx
         prev_ctx = ctx
-    total += write_extra * w['cache_write'] + out_extra * w['output']
+    total += write_extra * w['cache_write'] + out_extra * w['output'] + extra_read * w['cache_read']
     return base, total
 
 
@@ -114,6 +133,8 @@ def main(argv=None):
     ap.add_argument('--capsule', type=float, default=2000)
     ap.add_argument('--rediscover', type=float, default=30000)
     ap.add_argument('--reorient', type=float, default=3000)
+    ap.add_argument('--reorient-requests', type=float, default=5,
+                    help='extra requests after each reset, charged as reads of the new context')
     ap.add_argument('--profile', help='price profile from usage_ledger.PROFILES')
     ap.add_argument('--json', action='store_true')
     a = ap.parse_args(argv)

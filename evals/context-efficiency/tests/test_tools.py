@@ -82,7 +82,7 @@ class Digest(unittest.TestCase):
 
 class Replay(unittest.TestCase):
     def args(self, **kw):
-        a = dict(prefix=20000, prefix_scope='workers', pass_chars=4000, digest_ratio=0.2, miss=0.0,
+        a = dict(reorient_requests=5, prefix=20000, prefix_scope='workers', pass_chars=4000, digest_ratio=0.2, miss=0.0,
                  reset_at=100000, capsule=2000, rediscover=30000, reorient=3000)
         a.update(kw)
         return argparse.Namespace(**a)
@@ -115,7 +115,23 @@ class Replay(unittest.TestCase):
         w = U.PROFILES['opus-5.5']
         s = self.session()
         base, new = replay.session_cost(s, w, self.args(reset_at=30000, rediscover=60000), {'reset'})
-        self.assertLess(new, base * 1.5)
+        self.assertLess(new, base * 2)  # a reset on every request costs about 5x
+
+    def test_compaction_does_not_make_requests_free(self):
+        w = U.PROFILES['opus-5.5']
+        s = self.session()
+        # A real compaction at request 30 drops the context to 70K.
+        s.compaction_times = [29.5]
+        for r in s.requests[30:]:
+            r.cache_read -= 80000
+        base, new = replay.session_cost(s, w, self.args(reset_at=40000, rediscover=0, capsule=0), {'reset'})
+        # After a real compaction the requests carry their real context again,
+        # so they cost at least what they cost in the baseline.
+        after = sum(replay.cost(w, r.input, r.cache_write, r.cache_read, r.output) for r in s.requests[30:])
+        pre = U.Session('claude', 's')
+        pre.requests = s.requests[:30]
+        _, pre_new = replay.session_cost(pre, w, self.args(reset_at=40000, rediscover=0, capsule=0), {'reset'})
+        self.assertGreaterEqual(new, pre_new + after)
 
     def test_prefix_only_for_workers_by_default(self):
         w = U.PROFILES['opus-5.5']

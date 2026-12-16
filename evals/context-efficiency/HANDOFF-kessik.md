@@ -41,8 +41,8 @@ computed from the columns above:
 | Tool output share of context reads | 19% | 51% | Size of the output-digest lever |
 | Late / early context per session | 1.47 | 1.69 | Growth across implement, verify, repair |
 
-A run report that shows these for one request family (lead plus workers) answers "why did this
-run use 367M tokens" without reading any chat text.
+A run report that shows these for one request family (lead plus workers) explains a large token
+total without reading any chat text.
 
 ## 3. Tools that can run beside an agent
 
