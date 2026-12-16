@@ -119,3 +119,65 @@ The writer checks file contents and digest at submission. Totals summarize the s
 decision. They do not recheck external files. The coordinator must verify identities,
 evidence and reasoning before submission. The writer checks consistency and cannot
 authenticate a reviewer or establish that a physical assumption is true.
+
+## Compare engineering tasks
+
+The coordinator records one result for each completed or stopped coding task. Use the
+same ID across retries. Give an independent trial a different ID. Use only a project
+alias and a unique, opaque task number. Never include prompts, code, paths, account
+names or personal data. The scorecard uses the B6 writer and keeps the file on this Mac
+at `~/.local/state/agent-outcomes/outcomes.jsonl`. It does not read chat histories.
+
+Run from `~/Developer/zach-short/claude-home/scripts/outcomes`. For example, for a
+reviewed task with known dates and one fix, use the format below with actual values.
+
+```sh
+python3 -B scorecard.py record project/42 claude "Example model" fix medium pass \
+  --effort medium --first-pass no --fix-rounds 1 \
+  --first-request-at 2026-12-01T12:00:00Z --started-at 2026-12-01T12:02:00Z \
+  --finished-at 2026-12-01T12:18:00Z --queue-seconds 80 --review-seconds 120
+python3 -B scorecard.py report
+```
+
+- Assign kind and size from the original request. Use `feature`, `fix`, `refactor`,
+  `tests`, `review` or `other`. Use `small` for an exact change, `medium` for one
+  behavior and `large` for interacting behaviors. Use `unknown` when evidence is absent.
+- Attribute the full run to the lead engine and model. Use `mixed` for shared leadership.
+  Use `unknown` if needed. Effort is the requested level. A group describes the workflow
+  under that lead. It does not isolate the contribution of one worker.
+- Record `pass` only when all required checks and reviews pass. Record `fail`, `held`,
+  `stopped` or `unknown` otherwise. A pass is separate from owner acceptance. Use
+  `--first-pass yes` only for a verified result without repair. Record known
+  `--owner-repair-messages` and `--owner-minutes`. Omit unknown measurements.
+- Measure elapsed time from assignment through the final verdict, including queue,
+  fixes and review. Use `--wall-seconds` if only that duration is known. Keep the
+  original request and acceptance clock separate. Never add overlapping worker times.
+
+### A fair contest
+
+Use matched trials only for already authorized work. Do not duplicate normal builds
+to fill this report. Freeze the same starting revision, inputs, tools, resources,
+time boundary, checks and quality rubric before either trial. Use the SHA-256 digest
+of that shared specification as `--pair` on both records. Give each trial a separate
+row ID. Keep expected answers hidden. Include all attempts in one result per entrant.
+The report skips unmatched cases and pairs with duplicate entrants.
+
+1. Quality decides first. A pass beats a failed check. Two failures have no winner.
+   With two passes, use an independent blind score from the fixed rubric as
+   `--quality` (integer 0 to 100). Account for correctness, usability and repairs
+   in the rubric. Never let a builder score its own work.
+2. On equal quality the smaller `--total-tokens` wins. Include planning, tools,
+   coordination, builders, retries and reviewers. Count uncached and cached input
+   and output once each, including reasoning already in output. Omit a partial
+   total. Token counts do not measure subscription cost.
+3. On equal tokens the shorter elapsed time wins. Equal time leaves a tie. Missing
+   evidence at any deciding level leaves the result open. A later regression
+   suspends the result for review. No result changes model routing or approvals.
+
+Record actual owner acceptance once. Run follow-ups only after checking the result.
+The report lists outstanding checks after 7 and 30 days. There is no background job.
+
+```sh
+python3 -B scorecard.py accept project/42 2026-12-01T12:25:00Z
+python3 -B outcomes.py follow-up "$HOME/.local/state/agent-outcomes/outcomes.jsonl" project/42 day_7 --regressions 0
+```

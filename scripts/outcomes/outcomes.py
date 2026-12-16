@@ -172,11 +172,51 @@ def validate_optimization(value):
         raise InvalidRecord("optimization.target_met conflicts with a positive gap")
 
 
+def validate_comparison(record):
+    fields = ("kind", "size", "effort", "verdict")
+    c = record["comparison"]
+    object_fields(c, "comparison", (*fields, "pair", "first_pass", "quality", "total_tokens", "started_at",
+                                  "finished_at", "queue_seconds", "review_seconds"), fields)
+    choice(c["kind"], "kind", ("feature", "fix", "refactor", "tests", "review", "other"))
+    choice(c["size"], "size", ("small", "medium", "large", "unknown"))
+    choice(c["effort"], "effort", ("low", "medium", "high", "xhigh", "max", "unknown"))
+    choice(c["verdict"], "verdict", ("pass", "fail", "held", "stopped", "unknown"))
+    if "pair" in c:
+        label(c["pair"], "pair", r"[0-9a-f]{64}")
+    for key in ("quality", "total_tokens"):
+        number(c.get(key), key, count=True)
+    if c.get("quality") is not None and c["quality"] > 100:
+        raise InvalidRecord("quality must be in 0..100")
+    if c.get("total_tokens") == 0:
+        raise InvalidRecord("Use an unknown for missing token usage")
+    if c.get("total_tokens") and sum(n or 0 for n in (record.get("tokens_by_role") or {}).values()) > c["total_tokens"]:
+        raise InvalidRecord("role counts exceed total tokens")
+    boolean(c.get("first_pass"), "first_pass")
+    if c.get("first_pass") and (record.get("fix_rounds") or c["verdict"] != "pass"):
+        raise InvalidRecord("first_pass needs a pass with no fix rounds")
+    if c["verdict"] != "pass" and (record.get("accepted") or record.get("accepted_at")):
+        raise InvalidRecord("acceptance requires a passing verdict")
+    start = timestamp(c.get("started_at"), "started_at")
+    end = timestamp(c.get("finished_at"), "finished_at")
+    if start and end:
+        seconds = (end - start).total_seconds()
+        if seconds < 0 or record.get("wall_seconds") != seconds:
+            raise InvalidRecord("wall_seconds must match the start and finish")
+    accepted = timestamp(record.get("accepted_at"), "accepted_at")
+    if accepted and end and accepted < end:
+        raise InvalidRecord("Acceptance cannot precede the verdict")
+    for field in ("queue_seconds", "review_seconds"):
+        n = c.get(field)
+        number(n, field)
+        if n is not None and record.get("wall_seconds") is not None and n > record["wall_seconds"]:
+            raise InvalidRecord(f"{field} exceeds wall_seconds")
+
+
 def validate(record):
     required = ("row_id", "engine", "model")
     object_fields(record, "record", (
         *required, *TIMESTAMPS, *COUNTS, *MEASURES, "mode", "accepted",
-        "tokens_by_role", "usage_before", "usage_after", "follow_ups", "optimization",
+        "tokens_by_role", "usage_before", "usage_after", "follow_ups", "optimization", "comparison",
     ), required)
     label(record["row_id"], "row_id", IDENTIFIER)
     for field in ("engine", "model"):
@@ -213,6 +253,8 @@ def validate(record):
         validate_optimization(record.get("optimization"))
     elif record.get("optimization") is not None:
         raise InvalidRecord("optimization requires optimize or research mode")
+    if "comparison" in record:
+        validate_comparison(record)
     return record
 
 
@@ -289,6 +331,8 @@ def write_records(path, records):
 def matching_retry(existing, submitted):
     # A replay can predate follow-ups. It must agree on every count it supplies.
     current, retry = existing.copy(), submitted.copy()
+    if "comparison" in current and "accepted_at" not in retry:
+        current.pop("accepted_at", None)
     known = current.pop("follow_ups", None) or {}
     supplied = retry.pop("follow_ups", None) or {}
     return current == retry and all(

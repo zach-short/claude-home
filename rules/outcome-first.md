@@ -34,3 +34,10 @@ required work and checks. Carry these limits and evidence into fresh briefs.
 
 For optimization or a disputed limit, read `~/.claude/reference/outcome-first.md`.
 Use its local counter for repeated searches. No proof or tool is needed for routine tasks.
+
+For software builds and fixes, the coordinator records one private result per task,
+including failures and holds, when local access permits. Use the actual lead model,
+requested effort, total tokens across all workers and elapsed time when known. See
+`~/Developer/zach-short/claude-home/scripts/outcomes/README.md` under "Compare engineering
+tasks". Compare matched trials by quality, then tokens, then time. Do not duplicate
+work for scoring. Skip logging if unavailable. Preserve frozen experiments.
