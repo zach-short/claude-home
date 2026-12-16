@@ -1,49 +1,33 @@
 ---
 name: scope
-description: Open a piece of work the right way — ground truth first, then a scope document that makes the owner's decisions cheap. Use when the user says "let's build X", "I want to add X", or asks to plan a feature, before any code is written.
+description: Clarify the outcome, boundaries and decisions for a feature or sweep. Use for planning, unresolved product choices or an explicit scope gate. Skip repeat planning for settled work.
 disable-model-invocation: true
 ---
 
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 -->
-
 # /scope
 
-When the owner says "let's build X": **say nothing back until ground truth is done.** No
-clarifying questions first — the audit answers most of them, and the rest are asked in one
-batch at the gate.
+Read `~/.claude/reference/sweeps.md`. Start with the owner's desired result,
+relevant decisions, project constraints and current evidence. Verify any
+assumption that could change the plan. Check prior decisions before reopening
+a question. Treat suspected causes as leads. Use only authorized data.
 
-## 1 — Read first
+For a clear change, a short statement of the result, hardest case, boundaries
+and acceptance evidence is enough. For related changes, scope the combined
+experience once. Carry previous answers forward. Skip a new document or approval
+round when no project rule, owner choice or uncertainty requires one.
 
-The code standard in full, the router file, and any existing doc that overlaps — **including
-the archive index**. That last one is what stops a project re-deciding something already
-settled.
+For a material decision, give the verified facts and sources that change the
+choice, the viable options and their tradeoffs. Recommend one and explain why.
+Identify the consequence of waiting. For an explicit scope document or required
+gate, keep the project's format, citations, open decisions, risks and exclusions.
+Record the answer, date and scope. Never treat a recommendation as consent.
 
-## 2 — Ground truth, before proposing anything
+Apply recommended reversible defaults. Ask the owner only for unresolved
+product choices or authorization, in one short batch where possible. In an
+unattended run, return those questions to the coordinator. Hold affected work.
+A required scope gate remains in force until its authorized decision is recorded.
 
-Read the tree and the live data. Output is a table — claim, verified state, citation — dated
-absolutely. Every claim carries a `file:line`, a query, or a commit. **Grep before recording
-an absence**: "nothing does X" is the most expensive kind of wrong claim, because everything
-downstream is built on it. This stage routinely finds the work is not the shape the request
-assumed.
-
-## 3 — The scope document
-
-Its job is to make the owner's decisions cheap. **It proposes and decides nothing.**
-
-1. **What exists, verified `<date>`** — the ground-truth table, first, because every
-   option is only meaningful against it.
-2. **What this is / what this is not** — the non-scope list is as load-bearing as the scope
-   list and gets skipped constantly; without it every parked item is relitigated mid-build.
-3. **Options** — each with a real defense **including the strongest argument against it**,
-   which is what stops that argument coming back in three weeks as a new objection.
-4. **Dials** — every number the design leaves open, each with a recommended default, destined
-   for config rather than a constant hardcoded twice.
-5. **Hazards this work walks into.**
-6. **Open questions** — the batch for the gate.
-
-## 4 — The gate
-
-Stop. Ask in **one batched question, in chat, in the same turn** the scope doc is finished.
-Every option carries a marked recommendation — never present a survey with no opinion. For
-user-facing copy, offer 2–3 real variations in different registers. Record every answer with
-its date, in the doc, the same turn it is given.
+A planning request ends with the plan. When implementation was requested,
+return the settled outcome to the current sweep and continue authorized work.
+Leave architecture, sequencing and tools open except for actual dependencies,
+required checks, privacy and explicit owner constraints.

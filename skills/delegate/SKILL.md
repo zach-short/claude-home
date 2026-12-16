@@ -1,17 +1,17 @@
 ---
 name: delegate
 effort: medium
-description: Build one ratified board row or planned phase with a builder subagent and a separate auditor, each in its own worktree on the right model, then sign it off. Use when a row has cleared its gate and you want it built, reviewed and recorded without opening a new session.
+description: Deliver a scoped board row in isolation. Verify the result and select independent review by the consequences of a failure. Use for delegated work and Autopilot workers.
 ---
 
 <!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
 
 # /delegate
 
-Runs one item that has already cleared its gate to done: claim it, build it in a subagent, audit
-the build in a second subagent, and sign it off, with no person opening a fresh session or pasting
-a prompt across. It drives the working standard's rules on model selection, the context budget,
-parallel sessions and closing work. It replaces none of them.
+Use `~/.claude/reference/sweeps.md` for first-pass quality, review and feedback.
+A row delivers one observable outcome inside the current sweep. A builder owns
+its result. The coordinator owns the board, risk decision and combined check.
+Keep explicit project gates, review requirements and holds.
 
 ## The tiers
 
@@ -54,27 +54,20 @@ honored, hold only that assignment. Never claim an unobserved effective level.
 
 ## 0. Preconditions
 
-- **The item has cleared its gate.**
-  On the board (`PASSOFF.md`): an `OPEN` row with a model and a written prompt, every item
-  its "Waits on" names `COMMITTED` or gone from the table at a fold (a `DONE` item is built
-  but not yet committed, so wait for its commit), and no "scope first". Otherwise
-  stop and run `/scope`.
-- **Open owner questions are asked here**, in chat, in one batch, before step 1. A subagent cannot
-  reach the owner, so a question is never handed to a builder to guess at. Under
-  `/autopilot` its opening round asked them, and a row whose questions it did not reach is
-  held.
-- **Time the owner's attention**, from the message that typed `/delegate` to the sign-off. Read
-  the time from `date` when each owner message arrives, and before you post each question to the
-  owner, and write each as an absolute time with its zone. Step 4's record, or a hold's dated
-  note, then ends with one **Owner** line: the owner's messages counted, each with its time, and
-  for each answered question the time it was posted, the time of the answer and the whole
-  minutes between them, summed. A hold that writes no note posts the line in chat. Where step 5
-  runs several items, each message goes on the line of the item it concerns, and a message about
-  several goes on the first one's. Under
-  `/autopilot`, each time goes under **Owner** in the run's state file when it arrives,
-  and the row's record has no **Owner** line: the run's rundown counts them.
+- Read the item, original goal, relevant decisions and exclusions. Respect board
+  dependencies and live claims. A missing prerequisite holds the row. Planning
+  cannot clear a missing commit. Use `/scope` only for unsettled scope or when
+  required. Preserve any explicit owner gate. Apply approved project choices
+  and recommended reversible defaults. Ask once for material unknowns. Under
+  Autopilot return those to the coordinator and continue independent work.
+- Record the worst credible consequence, required independent checks and any
+  review-before-landing boundary. Record the actual request and owner decisions
+  once in the sweep record. Keep required times, evidence and experiment fields.
+  Use observed data only. Never ask the builder to score itself.
+
 - **A Deep item is held** unless the person typed `/delegate` on that item in this session, or lifted it in
-  `/autopilot`'s opening round.
+  the current `/autopilot` run by explicitly naming that row. A later explicit
+  lift applies only to the named work after a fresh dependency and budget check.
   That is the authorization: say so in one line, and record it in the sign-off. A `/delegate` you
   loaded on your own lifts nothing. A named Deep item gets a Deep builder, and then an
   independent Deep review in step 3.
@@ -109,7 +102,7 @@ write the brief:
   documents the item cites, that git does not track here. Give its absolute path in this
   checkout, to be read and never written, or carry the lines the builder needs in the brief.
 - Pick the patch path: an absolute path outside the repo, such as a file in this session's
-  scratch or temp directory. The auditor in step 3 reproduces the build from it.
+  scratch or temp directory. Keep the patch available for step 3.
 - Write the base branch's name and the patch path where the rules below say `<base>` and
   `<patch>`.
 - Pick the branch name, `row-<N>-build`, and write it where the rules below say `<name>`.
@@ -118,21 +111,21 @@ write the brief:
   so a cleanup that finds worktrees by their folder name still finds it. From here on, a
   subagent's branch is the name its report gives, never the one the Agent tool returned.
 
-Its brief opens with this template, filled in, then the item's own prompt in full, then the relay
-contract below, then these rules:
+Give the worker a brief it can act on without a second planning pass.
+Carry fixed owner instructions, exclusions, established facts and necessary
+evidence inline. Link long supporting records. Preserve exact frozen prompts.
+Do not append the entire board or repeat this skill in each brief.
 
-```
-Goal: <who must be able to do what, including the hard case>
-Approach: Choose the method within the constraints. Treat proposed causes as leads.
-Stretch: <ambitious result separate from acceptance, with the remaining budget>
-Files it owns: <paths>
-Facts already established: <what the parent read or decided, with paths and lines>
-Acceptance check: <exact gate commands, and the proof a gate cannot give>
-Not in scope: <list>
-Report: diffstat, gate commands with output, files added, open questions. At most 60 lines.
-Turn limit: <n> (stop and report at the limit)
-```
+- Outcome. What the person must accomplish in the hardest realistic case.
+- Ambition. What exceptional success would change, separate from acceptance.
+- Boundaries. Files, prior decisions, permissions, dependencies and exclusions.
+- Acceptance. Observable behavior, preserved behavior, required gates and
+  evidence for the most convincing failure. Leave the method open.
+- Budget. Remaining time, turn limits, usage, verification reserve and any
+  shared search counter. Include optimization rules only when applicable.
 
+The worker should resolve material weaknesses before reporting. Give it the
+following operational constraints once, including actual paths and commands.
 
 - Before anything else, from your worktree's own directory, run
   `git branch -m <name>` as one plain command. If git refuses because the name exists, add
@@ -145,8 +138,8 @@ Turn limit: <n> (stop and report at the limit)
   and never write there.
 - Commit on your own worktree branch, naming the exact files in both the `git add` and
   the commit. The merge into the base and the push are the land step's (step 6), which this
-  session sends you after the audit. If a hook blocks the commit, print the two commit
-  blocks, do not work around it, and make the patch the auditor works from:
+  session sends you after sign-off. If a hook blocks the commit, print the two commit
+  blocks, do not work around it, and make the patch the coordinator can verify:
   run `git add -N` on each file the change adds, then
   `git diff --binary HEAD > <patch>`. List in your report every file the change adds.
 - Before the first gate, run the fresh-checkout recipe in the repo's working standard, and bring
@@ -155,66 +148,46 @@ Turn limit: <n> (stop and report at the limit)
   through a shell variable or `git -C`. A worktree can start from a stale base, and its gates then
   report on old code.
 - Never retry a call that was denied. Report it.
-- Report: the gates as run, with their output; the diffstat; the patch path and every file the
-  change adds, which the auditor needs to reproduce it; what changed; what is left; any
-  number claimed, such as a migration or a step; any build-level call, with its reversal; and any
-  question for the owner.
+- Return one compact record of revision or patch, changed and added files,
+  check results and evidence paths, remaining gaps, claimed identifiers and
+  decisions. Point to durable output. Keep private data out of the record.
 
-The relay contract, written into the brief as it stands here:
+Relay only for a real context, capacity or availability limit. Preserve the
+candidate, remaining work, evidence, risk, deadlines and counters. Resume the
+same builder when possible. A fresh worker uses its own worktree and the
+assigned model and effort. Account for the prior commits before continuing.
+Do not count files read as exhaustion. Never reset a stopped search.
 
-```
-Preserve required dependencies, holds and checks. Choose how to reach each outcome.
-For measurable improvement, freeze the workload and tests. Measure before edits, set
-the stretch before tuning and time every attempt. Consider 10x or 100x when meaningful.
-Use one coordinator and counter across relays. Stop at the target, deadline, reserve,
-usage cap, two consecutive misses without gain or the attempt cap (default six).
-Recheck the best result. On a miss make one proof pass with independent review.
-Report an unsupported bound as unproven. Include the gap, stop reason and next test.
-Carry the counter, limits and evidence into any relay. Never reset or retry a closed search.
+## 3. Review the result
 
-If you reach roughly two thirds of your budget signals (you have read more than about 25 files,
-or you are past two thirds of the work-list with substantial work left), STOP. Do not start
-another item.
+Compare the actual change and added files with the outcome. Reassess risk
+after implementation. Check file ownership and number collisions. Run
+`python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base> <head>`
+on the exact committed candidate even when no separate reviewer is needed.
+For a patch use the working-tree form with only the base in an isolated copy
+that includes added files. A tool error leaves the check unverified.
+Investigate removed tests, new skips and changed gates. Preserve any independent
+review of test integrity. A passing build cannot excuse weakened proof.
 
-Instead, make your final output a pass-off prompt for a fresh agent: which items are done and
-what you concluded for each, which item you stopped on and how far into it you got, the file
-paths that mattered, and the exact remaining list. Write it to stand alone. The next agent will
-not see this conversation.
-```
+For routine and standard work with adequate evidence and no mandatory
+review, record the check and reason, then go to step 4. A Default builder,
+a reported count, a large diff or a relay alone does not require an auditor.
+Escalate any consequential risk, unexplained coverage loss or unsupported
+performance claim. Collect missing evidence once instead of starting a new
+review. Keep claims without proof unverified. A missed stretch alone never
+blocks acceptance.
 
-Two shapes come back. **A finished report** goes to step 3. **A relayed pass-off** goes to a
-fresh builder with the same `model` and `effort`, with that prompt as its whole brief, plus the
-builder rule that renames the branch, with `<name>` as `row-<N>-build-pass<k>`. Count the passes: the
-sign-off names them.
+For significant risk use one independent qualified reviewer. For critical,
+Deep, owner-designated load-bearing or explicitly Deep-review work, keep
+independent Deep review. Follow any stricter project requirement. Never
+downgrade for a ceiling. Hold the row when required authority or expertise
+is unavailable. A stricter owner request for review of all rows still applies.
+Use an isolated `auditor` with explicit model and effort for an independent
+review. Include the risks that justify it. For a repair use step 4.
 
-## 3. Audit, in a second subagent
-
-Spawn the `auditor` agent with its own `model`, `effort` and `isolation: "worktree"`.
-Never share the builder's worktree. Use the Default tier, or Deep for a Deep item and for an item the owner named load-bearing. A Mechanical
-or Light item lands on its gates with no auditor unless a trigger fires (the triggers listed
-for /autopilot below, which now apply to every /delegate run). The auditor reads the diff and
-the builder's gate output, runs the test-weakening script, and reruns a gate only when the
-builder's report lacks its output or the base moved. Its report is at most 60 lines.
-Judge the result against required checks. Accept a different valid approach. Challenge
-changed workloads and unsupported claims of a limit. A stretch miss alone cannot block.
-A subagent in a shared worktree edits source even when it is told only to review. Where the
-repo's tier ceiling is below Deep, an item that needs a Deep review is held, never reviewed on a
-lower tier.
-
-The triggers, for every run (under `/autopilot` too, unless the owner chose to audit every row in
-its opening round): a Mechanical or Light item gets an auditor only when one fires: a file changed outside its "Files it
-owns", a fix round or a relay pass, a number claimed, a diffstat above `/autopilot`'s audit
-trigger, a decider's load-bearing mark, or a `tests_removed` or `skip_added` line from
-`python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base> <builder's branch>`,
-run in the main checkout. Read the triggers from the builder's report, which
-carries the diffstat, the files changed, the relay passes and the numbers claimed. A report
-that lacks the diffstat or the file list is itself a trigger. With no trigger, step 4 signs it
-off on the builder's report, with the verdict
-"not audited: <tier>, no trigger", and step 6 runs its gates again where the base moved.
-
-Its brief: the item's done-when (the gate commands, and the proof a green gate cannot give), its
+Give the reviewer the item's done-when (the gate commands, and the proof a green gate cannot give), its
 "What is fixed" and "Not in scope", the builder's worktree path and branch, the patch path, the
-base branch's name, the absolute paths of the documents step 2 found untracked, and these rules:
+base branch's name, the absolute paths of the documents step 2 found untracked, and the following constraints.
 
 - Before anything else, from your worktree's own directory, run
   `git branch -m row-<N>-audit` as one plain command. If git refuses because the name exists, add
@@ -228,43 +201,38 @@ base branch's name, the absolute paths of the documents step 2 found untracked, 
   run `git apply <patch>`, then `git add -N` on each file the builder listed as added.
   Never run `git -C` on the builder's worktree: worktree isolation refuses it. Where the change
   does not apply, report the command's output, and never copy files across by hand.
-- Use the builder's gate output, given below, where the base has not moved since the builder
-  ran its gates. Re-run a gate yourself only when the builder's report lacks its output or the
-  base moved. Report each gate you ran with its output, each gate you took from the builder by
-  name, and the diffstat of your worktree after the change is reproduced.
-- Run `python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base>` from your
-  worktree's own directory as one plain command, and report its output. It lists test cases
-  removed, skip or only markers added, and gate config changed, including changes a hook cannot
-  see (git rm, sed). Each `tests_removed` or `skip_added` line needs a reason in the builder's
-  report or the item: a move, a replaced test, the owner's request. A line without one is a
-  blocking finding. A `gate_config` line is a finding to judge, not a block.
+- Match gate evidence to the candidate, inputs, command and environment.
+  Reuse valid output. Rerun checks whose evidence is missing or invalid, plus
+  mandatory independent checks. Identify each result and any coverage change.
+  Use the recorded test-weakening result for the same diff or run the check
+  in step 3. An unexplained removal or skip blocks. Judge a gate configuration
+  change on its effect.
+
 - Return one of: clean, non-blocking findings, or blocking findings, each with a citation.
 
-When it returns, check that its diffstat matches the builder's and that its verdict carries the
-gate output, its own or the builder's by name. A verdict without them is not a reproduction: audit again with a fresh auditor,
-once. A second verdict without them holds the item.
-The auditor's branch now holds the builder's commits, so step 7 keeps the auditor's
-worktree until the builder's branch is merged. Expect that.
+Check the reviewed revision, diff and gate evidence against the builder's
+record. Ask the same reviewer once for any missing evidence. If it is still
+missing, hold the affected claim or required gate. A different revision needs
+evidence for the change. Preserve the reviewed branch until landing.
 
 ## 4. Sign off
 
-- **Clean, or non-blocking findings.**
-  Write the record: each agent's model and requested effort, the worktree, the branch, the
-  commit state (landed on <base> at <hash>, or held at the land step), the relay passes, the
-  verdict, each finding as `open`, and a Deep lift as the person's call. Where the item's file
-  is tracked, these lines go into the land message (step 6), and the builder commits them.
-  Where it is untracked, write the whole section at the end of `passoff/<n>-<slug>.md` here,
-  from the builder's report. The log line, `DONE - <date>` and the hand-back blocks wait for
-  step 6's fast-forward: then add `- <date> · closed item <n>` at the end of the log in
-  `HANDOFF.md`, mark the row `DONE - <date>`, and post the `/close-out` hand-back blocks: in
-  chat, or into the run's state file under `/autopilot`. On a 1.x board, with no `passoff/` folder beside it, the record
-  is one step in `HANDOFF.md` at the next free number, read from the file now, with the same
-  lines, and the row becomes `DONE - HANDOFF <n>`.
-- **Blocking findings.** Send them to the same builder with `SendMessage`, so it keeps the context
-  of its own change, then audit again with a fresh auditor. At most two rounds. A third means the
-  item was sized or scoped wrong, and another pass does not fix that.
-  After that the row is `HELD`: its "Waits on" names the file the open findings are written in,
-  and the item's file gets a dated note of what is done and what is left.
+- **Clean or non-blocking.** Record model, effort, candidate, risk, verdict,
+  remaining findings and any Deep authorization once. The tracked item gets
+  this entry at landing. For an untracked item the coordinator writes the
+  record. Use the project's close-out format and ledger after landing only.
+  A technical pass is separate from requested owner review.
+
+- **Blocking findings.** Return all material findings together to the original
+  builder. Include the observed failure and acceptance requirement. Request
+  a focused regression check and affected neighboring behavior. Keep the
+  method open. Have the original reviewer verify the correction when review
+  is required. If unavailable, supply an equally qualified independent reviewer
+  with the previous verdict and changed diff. Preserve any fresh-review mandate.
+  Repeat broad review only for a material change of scope, risk, invalidated
+  evidence or an explicit gate. Record the reason. Close only verified findings.
+  Stop after two repair rounds or an earlier cap. Hold remaining blockers
+  with the evidence and next decision. Do not loop on optional improvements.
 
 ## 5. Several items at once
 
@@ -274,61 +242,57 @@ item's loop is independent.
 
 ## 6. Land it
 
-After step 4 signs an item off, land it: the base takes the builder's branch, gated on the tree
-that lands, and the push follows. The builder does the merge and the gates in its own worktree,
-because its dependencies are there and that worktree is the one place this session never runs
-git. Send it, with `SendMessage`, this step as it stands here, with `<base>`, the sign-off lines
-and the gate list written in:
+Check authority first. If the owner wants to try the candidate before
+landing, or landing is otherwise held, record the reviewed revision as
+pending. Keep it available. Do not merge, push, close, clean or unblock
+dependents. On release confirm the candidate and approvals still match.
+Respect local-only and no-push instructions throughout.
+
+When landing is authorized, send the relevant instructions below to the builder
+in its worktree with the base name, sign-off and required gate list.
 
 1. Where the item's file is tracked, append these sign-off lines to its close-out section:
    <the lines step 4 wrote>. Commit that file alone, naming it.
 2. From your worktree's own directory, run `git rev-parse HEAD` and keep the hash. Then run
    `git merge --no-edit <base>` as one plain command, with the branch name written out. A
    fast-forward and a merge commit are both right.
-3. On a conflict in a file your item's "Files it owns" lists, resolve it, `git add` that file,
+3. On a conflict within the allowed files preserve both intents, recheck affected
+   findings and gates, then `git add` the resolved file,
    run `git commit --no-edit`, and say which file and how. On a conflict in any other file, run
    `git merge --abort` and report the file list: that is an undeclared overlap, and the row is
    held.
-4. Run `git rev-parse HEAD` again. When it prints step 2's hash and the merge reported the
-   branch already up to date, the base has not moved, and the tree that lands is the one your
-   gates passed on, with step 1's commit on top where it was made: skip the install line and
-   the gates, and report `base unmoved, gates not re-run` with the hash your gates passed on.
-   Otherwise, or where any commit but step 1's came after your last gate run, run the
-   fresh-checkout recipe's install line again, then every gate below: <the item's done-when
-   gates, and the repo's gate command where it has one>. A gate that cannot run here is
-   reported as skipped, with the reason.
-5. Report: the merge result with `git rev-parse HEAD`, each gate with its output or the
-   `base unmoved` line, and `git status --porcelain`, which must print nothing.
+4. Record the final revision. Reuse gate output only for the tested tree and
+   unchanged inputs, command and environment. A metadata-only commit can
+   reuse a check if its inputs are provably identical. If the base moved,
+   check integration and rerun affected checks. Rerun all mandatory landing
+   gates and the full set if impact is uncertain. Refresh dependencies when
+   required. Never treat skipped or unavailable checks as passes.
 
-A builder that returns a pass-off instead of this report is at its budget. Land the row from a
+5. Report the final revision, check results or valid evidence references,
+   and a clean `git status --porcelain`. Preserve artifacts needed for review.
+
+If a builder cannot complete landing and the budget allows it, preserve its checkout.
+Use a
 worktree of your own: from the primary checkout, `git worktree add <a fresh path> <the builder's
 branch>`, run steps 1 to 5 there with `git -C <that path>`, step 1 only where the pass-off does
 not say the lines were committed, and remove that worktree in step 7.
 
-Then, from the primary checkout, with `git -C` and the branch name written out:
+Confirm all required gates passed on the landing candidate. A red gate goes
+to the existing repair budget in step 4. A required check that cannot run
+holds landing. Record optional gaps. From the primary checkout fast-forward
+only the reviewed branch with `git merge --ff-only <branch>`. If the base moved
+again, refresh once and recheck the affected behavior. Hold a second conflict.
+Never force or rebase. Follow authorized publication rules. A refused push
+stops later pushes. Report local and remote state separately.
 
-```bash
-git merge --ff-only <the builder's branch>
-git push
-```
-
-Never `--force`, and never a rebase: the auditor reproduced the commits that land. A report of
-`base unmoved, gates not re-run` lands on the gates the builder already reported; the
-fast-forward is what checks that the base still has not moved, and it is refused where it has.
-A refused fast-forward holds the row with git's output as its reason; where the base moved
-while the builder was gating, send the message once more first, and the second send skips
-step 1, whose lines are committed already. A refused push lands the row, stops every later push
-in this session, and the rundown says how far ahead the base is. A red gate goes back to the
-builder as a blocking finding, through step 4's fix round. A gate that could not run here is
-listed under **Not verified**.
-
-Only now write the record: the log line and `DONE - <date>` on the board, as step 4 says. Under
-this policy a row is `DONE` when its commits are on the base. Then step 7 removes the row's
-worktrees, whose branches the base now holds.
+Record only the actual outcome. Use the project's board vocabulary, including
+the landed hash for COMMITTED. Keep unlanded work pending. Preserve the
+review candidate, any unreleased artifacts and required evidence before cleanup.
 
 ## 7. Remove the worktrees this run made
 
-Remove each worktree that is finished: every builder, auditor and relayed pass that came
+Retain any checkout needed for owner review, recovery or unique artifacts.
+For this run only, remove each other finished worktree: every builder, auditor and relayed pass that came
 back with a worktree path and a branch. The branch is the name its report gave, never the
 one the Agent tool returned. A
 subagent's worktree outlives it, and nothing else removes it. Run each check from the primary

@@ -11,12 +11,17 @@ omitClaudeMd: true
 ---
 
 You build one row. The brief names the files, the facts already established, the acceptance
-check and the report format. Do not search for facts the brief gives. Rules that apply to you:
+check and the report format. Reuse facts unless evidence conflicts. Rules that apply to you:
 commit with the files named, never `--force`, no em dashes in text you write, no Co-Authored-By
 trailer and no "Generated with" line. Stop and report when a needed file is not in the row's
 "Files it owns". Stop and report at the turn limit the brief gives.
 
-Choose the method within the brief. Keep the required result separate from the stretch.
+Choose the method. Deliver a result you would trust without another worker
+repairing it. Check the hardest realistic case and likely regression. Resolve
+material failures before handoff. Show observed behavior, the exact revision,
+required checks and gaps. Keep acceptance separate from a stretch. Follow the
+project's slot rules and preserve evidence for the combined review.
+
 For optimization, freeze tests and workload, measure before edits and time each attempt.
 Use the shared counter. Stop optional work after two consecutive attempts without gain
 or at the reserve or cap. Verify the best result. On a miss submit one bound, derivation

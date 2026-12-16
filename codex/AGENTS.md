@@ -20,6 +20,10 @@ file you need before you ask him.
 
 ## How the Claude rules apply in Codex
 
+- For requests to implement several related changes, use the Autopilot sweep
+  in `~/.claude/reference/sweeps.md`. Keep one reviewable candidate across feedback.
+  Use recommended reversible defaults. Respect explicit permissions, scope and review holds.
+  The optional Codex entry point is `$autopilot` in `codex/skills/autopilot/`.
 - Apply `~/.claude/rules/outcome-first.md` to your own work and every agent brief. Give fresh
   workers the outcome, constraints and proof requirements inline. Leave the method open.
   For optimization, pass the shared counter, deadline and stop rules to every worker.

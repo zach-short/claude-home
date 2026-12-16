@@ -11,7 +11,11 @@ disable-model-invocation: true
 Write for an agent that has no access to this conversation. Include the evidence it
 needs and leave it free to find a better solution.
 
-Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
+Use these fields as a checklist. Omit empty sections. Give a fresh worker the
+outcome, ambition, boundaries, acceptance evidence and remaining budget.
+For a batch, keep one shared goal and one combined review point. Include the
+current candidate, accepted behavior and only the feedback still to implement.
+Keep operational requirements short. Leave the solution open.
 
 1. **Title.** Imperative, naming the change, not the area. *"Drag the week grid: windows edited
    where they are drawn"*, not *"week grid work"*.
@@ -27,8 +31,7 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
    wrong result at once (Light, where configured); is the change clear but it has to be placed,
    or does it span several files, even when the prompt names every file (Mechanical); does it have to find a
    cause or choose a design (Default). When two of these fit, take the lower and name the gate
-   or picture that catches a wrong answer; if none does, take the higher. After a failed build, escalation goes up one tier and
-   never down. **Important:** Never assign a model tier above the
+   or picture that catches a wrong answer; if none does, take the higher. Escalate only for a demonstrated need within approved routing. **Important:** Never assign a model tier above the
    repo's tier ceiling (if it has one). Check the repo's `CLAUDE.md` for its ceiling before
    writing a pass-off for it.
 3. **Orientation.** Who they are picking up, what to read first and in what order, and the
@@ -42,16 +45,16 @@ Nine parts, in this order. Skip one only when it is genuinely empty, and say so.
    case and the evidence required. Distinguish acceptance from a stretch goal. Leave
    implementation open. Order only required dependencies, checks and owner decisions.
    No dependent behavior may ship before the owner's answer. State where to hold.
-   For measurable improvement, include the budget, frozen tests and workload, baseline,
+   For an optimization assignment, include the budget, frozen tests and workload, baseline,
    target and timing of every attempt. If unknown, measure first and set the target before
    edits. Consider 10x or 100x where meaningful. Include the shared counter, deadline,
    reserve and usage cap. Default to six candidates and stop after two without a gain
    in succession. On a miss require one proof pass with independent review. Without a
    confirmed bound, report "unproven", the gap and next test. Never restart automatically.
 7. **Ask before building.** The named decisions that are the owner's, each with what makes it a
-   real question. Say explicitly that both are their calls, and that either answer may be no.
+   real question. Omit settled choices. Give a recommendation, reason and tradeoff for each real decision.
    Where a question must wait for the owner even in an unattended run, write **owner's call**
-   before it: `/autopilot`'s decider holds a row on those words and never answers it.
+   before it. The coordinator holds the affected decision for the owner.
 8. **Not in scope, whoever asks.** The negative list, named. It survives a persuasive
    mid-session argument in a way that an unstated boundary does not.
 9. **Hand back.** The literal gate commands that must be green, what the owner should do and
@@ -64,7 +67,7 @@ skill's work.
 
 **Where it goes.** One file per item, `passoff/<n>-<slug>.md`, and its row in the table, in
 the same edit. The file opens with `# <n>. <Title>`, then the dated line saying why it exists,
-then the nine parts. `personal-config passoff next` reports the next free number, read from the
+then the applicable fields. `personal-config passoff next` reports the next free number, read from the
 table, the folder and the archive: a number is never reused, even after its row has left the
 table. The slug is the title in lower case, each run of other characters one hyphen, cut at a
 hyphen to at most 48 characters. It is named once and never renamed.

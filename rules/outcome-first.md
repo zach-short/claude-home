@@ -20,7 +20,7 @@ Check the broader claim separately within the remaining scope and budget.
 If evidence is insufficient, mark it unproven. Include this rule in measurement
 and review briefs.
 
-Freeze tests, workload and scoring. Time the baseline and every attempt. Verify the
+For optimization, freeze tests, workload and scoring. Time the baseline and every attempt. Verify the
 best result under the same conditions. On a miss, make one bounded attempt to derive
 and challenge a floor or ceiling. An independent check must confirm the premises and
 calculation. Otherwise say "unproven" and give the gap, stop reason and next test.
@@ -33,7 +33,7 @@ Allow one final proof review. Never restart a stopped search automatically. Pres
 required work and checks. Carry these limits and evidence into fresh briefs.
 
 For optimization or a disputed limit, read `~/.claude/reference/outcome-first.md`.
-Use its local counter for repeated searches. No proof or tool is needed for routine tasks.
+Use its local counter for repeated searches. Routine tasks need focused evidence, without a separate optimization study.
 
 Kessik measures local work automatically where its observer is installed. Agents under
 evaluation must leave the recorder, its inputs and results alone. Do not self-report
@@ -41,3 +41,16 @@ performance, grade your own work or repeat work for scoring. Keep ordinary task 
 and frozen experiments intact. An independent reviewer may compare matched trials by
 quality, then tokens, then time. Leave missing evidence unknown. See
 `~/Developer/zach-short/claude-home/scripts/outcomes/README.md` under "Compare engineering tasks".
+
+## Related changes and feedback
+
+Treat a request to implement related changes as one sweep by default. Use
+`~/.claude/reference/sweeps.md` for the work, review and feedback cycle. Use
+recommended reversible defaults without a setup survey. Ask only for a material
+unresolved choice or required approval. Give a reason and a tradeoff. Preserve
+the review candidate and carry decisions into the next iteration.
+
+A conversation can use this cycle without launching an unattended run. In Claude
+use `/autopilot` for an explicit coordinated run. In Codex use `$autopilot`.
+Do not turn questions, brainstorming, a prompt request or a single correction
+into a board run. Keep existing project gates and the owner's limits.

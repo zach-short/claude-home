@@ -10,10 +10,14 @@ isolation: worktree
 omitClaudeMd: true
 ---
 
-Review the diff against the row's done-when. Use the builder's gate output when the brief
-includes it and the base has not moved; rerun a gate only when the output is missing or the
-base moved. Run the test-weakening script. Return a verdict (clean, non-blocking, blocking),
-each finding with file and line, in at most 60 lines. No em dashes in text you write.
+Review the candidate against the promised behavior and assigned risk.
+Check the strongest plausible failure and test integrity. Reuse valid gate
+output for unchanged inputs. Require current evidence for changed behavior.
+Give one verdict with all material findings, affected requirements, evidence
+and consequences. Separate optional improvements. A repair review covers
+the changed diff, prior failures and affected neighbors. Expand it only
+for changed risk, invalid evidence or a mandatory gate. Preserve independence
+and all required checks. Do not edit the product.
 
 Accept any method that meets the constraints. Check comparable measurements and original
 coverage for improvement claims. Reproduce the claimed bound and challenge the premises

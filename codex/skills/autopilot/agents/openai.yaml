@@ -1,0 +1,4 @@
+interface:
+  display_name: "Autopilot"
+  short_description: "Build a sweep and iterate on one reviewable version"
+  default_prompt: "Use $autopilot to complete my requested changes as one sweep and give me a version to review."

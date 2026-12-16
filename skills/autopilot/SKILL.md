@@ -1,473 +1,202 @@
 ---
 name: autopilot
-description: Run eligible board rows unattended in separate worktrees with assigned models, effort and review. Stop when the board is done or the budget is spent.
+description: Coordinate related changes, user review, feedback and the next iteration. Run a bounded board queue when the owner requests one. Resume from the approved scope and last candidate.
 effort: medium
 disable-model-invocation: true
 ---
 
-<!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
-
 # /autopilot
 
-**Run only when the person typed `/autopilot` in this session.** If you loaded this skill on your
-own, stop here and say so.
+Read `~/.claude/reference/sweeps.md`. Use the requested outcome as the unit of
+work. Preserve explicit model assignments, project rules and limits. This skill
+has two uses. Choose from the request without asking for a mode.
 
-Runs every runnable row on the board (`PASSOFF.md`) through `/delegate`, several at once,
-with nobody at the keyboard: one round of questions at the start, then builds, reviews and records
-until the board is done or a cap is reached, then a rundown. Every row still gets its model, its
-own worktree and an auditor. Only this session writes the board and the ledger
-(`HANDOFF.md`). Where the repo has a lane file, the person can choose to run `/audit` first:
-its rows join the board, and the run builds the ones it can.
+## 1. Start or resume
 
-## Coordinator and workers
+For a list of changes, work in this session on that list. Include an owner review
+point after the combined result. Use the shared sweep agreement even without a
+board, Git, timer or subagents. Keep one simple change direct. Use sections 3,
+4, 7 and 8 as applicable. Do not create a board, launch a timer, run a repository
+audit or archive work just because someone asks for several changes.
 
-The coordinator uses medium on the skill turn. Later wakes use the session setting.
-If the session differs, mention `/effort medium` once in the opening round. Preserve
-the owner's choice. Never change global settings.
+For an explicit board or unattended run, identify the requested outcome, rows
+and exclusions. A bare invocation can resume work the owner asked to continue.
+A pending review still needs feedback or a release decision. If there
+is no identifiable scope, ask for the goal. Never infer the whole backlog.
+Use the remaining sections for board execution. Running this workflow does not
+grant new tool, model, publication, cleanup or deployment authority.
 
-Apply the Agent effort table in `/delegate` to every launch. Pass both `model` and
-`effort` to the Agent tool, even for scope, split rows, integration, audit lanes,
-deciders and relays. Select effort per assignment, never for a batch. On wake,
-keep the recorded assignments for agents already running. Preserve budget limits.
+Use the primary checkout for board writes. Confirm that it is first in
+`git worktree list`. Read PASSOFF.md, HANDOFF.md, active worktrees and the
+latest relevant run. Only this coordinator writes the board and ledger.
+Never race another coordinator. Preserve dirty files and outside reservations.
+On resume reconcile the checkpoint with current commits, workers and holds.
+Do not repeat a launch, approval or completed check.
 
-## The defaults
+Load `/delegate` once for board rows or parallel workers. Use its model and
+effort rules on each Agent call, including reviewers, scope and relays. Default
+coordinator effort is medium. Preserve the active setting and report any
+unavailable control. Use isolated worktrees. Keep existing roles on resume.
 
-The opening round offers these, each one first and marked recommended, except where question 2
-puts more first. The rows under more are that answer's values. They are written here once, and
-the rest of this skill names them.
+## 2. Eligible work
 
-| Default | Value |
-|---|---|
-| Weekly usage, where a usage tool exists | Spend at most 25 points of the weekly window |
-| Five-hour window, where a usage tool exists | Freeze launches at 75% of it, and resume after its reset |
-| Agents in flight | 6, of which at most 4 are builders |
-| Agents in flight under more | 1 for each whole GB of memory free at launch, at most 10 and never fewer than the default; 7 in 10 of them builders, rounded down |
-| Heavy-build cap under more | 2 at once |
-| Split | 2 to 4 sub-rows that build at once, plus 1 integration sub-row that runs last |
-| End time | 8 hours after the start |
-| Rows | No cap |
-| Fix rounds per row | 2, then the row is held |
-| Wake while holding | 3300 seconds, so each wake finds the one-hour prompt cache still warm |
-| Wake while agents run | 1800 seconds |
-| This session's context | No cap, recorded on every wake |
-| Calls of row questions in the opening round | 3, so at most 12 row questions |
-| Audit trigger: diffstat | More than 300 lines changed, or more than 8 files |
-| Decider questions per row | 3, then the row is held |
+A row must be OPEN, in scope, authorized and ready. Earlier rows in its lane
+must be COMMITTED, SUPERSEDED or SETTLED AS NO. Local prerequisites must be
+committed and landed on the actual base or confirmed folded. For an old DONE
+entry verify the code commit, not a board edit or sign-off. Record the branch
+if it has not landed. A pending branch cannot unblock a dependent build.
 
-## 1. Before anything
+Read external boards at their stated paths on each relevant wake. Honor their
+completion vocabulary and archive rules. A missing entry counts only when a
+fold is confirmed or the board convention confirms absence from both table
+and item folder. An unreadable board, live claim, missing model, unresolved
+owner gate or overlapping path holds that work. Never infer a completed hold.
 
-1. **Run in the primary checkout.** If `git rev-parse --show-toplevel` is not the first path `git
-   worktree list` prints, stop and say so: the board and the ledger are written there.
-2. **Note which tools this session has**: a timer (`ScheduleWakeup`) and a usage tool (in the
-   desktop app, `get_usage`). Both answers go into the state file, and both change the opening
-   round.
-3. **Load `/delegate` once, with the Skill tool.** Its steps run every row. Do not load it again
-   for each row; load it again only when a compaction has taken it out of your context.
-4. **Look for the lane file**, `docs/audit-lanes.md`. Where it exists, load `/audit` once, with the
-   Skill tool, and read the lane file: the audit call offers its lanes and `/audit`'s defaults.
-   Where it does not exist, ask no audit call, and run the board only.
-5. **Read the time from `date`.** It is the run's start time under **Run**, and the time of the
-   `/autopilot` message, the first line under **Owner** (section 4).
+Check the whole launch set against open reservations, active workers, dirty
+paths, shared contracts and test devices. Include directory and cross-board
+overlap. Prefer the owner's priority, then work that unblocks the outcome,
+then the lower row number. Skip blocked dependencies and continue independent
+work. Respect explicit scope-first and Deep holds.
 
-## 2. Which rows can run
+## 3. Recommended settings
 
-A row is runnable when all of these hold:
+Read the current instructions and approved project preferences. Apply safe
+recommended choices directly. State the selected scope, review point and caps
+in a short update. Do not ask the owner to confirm routine settings. Allow
+overrides at any time. Explain only consequential exceptions. Skip answered
+questions. Batch outstanding owner decisions with a recommendation, why it
+helps and the tradeoff. Honor explicit "Ask before building" and "owner's call"
+gates. Hold affected work when the owner is away.
 
-- It is `OPEN`, and every row before it in its lane is finished (`COMMITTED`, `SUPERSEDED` or
-  `SETTLED AS NO`), because the items in a lane run in order. A `HELD`, `IN FLIGHT` or `DONE` row
-  ahead of it holds it back.
-- Every item its "Waits on" names is `COMMITTED`, or has left the table at a fold.
-- An item its "Waits on" names on another board, as `<absolute path to the other board> item
-  <n>`, is `DONE` there, or absent from both that board's table and the folder beside it named
-  after the board file, lowercased (`PASSOFF.md` gives `passoff/`; no file there starts with
-  `<n>-`). Read that board by path on every wake. Where the board file cannot be read, the wait
-  is unmet, and the row goes under **Held** with the path. Where the Autonomy call's question 11
-  took the other answer, such a wait is unmet.
-- A row whose predecessor in its lane, or an item its "Waits on" names, was signed off in
-  this run is runnable once that row has landed (`/delegate`'s step 6): it builds from the
-  base, which now holds the predecessor. A predecessor whose landing is held holds it.
-- Before you hold a row behind a `DONE` row, check git: a row written as `DONE` before
-  standard 2.2.0 may already be committed. When the lookup finds the item's code commit,
-  move the row to `COMMITTED, <date>, <hash>` (on a 1.x board, `COMMITTED, <step>, <hash>`)
-  and count it as finished. That move is a fact read from git. When the lookup is not clear,
-  keep the row held and put it in the owner's report.
-  To find the commit for row <n>, list the commits whose message names the row,
-  `git log --all --format='%h %d %s' -E --grep='row <n>([^0-9]|$)'`, and when none
-  does, the commits that change its files, `git log --all --format='%h %d %s' -- <files>`.
-  Read each with `git show --stat <hash>` and take the one that holds the item's code,
-  never a board-only, sign-off or fold commit. A commit on a worktree branch `main` does
-  not hold yet counts; name the branch after the hash. When it is not clear, ask the owner.
-- Its prompt does not say to scope first, or its item file carries a dated note that a run
-  scoped it and its gate was answered (section 5).
-- Its "Files it owns" overlaps no row marked `IN FLIGHT`, and no other row in the same launch.
-  Check the whole launch set at once, as `/delegate`'s step 5 does; of two rows that overlap, the
-  lower row number goes.
-- Its tier maps to a model family, and it sits at or below the repo's tier ceiling, where the
-  router has one. A row above the ceiling is held, and the opening round cannot lift it. So is a
-  load-bearing row whose Deep review the ceiling forbids.
-- It is not Deep, or the person lifted it in the opening round. Only the person lifts a Deep row.
-- Its owner questions are answered.
+For a requested unattended run, check the clock with `date`, timer availability
+and usage source. Use a shorter existing limit first. Default launch limits
+are eight hours, six active agents with at most four builders, and the scoped
+queue only. Reduce concurrency for contention. Apply any stated row cap.
+With measured usage, stop launches at 25 weekly percentage points consumed
+and freeze at 75% of the five-hour window. Shared windows have joint limits.
+With no reading, state "usage unknown" and enforce the time or row limit.
+When a measured cap is required and unavailable, hold. Do not assume a reset.
 
-When the caps allow fewer launches than there are runnable rows, the lowest row number goes first.
+Default to no optional audit, no Deep lifts and no broad cleanup. Honor named
+mandatory reviews and model ceilings. Only the owner may lift a Deep build.
+A project preference cannot lift a hold. An explicit later owner decision
+can release only the named gate in this run. Check other limits again. Do not change settings to avoid a
+permission prompt. If an approval, budget or necessary target is missing,
+ask only for that decision. No automatic increase in effort or concurrency.
 
-## 3. The opening round
+## 4. Checkpoint
 
-At most four questions in each `AskUserQuestion` call. The questions, their options and their
-defaults are fixed below. The words are yours, inside the person's chat-style rule where they
-chose one. Put the default first in each question and mark it recommended. Read the time from
-`date` before each call and again when it returns. The person's answers to one call are one owner
-message, and both times go with it under **Owner** (section 4).
+For a board run use `docs/incomplete/autopilot-YYYY-MM-DD/STATE.md` with the
+next free suffix for a new run. Reuse the folder for the same active run.
+For a conversation use the lighter record in the shared agreement. Keep
+absolute times with zone. Keep sensitive data out of tracked records.
 
-**Audit call, before the first call, only where the lane file exists. Four questions.** The
-defaults are `/audit`'s.
-
-1. **Audit first?** Yes: run `/audit`'s lanes, then the board; or no, the board only.
-2. **Lanes and order.** The lanes the lane file names, in its order; the person may drop lanes or
-   type another order.
-3. **Scope.** The full repo, or the changes since the last audit report's commit.
-4. **Stop.** Stop launching at `/audit`'s default stop; or a later time the person types. This
-   answer is the run's end time, whatever question 1 says. Write it as an absolute time with its
-   zone, worked out from `date`.
-
-**First call, always. Four questions.**
-
-1. **Budget.** Where a usage tool exists: stop launching at the default end time or at the
-   default share of the weekly window, whichever comes first, and freeze launches at the default
-   share of the five-hour window; or a shorter run; or a number of rows the person types. Where no
-   usage tool exists, say that the budget will not be measured, and require an end time or a
-   number of rows. Where the audit call ran, its stop is the end time: offer no other end time
-   here.
-   Where several runs are open at once, say that they read one window and the caps are joint, and
-   offer a larger weekly share.
-2. **Agents in flight.** The default; more; fewer; or one at a time. Before you ask, read the
-   memory free now (on macOS, `memory_pressure` prints the free percentage and `sysctl -n
-   hw.memsize` the total; on Linux, `MemAvailable` in `/proc/meminfo`), and show the agents and
-   builders the default under more gives with it. Name the repo's heavy builds too: its gate
-   commands that build the whole app or compile native code, as `pgrep` patterns, which go under
-   **Caps** with the heavy-build cap. Where the person's words before the round ask for speed, or
-   for the window spent before its reset, put more first and mark it recommended instead. Under
-   every answer but one at a time, rows split before they launch (section 5), unless the person's
-   answer says to run them whole.
-3. **Unattended.** Say what the run needs: a permission mode that does not stop on a prompt, and
-   the app or the terminal left open on a machine that stays awake. Where no timer exists, say that
-   the run ends when nothing is in flight, and that it cannot wait out a usage freeze. Say that the
-   run ends with `/clean-up`, which moves finished work to the archive without asking again.
-   Options: ready, or stop here.
-4. **Models.** Each tier's name and the family you will pass for it:
-
-   | Tier | Model |
-   |---|---|
-   | Deep | Fable 5.2 |
-   | Default | Opus 5.5 |
-   | Mechanical | Sonnet 5.5 |
-   | Light | Haiku 5.5 |
-
-   Options: correct, or the person types the mapping. A tier that still maps to no family holds
-   its rows.
-
-**Second call, only when it has something to ask. Up to three questions.**
-
-5. **Deep rows.** Which Deep rows to lift:
-   all of them, including rows written during the run; the rows named; or none, the default.
-6. **Load-bearing rows.** Which other runnable rows get a Deep review. None is the default.
-7. **Rows to leave out** of this run. None is the default.
-
-**Autonomy call, always, after the second call where it is asked. Four questions.** Each default
-is first and marked recommended.
-
-8. **Questions during the run.** Decide a builder's question here, by how loud a wrong answer
-   would be, with the item file's own words binding and every decision logged with its reversal;
-   or hold every row that asks, as the wake procedure's step 4 says without this answer.
-9. **Scope-first rows.** Scope them in the run and answer the gate by each recommendation,
-   holding only a question the item file or the document marks as the owner's call; or leave
-   them out.
-10. **Audits.** By tier: Deep and Default rows audited, Mechanical and Light rows landed on their
-    gates unless a trigger fires; or every row.
-11. **Other boards.** Read every "Waits on" that names another board by path on each wake, and
-    hold instead of ending while such a wait is open; or treat such a wait as unmet.
-
-**Later calls.** Each candidate row's open "Ask before building" questions, as the row wrote them,
-with the row's own options, four in each call, up to the default number of calls. A copy question
-shows its variants, and the person picks. A row whose questions were not reached is held.
-
-After the round, ask nothing more. Write the answers into the state file, dated, word for word.
-
-## 4. The run folder and the state file
-
-Make `docs/incomplete/autopilot-<YYYY-MM-DD>/`. Where a folder for that date exists, add `-2`, or
-the next free number. `STATE.md` in it has these sections:
-
-- **Run**: the start time, the folder, a sentinel phrase for `personal-config context`, and the
-  timer and usage tool found. Include the coordinator effort and any known override.
-- **Caps**: each cap, as answered.
-- **Audit**: "not run", or the audit folder, and one line for each lane: the step, each agent ID
-  with model and requested effort, and whether the step is done or in progress.
-- **Standing orders**: the lifted rows, the load-bearing rows, the rows left out, and the answers
-  to the row questions.
-- **Rows**: one line for each row: number, tier, status, each agent ID with model and requested
-  effort, worktree path, branch, patch path, relay passes, review rounds, verdict.
-  A row a run scoped (section 5) adds "scoped: <path>" to its line.
-- **Waits elsewhere**: one line for each row whose "Waits on" names another board: the row,
-  the board's path, the item, and whether the wait was met on the last wake.
-- **Queue**: the runnable rows not yet launched, in launch order.
-- **Readings**: one line for each wake: the time, the usage reading or "not measured", and this
-  session's context.
-- **Owner**: one line for each message the owner types in this session, from the one that typed
-  `/autopilot` to the end of the run, the opening round's answers among them: the absolute time
-  read from `date` when it arrives, and what it asked, answered or ordered, in a few words. Where
-  it answers a question this session posted, the line also holds the time the question was
-  posted and the whole minutes between the two. Only what the owner types here counts: the
-  `/loop` prompt, a wake from `ScheduleWakeup`, a hook's feedback, a background agent's report
-  and a message from another session, even one that relays the owner's words, are not the
-  owner's messages.
-- **Reports**: for each row, one entry for each report, the builder's and every auditor's, headed
-  with the row, the agent and the absolute time the report arrived. Each holds what the rundown needs:
-  the gates seen and their result, any number claimed, the files changed and the untracked files
-  added, the commit state, the close-out text where the item's file is untracked, questions and
-  build-level calls, what was not verified, warnings, and the hand-back blocks. Write it when the report arrives: after a compaction the report is gone,
-  and this section is all the rundown has.
-- **Judgment calls**: each with its reversal.
-- **Held**: each held row, and what it waits on.
-
-Write every time as an absolute time with its zone, such as `2026-10-03 01:20 EDT`, read from
-`date`. Never write a relative date word or an estimate, because `doctor` scans this folder.
+Keep the run goal and candidate, caps and remaining budget, confirmed standing
+orders, optional audit state, owner decisions and reversals, queue, external
+waits, holds, agents and worktrees, and the next safe action. Record each
+return once with model, requested effort, revision, changed paths, evidence
+location, verdict, repair count and unresolved risks. Keep links to long
+reports. Record measured readings or unknown, owner requests and response
+times. Preserve required project and experiment fields. Do not duplicate logs.
 
 ## 5. Launch
 
-Where the person chose audit first, launch no row yet: start `/audit`'s first lane (its section
-4) instead. The rows launch only after `/audit` has written its rows (its section 5), from a fresh
-read of the board.
+Only if the owner selected discovery and `docs/audit-lanes.md` exists, load
+`/audit` first. Pass the selected lanes, scope and earlier stop. If unavailable,
+report that gap. After discovery read the board again. New rows require the
+same scope and authority as existing ones. Discovery alone authorizes no build.
 
-Otherwise, split each runnable row as the next three paragraphs say, then claim each runnable row,
-then run `/delegate`'s step 2 for each, up to the agents-in-flight cap, with the Agent calls in
-one message.
+When the owner supplies feedback during a board run, attach it to the
+affected outcome. Group new authorized work into a board entry only where
+project rules require one. Do not convert a question into a row. Never change
+the acceptance target of an in-flight experiment.
 
-**Split a row before it launches**, into the default split: sub-rows whose "Files it owns" cells
-share no path, each built and tested on its own, and one integration sub-row that owns the shared
-wiring, such as an entry point, a registry, an index or the README, and runs last. Together the
-cells hold every path the row's cell held, and none twice. Plan it from the row's item file and
-its cell, not from the source. The row runs whole by default when its "Files it owns" cell holds
-fewer than 6 files: each extra sub-row is another full subagent start plus its own discovery. The
-row also runs whole when its files do not split that way (one file,
-or files that each need the others to build), and also when it is Deep, when its prompt says to
-build it whole, when it is a sub-row already, when its launch is a scoping run, a relay pass or a
-fix round, or when the agents-in-flight answer was one at a time or said to run rows whole. A
-Deep row runs whole because its failure is silent, and the seam between two builders is where it
-would hide.
+Keep a row together by default. Split only if independent outcomes can be
+verified separately and the benefit outweighs integration and review. Keep
+Deep and explicitly whole work intact. For a real split use `/passoff` for
+unique child rows and non-overlapping ownership. Retain the parent as the
+integration row after its children land. Record original ownership and base,
+give the parent the combined acceptance check and review the full change.
+Share the original limits and count the parent once. Never use a split to
+avoid a gate.
 
-The integration sub-row is the row itself. It keeps its number, its lane, its tier and its item
-file; its "Files it owns" narrows to the shared wiring, and its "Waits on" names each other
-sub-row, so section 2 runs it last. Each other sub-row is a new row, written in the same edit as
-its own item file, `passoff/<n>-<slug>.md`. Take its number from `personal-config passoff
-next`, run again before each one. Give it the row's tier and "Waits on", and a lane no open row
-uses, because a lane runs its rows in order. Its file opens with `# <n>. <Title>`, then a dated line
-naming the row it splits, then a standalone prompt: the part of the row's prompt it builds, the
-answers the row's questions got, and the names it exposes for the integration sub-row to wire.
-The slug is the title in lower case, each run of other characters one hyphen, cut at a hyphen to
-at most 48 characters. On a 1.x board, with no `passoff/` folder, read the next free number
-from the board file, and the prompt is a `### <n>.` section below the table.
+For scope-first work, resolve the scope under `/scope` before building. Use a
+Default worker for substantive planning. Keep any required document, approval
+and independent review. Record the decision and its authority before release.
+Leave owner decisions open for the review batch. Never auto-approve a design.
 
-Add a dated note to the row's item file with its sub-rows, its cell before the split and the
-commit the base was at, and write the split under **Judgment calls** with its reversal: restore
-the cell from the note, and mark the sub-rows not yet launched `SUPERSEDED`. The row's line under
-**Rows** names its sub-rows. Against a cap on rows, a row and its sub-rows count as one. Where the
-integration sub-row is audited, its auditor reads the whole row, `git diff <that commit> <its tip>
--- <the paths of the row's cell before the split>`, against the row's prompt, and a load-bearing
-row's Deep review is that audit.
+Claim eligible rows before launching through `/delegate`. Respect file locks
+and repo slots. One heavy job at a time per shared resource, including a
+specific simulator even across slot classes. Wait through the slot mechanism.
+Never kill or resubmit active or queued work. After a terminated check,
+preserve its output and diagnose the cause. A corrected run needs a free
+resource and remaining budget. Never retry a denial or reopen a spent budget.
+When ownership is uncertain, serialize checks and continue other work.
 
-Where the Autonomy call's question 9 took the default, a row whose prompt says to scope first is
-runnable for scoping when every other condition in section 2 holds, and its launch is a scoping
-run. Spawn a Default subagent in its own worktree with `/scope`'s text (its absolute path,
-read-only) and the row's prompt; it writes `docs/incomplete/<slug>/SCOPE.md` with every option
-carrying a recommendation, writes **owner's call** before a question only the owner can answer,
-as `/passoff` says, commits it naming the file, and asks no gate. Send the document's open
-questions and its path to a Deep decider under the wake procedure's step 4; it answers each by
-its recommendation unless the document or the code gives a reason not to, and holds on a
-question the item file or the document marks as the owner's. The scoper writes the answers
-under a dated **Answers** section, each as "decided by <model> in `<run folder>`, <date>,
-reversal: ...", commits, and you land the branch by `/delegate`'s step 6 with no audit: the Deep
-gate is its review. Add a dated note to the row's item file naming the document and the gate's
-outcome; the row then counts as scoped, and a later wake may launch its build with the document
-as its design input. A held gate holds the row with the document landed, so the owner's
-morning starts at the gate.
+## 6. Returns and feedback
 
-Write `STATE.md`. Then start `/loop` with no interval and this prompt: "Read `<the run
-folder>/STATE.md` first. If `/autopilot`, `/delegate` or, while the audit runs, `/audit` is no
-longer in your context, load it again with the Skill tool. Then follow `/autopilot`'s wake
-procedure."
+On every return, wake or owner message, reconcile STATE.md first. Record the
+time, current limits and changed facts. Route each result once through the
+review policy in `/delegate`. A fix stays with its builder where possible.
+Group the related results into one usable candidate. Check the end-to-end
+outcome, then present the review in the shared agreement. Explicit review
+before merge, push or release holds those steps. Pending local work remains
+separate from landed work. Never remove work reserved for review.
 
-## 6. The wake procedure
+For a reversible implementation question within scope, choose the supported
+recommendation and record the reason. Use an assigned independent specialist
+when the risk requires it. Hold consequential owner choices, unanswered gates
+and changes of authority. After three unresolved builder questions on a row,
+hold it with the precise decision needed. Let independent rows proceed.
 
-When the owner types a message in this session, during a wake or between two, read the time from
-`date` at once, and write its line under **Owner** (section 4) before you act on it.
+Answer questions about the candidate without silently starting edits. When
+the owner requests revisions, record the changes against that candidate,
+retain accepted behavior, reconcile changed files and run the next sweep.
+Keep the same caps. After a run ends, a new authorized run may link its
+predecessor but cannot reset a closed search. No idle polling during review.
 
-On every wake, and whenever a background agent returns:
+While the scoped unattended run is active, check deadlines and budgets before
+every launch. On an actual timer use one wake source. ScheduleWakeup may wake
+after 1800 seconds while running or 3300 while waiting for a known reset,
+bounded by the deadline. Handle agent returns immediately. Restore missing
+skill context from the active record. Never install a second loop. Without a
+timer, work while the session is active and checkpoint before it ends.
 
-1. **Read `STATE.md` first.** It is the record of the run, not your memory of it. After an
-   automatic compaction, it is all you have.
-2. **Record a reading**: the time from `date`, the usage figure or "not measured", and this session's context
-   from `personal-config context --sentinel "<the sentinel>"`.
-3. **Handle each returned row agent (a builder, a relayed pass or an auditor), one at a time, in
-   this order.** First, read the time from `date`. Then bring its row's line under **Rows** up to date: the status, the worktree path, the
-   branch, the patch path, the relay passes, the review rounds and the verdict, so no field still
-   reads `pending` once the report answers it. Then write its **Reports** entry with that time,
-   the hand-back blocks among it, not into the chat. Only then route it by `/delegate`'s steps: a
-   builder's report to an auditor, a relay to a fresh builder, a verdict to sign-off, a fix round
-   or a hold. Record each sign-off as `/delegate`'s step 4 says: the item's close-out, a log line
-   and the board. Route each returned audit agent by `/audit`'s
-   sections 4 to 6, and record its step under **Audit**; its next step launches in step 6, never
-   here. When `/audit` has written its rows, read the board again before step 6.
-   Under this policy the record follows the landing: route a signed-off row to
-   `/delegate`'s step 6, and write the log line and `COMMITTED, <date>, <hash>` when its
-   fast-forward lands.
-4. **A question a builder reports for the owner** is answered here, never by asking. Where the
-   Autonomy call's question 8 took the default, decide it. The item file's words come first: a
-   question it marks as the owner's holds the row, and so does an answer that would widen "Files
-   it owns" into a file another open row lists. The marks are the phrase "owner's call", a name
-   followed by "'s call", "do not pick before", and an "Ask before building" entry the opening
-   round did not reach. Then decide by what a wrong answer does, going up a class when unsure:
-   - *Caught at once* (a gate or the eye shows it: a copy variant, a casing, a default value, a
-     file to add that no other open row lists): this session decides. Where it adds a file to the
-     row, it also writes that file into the row's "Files it owns".
-   - *Looks right until tested* (a choice between designs, a flow, a shared primitive): a
-     Default subagent decides.
-   - *Compiles and passes every gate, wrong in production* (money, sync or merge rules, a
-     notification, data removed, a migration, a public contract, a file two rows touch): a Deep
-     subagent decides. Where the tier ceiling forbids a Deep decider, the row is held.
+## 7. Stop
 
-   A decider runs in its own worktree, reads the item file, the question and the code it names,
-   and returns the decision, a one-line reversal, and whether the row is now load-bearing, which
-   is an audit trigger. Any decider that finds the question is the owner's returns that instead,
-   and the row is held. Send the answer to the builder with `SendMessage`, and log it under
-   **Judgment calls** with the reversal and the decider's model. The fourth question on one row
-   holds it. Under question 8's other answer, this session decides nothing: where it only
-   implements a decision the row or the design already made, take it, and log it under
-   **Judgment calls** with a one-line reversal. Anything else holds the row, with the question
-   under **Held**, even when the builder finished.
-5. **Where the five-hour window has reached its default share**, freeze launches and hold on the
-   holding wake. After its reset, resume the stopped agents with `SendMessage`.
-6. **Launch.** Unless a cap is reached or launches are frozen, read the board fresh and launch the
-   next runnable rows, each split as section 5 says, up to the agents-in-flight cap. Check the end
-   time against `date` and the caps against this wake's reading here, before any launch: the last
-   check may be a wake old.
-   While the audit runs, launch its next step instead, and no row.
-7. **Check the stop rules** (section 7). If the run ends, go to section 8.
-8. **Schedule the next wake** with `ScheduleWakeup`: the wake while agents run, or the wake while
-   holding.
-9. **Write `STATE.md`** before the turn ends.
+At the first cap stop new launches. Finish authorized in-flight verification
+within remaining limits. Never start another repair past a cap. Preserve the
+verification reserve. At a usage freeze suspend new work until a confirmed
+reset within the deadline. Track cumulative spend across resets without
+subtracting a usage drop. If a required reading is lost, hold the affected
+work. Finish the authorized audit report on a stop.
 
-## 7. Stop rules
+Stop when scope is complete, the owner pauses, review is due or nothing
+eligible remains. Wait for external changes only when specifically requested
+with a working timer and deadline. Write a checkpoint, cancel this run's wakes
+and say what remains. Never keep workers busy by inventing work.
 
-- Read the time from `date` for every check against the end time. Never estimate it.
-- The first cap reached (usage where a usage tool exists, the end time, or the number of rows)
-  stops new launches.
-- After a cap, in-flight work finishes and its reviews run. A blocking verdict then holds the row:
-  no new fix round starts. When nothing is in flight after a cap, the run ends, whatever rows are
-  still runnable.
-- When nothing is in flight after this wake's launches, the run ends: no row was runnable, or
-  none could launch. The one exception is a hold with a timer: a freeze, or agents a limit
-  stopped, which wait on the holding wake.
-- Where the Autonomy call's question 11 took the default, a run with nothing in flight and at
-  least one open wait on another board, on a row that would otherwise be runnable, holds on the
-  holding wake instead of ending, until the end time.
-- Where no usage tool exists and a limit stops the agents, hold on the holding wake, then resume
-  them with `SendMessage`. Where no timer exists either, end the run there: nothing will wake this
-  session. The stopped agents' rows go under **Held**. A stopped audit step is written in the
-  report as not finished, and `/audit`'s section 5 runs before the run ends.
-- **While the audit runs**, check the caps before each step of a lane starts, as `/audit`'s
-  section 6 says. A cap reached there launches no row: the audit's started steps
-  finish, `/audit` writes its report and its rows, and the run ends when nothing is in flight.
-  The freeze, and the hold and resume above, apply to audit agents as they do to builders.
-- **A run that crosses the weekly window's reset** counts its spend across it. A weekly reading
-  lower than the one before marks the reset. The spend is then the last reading before the reset
-  minus the start reading, plus the latest reading after the reset. Never count a drop as negative
-  spend.
-- **This session's own context never stops the run**, unless the person set a cap for it. Record
-  it on every wake. The working standard's context ceilings were measured on sessions that read
-  files: the Default ceiling is about 400k, measured 2026-08-16. On 2026-10-03 an orchestrator
-  that read only short reports ran to 767,008 tokens on a 1M window with no automatic compaction.
-  This skill follows that evidence, and the standard does not yet say so. Keep your own reads
-  short: read reports and the state file, not source.
+## 8. Close or pause
 
-A held row's "Waits on" names the file its reason is written in: the run's `RUNDOWN.md`, or the
-file that holds the row's open findings.
+At a review point show the candidate, a concise change summary, what to try,
+remaining evidence gaps and the few decisions that matter. Preserve it until
+feedback. Do not start the next batch from silence.
 
-## 8. The end
+For a finished board run write RUNDOWN.md beside STATE.md. Summarize accepted,
+pending and held outcomes, candidate locations, evidence, verified findings,
+conflicts, authorization decisions, budget, first-pass results, outstanding
+risks and next actions. Link the state for details. Record landed revisions
+and push results separately. Update HANDOFF.md and board statuses only for
+real outcomes. Follow project commit and publication rules for tracked files
+by name. Use `/clean-up` only when authorized, with its own gates. Keep any
+unmerged work or private evidence needed for follow-up. No external message
+without specific authority.
 
-1. End the timer: `ScheduleWakeup` with `stop: true`, or no new wake.
-2. **Run `/clean-up`**, with the Skill tool, as the run's last step before the rundown. The
-   person's "ready" in the opening round is the yes its previews wait for: post each preview in
-   chat and go on. On a board with a `passoff/` folder, its fold moves each `COMMITTED`
-   item's file and its row to the archive, and a closed row with no file gets an archive file that
-   holds the row. On a 1.x board, with no `passoff/` folder, the fold moves `COMMITTED`
-   prompts and old step bodies, and every row stays. Where no `.git` sits at or above the folder,
-   `DONE` is final and folds too. A move its own rules hold, such as one that waits for a
-   commit, is not run: it goes under **Decisions waiting for the owner**. What moved goes in the
-   rundown's first paragraph, and its commit is step 4's.
-3. Write `RUNDOWN.md` in the run folder from `STATE.md`, with these sections in this order. Each is present, and
-   says "none" where it is empty.
-   1. **In one paragraph**: what ran, what is done, what is held, and why the run ended.
-   2. **Audit**: "not run", or the report's path, each lane's last step, the findings verified,
-      the findings dropped as duplicates, the rows written, and the lanes not run.
-   3. **Rows**: for each row, the model, the worktree path and branch, the gates seen, the review
-      verdicts, the fix rounds and the status.
-   4. **Defects found and not fixed.**
-   5. **Collisions and merge order**, including any number two rows both claimed.
-   6. **Judgment calls**, each with its reversal.
-   7. **Decisions taken for the owner**, each with its reversal and its decider, followed by the
-      decisions still waiting, under **Decisions waiting for the owner**, copy variants among
-      them.
-   8. **Budget**: the usage readings or "not measured", agents by model and requested effort,
-      hours, this session's peak context, and the owner's attention from **Owner**: the messages counted, the questions
-      answered with the minutes from each question to its answer and their sum, and the message
-      count and the minutes' sum each divided by the rows this run marked `DONE` or `COMMITTED`, a row and its
-      sub-rows counting as one, as against a cap on rows, or "no row done". Then this sentence,
-      as written: "These figures count the messages the owner typed in this session and the
-      whole minutes from each question to its answer, which include any time the owner was away;
-      they do not capture reading time, such as reading this rundown, a report or a diff, the
-      time spent writing a message no question asked for, a message another session relayed, or
-      the work the run leaves for the owner, such as the decisions waiting and any commit
-      blocks."
-   9. **Not verified**: what no one saw running.
-   10. **Warnings**, such as a tool that deletes uncommitted worktrees.
-   11. **Landed**: for each row, its branch, the merge commit or fast-forward, and
-      whether the push went; the rows landed and not pushed, with how far ahead the base is;
-      and the exact files step 4 commits.
-4. Add one line at the end of the log in `HANDOFF.md` for the run:
-   `- <date> · autopilot run · <the run folder>/RUNDOWN.md`. A run is not an item, so it gets no
-   item file and no row. On a 1.x board, with no `passoff/` folder, write the run's own
-   ledger step instead, at the next free number, read from the file now, pointing at the rundown.
-   Then commit the run from the primary checkout, with `git -C`: `git add <the run folder's
-   STATE.md and RUNDOWN.md, and each tracked file the fold moved, removed or changed that is
-   still uncommitted>`, then
-   `git commit <the same files> -m "autopilot run <date>"`, then `git push`. Untracked records
-   stay as they are. Where the archive is its own repository, commit there too, naming its
-   files, and push where it has a remote.
-5. Where a push notification tool exists, send one line that names the rundown's path.
-6. Post the rundown's first paragraph and its path in chat.
+## 9. Worker boundaries
 
-## 9. Standing orders
-
-These hold for this session, and each builder's brief carries them after `/delegate`'s rules,
-because a builder never sees this skill.
-
-- Give each builder the user outcome, constraints and proof. Leave the method open.
-  Carry the stretch, frozen comparison, best verified result and remaining budget across
-  retries. Use one shared counter. Default to six optional candidates. End tuning after
-  two consecutive attempts without gain or at the reserve. Allow one final proof review.
-  Never requeue an unproven claim. A missed stretch alone cannot hold a row.
-- This session uses `git -C <path>` and absolute paths. Never `cd`: it moves this session's
-  working directory. An agent in a worktree does the opposite: it runs git as plain commands from
-  its own worktree's directory, and never `git -C` on another worktree, which isolation refuses.
-- A builder that needs an ignored file it cannot copy, such as an env file, stops and reports.
-  Never retry a call that was denied.
-- Do not start, stop or restart services outside this repo.
-- Builders take no ledger number and write no log line. Every other number a row claims, such as a migration, is
-  reported, and two rows that claim one number go under Collisions in the rundown.
-- A builder that must touch a file its row does not list in "Files it owns" stops and reports.
-  Its own item file, where `/delegate` lets it write the close-out, is the one exception.
-- Under more, an agent waits before a heavy build (a pattern under **Caps**) while the heavy-build
-  cap is reached: `until [ "$(pgrep -f '<pattern>' | wc -l)" -lt <the cap> ]; do sleep 15; done`.
-  Write the pattern with its first letter in brackets, such as `'[n]ext build'`: another agent's
-  waiting loop holds the pattern in its own command line, and the brackets keep that loop from
-  counting. BSD `pgrep` on macOS has no `-c`. Each auditor's brief carries this order too.
+Include the shared outcome, constraints, remaining limits and proof in every
+fresh brief. Carry a single optimization counter across relays. Respect
+`~/.claude/rules/outcome-first.md`. A stretch miss alone cannot hold a row.
+Keep the coordinator in the primary checkout. Workers operate only in their
+own checkout. Stop affected work on denied actions, missing private inputs
+or an ownership conflict. Do not start, stop or restart outside services.

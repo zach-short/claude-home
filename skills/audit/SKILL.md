@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Audit the repo in the lanes its lane file names, verify each finding, write a dated report and board rows. Use only when the person types /audit, or when /autopilot loads it after the person chose audit first.
+description: Audit the repo in the lanes its lane file names, verify each finding, write a dated report and board rows. Use for explicit discovery via /audit or a requested audit phase of /autopilot.
 ---
 
 <!-- personal-config v0.9.0 · 2026-11-06 · config c88989b6 · standard v2.2.0 · adapted -->
@@ -14,8 +14,7 @@ say so. Under `/autopilot`, the lanes run only where the person chose "audit fir
 Audits the repo one lane at a time, in the lanes the repo's lane file (`docs/audit-lanes.md`)
 names. Each lane sweeps, triages, drops what an earlier audit already found, and verifies what is
 left. The result is a dated report and board rows (`PASSOFF.md`) with a tier, "Files it
-owns" and "Waits on". This skill builds nothing. Under `/autopilot`, the board loop builds the
-rows it can, after the audit.
+owns" and "Waits on". This skill builds nothing. Under `/autopilot`, only eligible rows in the authorized scope can enter the build queue.
 
 ## The defaults
 
@@ -41,7 +40,7 @@ and the rest of this skill and `/autopilot` name them.
 | Light | Haiku 5.5 |
 
 Pass the Agent tool's `model` parameter the family each tier maps to. Under `/autopilot`, use the
-mapping its opening round confirmed. A tier that maps to no family stops its lane, and the report
+authorized model and effort mapping for this run. A tier that maps to no family stops its lane, and the report
 says so.
 
 Each lane runs its steps on these tiers:
@@ -53,7 +52,7 @@ Each lane runs its steps on these tiers:
 | Dead code | Mechanical | Default | none |
 | Tech debt | Mechanical | Mechanical | none |
 
-A lane the lane file names and this table does not runs on the Default tier, with no review.
+Use the Default tier for an unlisted lane. Preserve required specialist review for critical risks.
 
 ## 1. The lane file
 
@@ -67,20 +66,18 @@ repo, so it has nothing to run. The lane file has:
   not.
 - **Reset time**: the weekday and local time the usage window resets.
 
-Read it in full before the first question.
+Read the selected scope before launching. Do not use a discovery sweep to
+verify a repair. A repair belongs to the review in `/delegate` or the project.
 
-## 2. The questions
+## 2. Scope and defaults
 
-Under `/autopilot`, its audit call asked them. Do not ask again.
-
-Typed alone, ask in one `AskUserQuestion` call, with the default first and marked recommended:
-
-1. **Lanes and order.** The person may drop lanes or type another order.
-2. **Scope.** The full repo, or the changes since the last report's commit.
-3. **Stop.** Stop launching at the default stop; or a later time the person types.
-
-Write the stop as an absolute time with its zone, worked out from `date`. After the round, ask
-nothing more.
+Use the coordinator's approved scope and limits under Autopilot. When called
+directly, apply the selected lanes, existing preferences and documented
+defaults. Use changes since the last verified report when available. Never
+widen a requested subset. Confirm the stop time against the current clock and
+respect earlier limits. Ask only if the target, authority or a necessary bound
+is unresolved. No routine questionnaire. A missing lane file blocks only this
+optional discovery pass. Return to eligible work without inventing an audit.
 
 ## 3. The run folder
 
@@ -92,7 +89,7 @@ the audit folder.
 
 ## 4. Each lane
 
-The lanes run one at a time, in the order answered. Every agent gets `isolation: "worktree"` and
+The lanes run one at a time, in the selected order. Every agent gets `isolation: "worktree"` and
 an explicit `model`, never this session's own. A subagent in a shared worktree edits source even
 when it is told only to review. Each brief says: do not edit the board or the ledger, do not
 commit, and never retry a call that was denied.
@@ -100,21 +97,21 @@ commit, and never retry a call that was denied.
 Check the stop rules (section 6) before each step of a lane starts: the sweep, the triage, the
 verify pass and the review.
 
-1. **Sweep.** One agent, on the lane's sweep tier, brings its worktree to the base branch with
+1. **Sweep.** Reuse matching evidence for unchanged inputs. For new evidence one agent, on the lane's sweep tier, brings its worktree to the base branch with
    `git merge --ff-only <base>` and runs the lane file's commands there. Under "changes since",
    it limits each command to the files changed since that commit, where the command allows it. A
    tool the repo does not install runs in the worktree and is never added to a manifest. It
    copies the raw output into `raw/<lane>/` and reports any command that could not run, with the
    reason.
-2. **Triage.** One agent, on the lane's triage tier, reads the raw output and the code it points
+2. **Triage.** Skip empty results. Reuse the sweep worker when qualified and assigned the same tier. The triage worker reads the raw output and the code it points
    at, and writes candidate findings. Each finding has `file:line` evidence, a severity and the
    files a fix would touch. It drops the lane file's known false positives, and says which.
 3. **Dedupe.** The same agent drops each finding that a dedupe source already holds, and names
    the source and the entry it matched.
-4. **Verify.** A second agent, on the lane's verify tier, tries to disprove each finding. A
+4. **Verify.** Stop this lane when no candidates remain. An independent agent, on the lane's verify tier, tries to disprove each finding. A
    finding survives only with evidence the verifier opened itself. Up to the default number of
    audit agents may verify at once, each with a share of the findings.
-5. **Review.** Where the lane has a review tier: one agent per verified finding, given the
+5. **Review.** Only where the lane requires a review tier: one agent per verified finding, given the
    finding and its cited lines only. It confirms the finding, corrects it, or rejects it.
 
 An agent that a usage limit stopped before it reported has not finished its step. Resume it with
@@ -139,15 +136,14 @@ When the last lane ends, or the stop rules end the audit:
    characters. On a 1.x board, with no `passoff/` folder beside it, read the next free row
    number from the board file at the moment you write, and the prompt is a `### <n>.` section
    below the table.
-   - A security fix row is Deep. It is never built in this run: the Deep lift question came
-     before the row existed.
+   - A security fix row is Deep. It is never built in this run: the new row requires its own explicit authorization.
    - A dead-code delete row with grep evidence that nothing imports the file is Mechanical. It
      names each file to delete and that evidence.
    - A parity or copy fix whose target the finding cites by `file:line` is Mechanical. A finding
      whose fix has to find a cause is Default.
    - A finding that needs an owner decision is a `HELD` row, with the question written in it.
    - Any other row takes the tier the ladder in the model rule gives its finding, and is `OPEN`.
-3. **Under `/autopilot`**, go back to its procedure: it reads the board again and launches. Typed
+3. **Under `/autopilot`**, return to its scope and caps. Only eligible, authorized rows may launch. Typed
    alone, post the report's path and the rows written, and stop. Nothing is built.
 
 ## 6. Stop rules

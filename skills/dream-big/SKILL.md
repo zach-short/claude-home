@@ -15,6 +15,19 @@ Keep explicit requirements, names, scope, permissions, budgets and requested del
 
 Give the agent freedom to challenge the current approach. Remove architecture, tools and steps you invented. Check whether two genuinely different solutions could satisfy the prompt. Preserve any method the user actually requires.
 
+## First-pass quality
+
+Ask for work the builder would trust before a reviewer sees it. Include the
+most convincing way the result could appear correct and still fail the user.
+Require observable evidence and honest limits. A review must not become the
+builder's first test.
+
+For a sweep, describe what the owner can do in one combined version. Preserve
+approved choices. Make it easy to try, question and revise that version.
+Keep questions separate from instructions to change it. Let the worker choose
+the method. Include only relevant proof. A routine change needs no optimization
+exercise. Use recommended reversible defaults without asking a survey.
+
 ## Make success testable
 
 Separate acceptance from the stretch. For a measurable goal, ask what a 10x or 100x gain would change for the user. Pick a meaningful measure of the whole outcome. Require the baseline before choosing a new numerical target. Preserve stated targets. When a ratio would mislead, use an absolute result or a difficult real case. For qualitative work, describe what the user should be able to see, decide or do.
