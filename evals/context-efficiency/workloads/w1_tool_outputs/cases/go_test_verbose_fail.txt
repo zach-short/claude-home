@@ -1,0 +1,126 @@
+=== RUN   TestScore
+=== RUN   TestScore/n=0
+=== RUN   TestScore/n=1
+=== RUN   TestScore/n=2
+=== RUN   TestScore/n=3
+=== RUN   TestScore/n=4
+=== RUN   TestScore/n=5
+=== RUN   TestScore/n=6
+=== RUN   TestScore/n=7
+=== RUN   TestScore/n=8
+=== RUN   TestScore/n=9
+=== RUN   TestScore/n=10
+=== RUN   TestScore/n=11
+=== RUN   TestScore/n=12
+=== RUN   TestScore/n=13
+=== RUN   TestScore/n=14
+=== RUN   TestScore/n=15
+=== RUN   TestScore/n=16
+=== RUN   TestScore/n=17
+=== RUN   TestScore/n=18
+=== RUN   TestScore/n=19
+=== RUN   TestScore/n=20
+=== RUN   TestScore/n=21
+=== RUN   TestScore/n=22
+=== RUN   TestScore/n=23
+=== RUN   TestScore/n=24
+=== RUN   TestScore/n=25
+=== RUN   TestScore/n=26
+=== RUN   TestScore/n=27
+=== RUN   TestScore/n=28
+=== RUN   TestScore/n=29
+=== RUN   TestScore/n=30
+=== RUN   TestScore/n=31
+=== RUN   TestScore/n=32
+=== RUN   TestScore/n=33
+=== RUN   TestScore/n=34
+=== RUN   TestScore/n=35
+=== RUN   TestScore/n=36
+=== RUN   TestScore/n=37
+    calc_test.go:13: Score(37) = 39, want 38
+=== RUN   TestScore/n=38
+=== RUN   TestScore/n=39
+=== RUN   TestScore/n=40
+=== RUN   TestScore/n=41
+=== RUN   TestScore/n=42
+=== RUN   TestScore/n=43
+=== RUN   TestScore/n=44
+=== RUN   TestScore/n=45
+=== RUN   TestScore/n=46
+=== RUN   TestScore/n=47
+=== RUN   TestScore/n=48
+=== RUN   TestScore/n=49
+=== RUN   TestScore/n=50
+=== RUN   TestScore/n=51
+=== RUN   TestScore/n=52
+=== RUN   TestScore/n=53
+=== RUN   TestScore/n=54
+=== RUN   TestScore/n=55
+=== RUN   TestScore/n=56
+=== RUN   TestScore/n=57
+=== RUN   TestScore/n=58
+=== RUN   TestScore/n=59
+--- FAIL: TestScore (0.00s)
+    --- PASS: TestScore/n=0 (0.00s)
+    --- PASS: TestScore/n=1 (0.00s)
+    --- PASS: TestScore/n=2 (0.00s)
+    --- PASS: TestScore/n=3 (0.00s)
+    --- PASS: TestScore/n=4 (0.00s)
+    --- PASS: TestScore/n=5 (0.00s)
+    --- PASS: TestScore/n=6 (0.00s)
+    --- PASS: TestScore/n=7 (0.00s)
+    --- PASS: TestScore/n=8 (0.00s)
+    --- PASS: TestScore/n=9 (0.00s)
+    --- PASS: TestScore/n=10 (0.00s)
+    --- PASS: TestScore/n=11 (0.00s)
+    --- PASS: TestScore/n=12 (0.00s)
+    --- PASS: TestScore/n=13 (0.00s)
+    --- PASS: TestScore/n=14 (0.00s)
+    --- PASS: TestScore/n=15 (0.00s)
+    --- PASS: TestScore/n=16 (0.00s)
+    --- PASS: TestScore/n=17 (0.00s)
+    --- PASS: TestScore/n=18 (0.00s)
+    --- PASS: TestScore/n=19 (0.00s)
+    --- PASS: TestScore/n=20 (0.00s)
+    --- PASS: TestScore/n=21 (0.00s)
+    --- PASS: TestScore/n=22 (0.00s)
+    --- PASS: TestScore/n=23 (0.00s)
+    --- PASS: TestScore/n=24 (0.00s)
+    --- PASS: TestScore/n=25 (0.00s)
+    --- PASS: TestScore/n=26 (0.00s)
+    --- PASS: TestScore/n=27 (0.00s)
+    --- PASS: TestScore/n=28 (0.00s)
+    --- PASS: TestScore/n=29 (0.00s)
+    --- PASS: TestScore/n=30 (0.00s)
+    --- PASS: TestScore/n=31 (0.00s)
+    --- PASS: TestScore/n=32 (0.00s)
+    --- PASS: TestScore/n=33 (0.00s)
+    --- PASS: TestScore/n=34 (0.00s)
+    --- PASS: TestScore/n=35 (0.00s)
+    --- PASS: TestScore/n=36 (0.00s)
+    --- FAIL: TestScore/n=37 (0.00s)
+    --- PASS: TestScore/n=38 (0.00s)
+    --- PASS: TestScore/n=39 (0.00s)
+    --- PASS: TestScore/n=40 (0.00s)
+    --- PASS: TestScore/n=41 (0.00s)
+    --- PASS: TestScore/n=42 (0.00s)
+    --- PASS: TestScore/n=43 (0.00s)
+    --- PASS: TestScore/n=44 (0.00s)
+    --- PASS: TestScore/n=45 (0.00s)
+    --- PASS: TestScore/n=46 (0.00s)
+    --- PASS: TestScore/n=47 (0.00s)
+    --- PASS: TestScore/n=48 (0.00s)
+    --- PASS: TestScore/n=49 (0.00s)
+    --- PASS: TestScore/n=50 (0.00s)
+    --- PASS: TestScore/n=51 (0.00s)
+    --- PASS: TestScore/n=52 (0.00s)
+    --- PASS: TestScore/n=53 (0.00s)
+    --- PASS: TestScore/n=54 (0.00s)
+    --- PASS: TestScore/n=55 (0.00s)
+    --- PASS: TestScore/n=56 (0.00s)
+    --- PASS: TestScore/n=57 (0.00s)
+    --- PASS: TestScore/n=58 (0.00s)
+    --- PASS: TestScore/n=59 (0.00s)
+FAIL
+FAIL	example.com/got/calc	0.085s
+FAIL

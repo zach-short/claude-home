@@ -1,0 +1,3 @@
+# example.com/gob/ledger
+ledger/ledger.go:18:9: cannot use name (variable of type string) as int value in return statement
+ledger/ledger.go:22:9: undefined: sumAmounts

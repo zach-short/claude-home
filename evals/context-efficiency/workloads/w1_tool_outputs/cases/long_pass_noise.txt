@@ -1,0 +1,305 @@
+test_sync_001 (__main__.Ok.test_sync_001) ... INFO:sync:synced batch 1 of 150 (rows=37)
+ok
+test_sync_002 (__main__.Ok.test_sync_002) ... INFO:sync:synced batch 2 of 150 (rows=74)
+ok
+test_sync_003 (__main__.Ok.test_sync_003) ... INFO:sync:synced batch 3 of 150 (rows=111)
+ok
+test_sync_004 (__main__.Ok.test_sync_004) ... INFO:sync:synced batch 4 of 150 (rows=148)
+ok
+test_sync_005 (__main__.Ok.test_sync_005) ... INFO:sync:synced batch 5 of 150 (rows=185)
+ok
+test_sync_006 (__main__.Ok.test_sync_006) ... INFO:sync:synced batch 6 of 150 (rows=222)
+ok
+test_sync_007 (__main__.Ok.test_sync_007) ... INFO:sync:synced batch 7 of 150 (rows=259)
+ok
+test_sync_008 (__main__.Ok.test_sync_008) ... INFO:sync:synced batch 8 of 150 (rows=296)
+ok
+test_sync_009 (__main__.Ok.test_sync_009) ... INFO:sync:synced batch 9 of 150 (rows=333)
+ok
+test_sync_010 (__main__.Ok.test_sync_010) ... INFO:sync:synced batch 10 of 150 (rows=370)
+ok
+test_sync_011 (__main__.Ok.test_sync_011) ... INFO:sync:synced batch 11 of 150 (rows=407)
+ok
+test_sync_012 (__main__.Ok.test_sync_012) ... INFO:sync:synced batch 12 of 150 (rows=444)
+ok
+test_sync_013 (__main__.Ok.test_sync_013) ... INFO:sync:synced batch 13 of 150 (rows=481)
+ok
+test_sync_014 (__main__.Ok.test_sync_014) ... INFO:sync:synced batch 14 of 150 (rows=518)
+ok
+test_sync_015 (__main__.Ok.test_sync_015) ... INFO:sync:synced batch 15 of 150 (rows=555)
+ok
+test_sync_016 (__main__.Ok.test_sync_016) ... INFO:sync:synced batch 16 of 150 (rows=592)
+ok
+test_sync_017 (__main__.Ok.test_sync_017) ... INFO:sync:synced batch 17 of 150 (rows=629)
+ok
+test_sync_018 (__main__.Ok.test_sync_018) ... INFO:sync:synced batch 18 of 150 (rows=666)
+ok
+test_sync_019 (__main__.Ok.test_sync_019) ... INFO:sync:synced batch 19 of 150 (rows=703)
+ok
+test_sync_020 (__main__.Ok.test_sync_020) ... INFO:sync:synced batch 20 of 150 (rows=740)
+ok
+test_sync_021 (__main__.Ok.test_sync_021) ... INFO:sync:synced batch 21 of 150 (rows=777)
+ok
+test_sync_022 (__main__.Ok.test_sync_022) ... INFO:sync:synced batch 22 of 150 (rows=814)
+ok
+test_sync_023 (__main__.Ok.test_sync_023) ... INFO:sync:synced batch 23 of 150 (rows=851)
+ok
+test_sync_024 (__main__.Ok.test_sync_024) ... INFO:sync:synced batch 24 of 150 (rows=888)
+ok
+test_sync_025 (__main__.Ok.test_sync_025) ... INFO:sync:synced batch 25 of 150 (rows=925)
+ok
+test_sync_026 (__main__.Ok.test_sync_026) ... INFO:sync:synced batch 26 of 150 (rows=962)
+ok
+test_sync_027 (__main__.Ok.test_sync_027) ... INFO:sync:synced batch 27 of 150 (rows=999)
+ok
+test_sync_028 (__main__.Ok.test_sync_028) ... INFO:sync:synced batch 28 of 150 (rows=1036)
+ok
+test_sync_029 (__main__.Ok.test_sync_029) ... INFO:sync:synced batch 29 of 150 (rows=1073)
+ok
+test_sync_030 (__main__.Ok.test_sync_030) ... INFO:sync:synced batch 30 of 150 (rows=1110)
+ok
+test_sync_031 (__main__.Ok.test_sync_031) ... INFO:sync:synced batch 31 of 150 (rows=1147)
+ok
+test_sync_032 (__main__.Ok.test_sync_032) ... INFO:sync:synced batch 32 of 150 (rows=1184)
+ok
+test_sync_033 (__main__.Ok.test_sync_033) ... INFO:sync:synced batch 33 of 150 (rows=1221)
+ok
+test_sync_034 (__main__.Ok.test_sync_034) ... INFO:sync:synced batch 34 of 150 (rows=1258)
+ok
+test_sync_035 (__main__.Ok.test_sync_035) ... INFO:sync:synced batch 35 of 150 (rows=1295)
+ok
+test_sync_036 (__main__.Ok.test_sync_036) ... INFO:sync:synced batch 36 of 150 (rows=1332)
+ok
+test_sync_037 (__main__.Ok.test_sync_037) ... INFO:sync:synced batch 37 of 150 (rows=1369)
+ok
+test_sync_038 (__main__.Ok.test_sync_038) ... INFO:sync:synced batch 38 of 150 (rows=1406)
+ok
+test_sync_039 (__main__.Ok.test_sync_039) ... INFO:sync:synced batch 39 of 150 (rows=1443)
+ok
+test_sync_040 (__main__.Ok.test_sync_040) ... INFO:sync:synced batch 40 of 150 (rows=1480)
+ok
+test_sync_041 (__main__.Ok.test_sync_041) ... INFO:sync:synced batch 41 of 150 (rows=1517)
+ok
+test_sync_042 (__main__.Ok.test_sync_042) ... INFO:sync:synced batch 42 of 150 (rows=1554)
+ok
+test_sync_043 (__main__.Ok.test_sync_043) ... INFO:sync:synced batch 43 of 150 (rows=1591)
+ok
+test_sync_044 (__main__.Ok.test_sync_044) ... INFO:sync:synced batch 44 of 150 (rows=1628)
+ok
+test_sync_045 (__main__.Ok.test_sync_045) ... INFO:sync:synced batch 45 of 150 (rows=1665)
+ok
+test_sync_046 (__main__.Ok.test_sync_046) ... INFO:sync:synced batch 46 of 150 (rows=1702)
+ok
+test_sync_047 (__main__.Ok.test_sync_047) ... INFO:sync:synced batch 47 of 150 (rows=1739)
+ok
+test_sync_048 (__main__.Ok.test_sync_048) ... INFO:sync:synced batch 48 of 150 (rows=1776)
+ok
+test_sync_049 (__main__.Ok.test_sync_049) ... INFO:sync:synced batch 49 of 150 (rows=1813)
+ok
+test_sync_050 (__main__.Ok.test_sync_050) ... INFO:sync:synced batch 50 of 150 (rows=1850)
+ok
+test_sync_051 (__main__.Ok.test_sync_051) ... INFO:sync:synced batch 51 of 150 (rows=1887)
+ok
+test_sync_052 (__main__.Ok.test_sync_052) ... INFO:sync:synced batch 52 of 150 (rows=1924)
+ok
+test_sync_053 (__main__.Ok.test_sync_053) ... INFO:sync:synced batch 53 of 150 (rows=1961)
+ok
+test_sync_054 (__main__.Ok.test_sync_054) ... INFO:sync:synced batch 54 of 150 (rows=1998)
+ok
+test_sync_055 (__main__.Ok.test_sync_055) ... INFO:sync:synced batch 55 of 150 (rows=2035)
+ok
+test_sync_056 (__main__.Ok.test_sync_056) ... INFO:sync:synced batch 56 of 150 (rows=2072)
+ok
+test_sync_057 (__main__.Ok.test_sync_057) ... INFO:sync:synced batch 57 of 150 (rows=2109)
+ok
+test_sync_058 (__main__.Ok.test_sync_058) ... INFO:sync:synced batch 58 of 150 (rows=2146)
+ok
+test_sync_059 (__main__.Ok.test_sync_059) ... INFO:sync:synced batch 59 of 150 (rows=2183)
+ok
+test_sync_060 (__main__.Ok.test_sync_060) ... INFO:sync:synced batch 60 of 150 (rows=2220)
+ok
+test_sync_061 (__main__.Ok.test_sync_061) ... INFO:sync:synced batch 61 of 150 (rows=2257)
+ok
+test_sync_062 (__main__.Ok.test_sync_062) ... INFO:sync:synced batch 62 of 150 (rows=2294)
+ok
+test_sync_063 (__main__.Ok.test_sync_063) ... INFO:sync:synced batch 63 of 150 (rows=2331)
+ok
+test_sync_064 (__main__.Ok.test_sync_064) ... INFO:sync:synced batch 64 of 150 (rows=2368)
+ok
+test_sync_065 (__main__.Ok.test_sync_065) ... INFO:sync:synced batch 65 of 150 (rows=2405)
+ok
+test_sync_066 (__main__.Ok.test_sync_066) ... INFO:sync:synced batch 66 of 150 (rows=2442)
+ok
+test_sync_067 (__main__.Ok.test_sync_067) ... INFO:sync:synced batch 67 of 150 (rows=2479)
+ok
+test_sync_068 (__main__.Ok.test_sync_068) ... INFO:sync:synced batch 68 of 150 (rows=2516)
+ok
+test_sync_069 (__main__.Ok.test_sync_069) ... INFO:sync:synced batch 69 of 150 (rows=2553)
+ok
+test_sync_070 (__main__.Ok.test_sync_070) ... INFO:sync:synced batch 70 of 150 (rows=2590)
+ok
+test_sync_071 (__main__.Ok.test_sync_071) ... INFO:sync:synced batch 71 of 150 (rows=2627)
+ok
+test_sync_072 (__main__.Ok.test_sync_072) ... INFO:sync:synced batch 72 of 150 (rows=2664)
+ok
+test_sync_073 (__main__.Ok.test_sync_073) ... INFO:sync:synced batch 73 of 150 (rows=2701)
+ok
+test_sync_074 (__main__.Ok.test_sync_074) ... INFO:sync:synced batch 74 of 150 (rows=2738)
+ok
+test_sync_075 (__main__.Ok.test_sync_075) ... INFO:sync:synced batch 75 of 150 (rows=2775)
+ok
+test_sync_076 (__main__.Ok.test_sync_076) ... INFO:sync:synced batch 76 of 150 (rows=2812)
+ok
+test_sync_077 (__main__.Ok.test_sync_077) ... INFO:sync:synced batch 77 of 150 (rows=2849)
+ok
+test_sync_078 (__main__.Ok.test_sync_078) ... INFO:sync:synced batch 78 of 150 (rows=2886)
+ok
+test_sync_079 (__main__.Ok.test_sync_079) ... INFO:sync:synced batch 79 of 150 (rows=2923)
+ok
+test_sync_080 (__main__.Ok.test_sync_080) ... INFO:sync:synced batch 80 of 150 (rows=2960)
+ok
+test_sync_081 (__main__.Ok.test_sync_081) ... INFO:sync:synced batch 81 of 150 (rows=2997)
+ok
+test_sync_082 (__main__.Ok.test_sync_082) ... INFO:sync:synced batch 82 of 150 (rows=3034)
+ok
+test_sync_083 (__main__.Ok.test_sync_083) ... INFO:sync:synced batch 83 of 150 (rows=3071)
+ok
+test_sync_084 (__main__.Ok.test_sync_084) ... INFO:sync:synced batch 84 of 150 (rows=3108)
+ok
+test_sync_085 (__main__.Ok.test_sync_085) ... INFO:sync:synced batch 85 of 150 (rows=3145)
+ok
+test_sync_086 (__main__.Ok.test_sync_086) ... INFO:sync:synced batch 86 of 150 (rows=3182)
+ok
+test_sync_087 (__main__.Ok.test_sync_087) ... INFO:sync:synced batch 87 of 150 (rows=3219)
+ok
+test_sync_088 (__main__.Ok.test_sync_088) ... INFO:sync:synced batch 88 of 150 (rows=3256)
+ok
+test_sync_089 (__main__.Ok.test_sync_089) ... INFO:sync:synced batch 89 of 150 (rows=3293)
+ok
+test_sync_090 (__main__.Ok.test_sync_090) ... INFO:sync:synced batch 90 of 150 (rows=3330)
+ok
+test_sync_091 (__main__.Ok.test_sync_091) ... INFO:sync:synced batch 91 of 150 (rows=3367)
+ok
+test_sync_092 (__main__.Ok.test_sync_092) ... INFO:sync:synced batch 92 of 150 (rows=3404)
+ok
+test_sync_093 (__main__.Ok.test_sync_093) ... INFO:sync:synced batch 93 of 150 (rows=3441)
+ok
+test_sync_094 (__main__.Ok.test_sync_094) ... INFO:sync:synced batch 94 of 150 (rows=3478)
+ok
+test_sync_095 (__main__.Ok.test_sync_095) ... INFO:sync:synced batch 95 of 150 (rows=3515)
+ok
+test_sync_096 (__main__.Ok.test_sync_096) ... INFO:sync:synced batch 96 of 150 (rows=3552)
+ok
+test_sync_097 (__main__.Ok.test_sync_097) ... INFO:sync:synced batch 97 of 150 (rows=3589)
+ok
+test_sync_098 (__main__.Ok.test_sync_098) ... INFO:sync:synced batch 98 of 150 (rows=3626)
+ok
+test_sync_099 (__main__.Ok.test_sync_099) ... INFO:sync:synced batch 99 of 150 (rows=3663)
+ok
+test_sync_100 (__main__.Ok.test_sync_100) ... INFO:sync:synced batch 100 of 150 (rows=3700)
+ok
+test_sync_101 (__main__.Ok.test_sync_101) ... INFO:sync:synced batch 101 of 150 (rows=3737)
+ok
+test_sync_102 (__main__.Ok.test_sync_102) ... INFO:sync:synced batch 102 of 150 (rows=3774)
+ok
+test_sync_103 (__main__.Ok.test_sync_103) ... INFO:sync:synced batch 103 of 150 (rows=3811)
+ok
+test_sync_104 (__main__.Ok.test_sync_104) ... INFO:sync:synced batch 104 of 150 (rows=3848)
+ok
+test_sync_105 (__main__.Ok.test_sync_105) ... INFO:sync:synced batch 105 of 150 (rows=3885)
+ok
+test_sync_106 (__main__.Ok.test_sync_106) ... INFO:sync:synced batch 106 of 150 (rows=3922)
+ok
+test_sync_107 (__main__.Ok.test_sync_107) ... INFO:sync:synced batch 107 of 150 (rows=3959)
+ok
+test_sync_108 (__main__.Ok.test_sync_108) ... INFO:sync:synced batch 108 of 150 (rows=3996)
+ok
+test_sync_109 (__main__.Ok.test_sync_109) ... INFO:sync:synced batch 109 of 150 (rows=4033)
+ok
+test_sync_110 (__main__.Ok.test_sync_110) ... INFO:sync:synced batch 110 of 150 (rows=4070)
+ok
+test_sync_111 (__main__.Ok.test_sync_111) ... INFO:sync:synced batch 111 of 150 (rows=4107)
+ok
+test_sync_112 (__main__.Ok.test_sync_112) ... INFO:sync:synced batch 112 of 150 (rows=4144)
+ok
+test_sync_113 (__main__.Ok.test_sync_113) ... INFO:sync:synced batch 113 of 150 (rows=4181)
+ok
+test_sync_114 (__main__.Ok.test_sync_114) ... INFO:sync:synced batch 114 of 150 (rows=4218)
+ok
+test_sync_115 (__main__.Ok.test_sync_115) ... INFO:sync:synced batch 115 of 150 (rows=4255)
+ok
+test_sync_116 (__main__.Ok.test_sync_116) ... INFO:sync:synced batch 116 of 150 (rows=4292)
+ok
+test_sync_117 (__main__.Ok.test_sync_117) ... INFO:sync:synced batch 117 of 150 (rows=4329)
+ok
+test_sync_118 (__main__.Ok.test_sync_118) ... INFO:sync:synced batch 118 of 150 (rows=4366)
+ok
+test_sync_119 (__main__.Ok.test_sync_119) ... INFO:sync:synced batch 119 of 150 (rows=4403)
+ok
+test_sync_120 (__main__.Ok.test_sync_120) ... INFO:sync:synced batch 120 of 150 (rows=4440)
+ok
+test_sync_121 (__main__.Ok.test_sync_121) ... INFO:sync:synced batch 121 of 150 (rows=4477)
+ok
+test_sync_122 (__main__.Ok.test_sync_122) ... INFO:sync:synced batch 122 of 150 (rows=4514)
+ok
+test_sync_123 (__main__.Ok.test_sync_123) ... INFO:sync:synced batch 123 of 150 (rows=4551)
+ok
+test_sync_124 (__main__.Ok.test_sync_124) ... INFO:sync:synced batch 124 of 150 (rows=4588)
+ok
+test_sync_125 (__main__.Ok.test_sync_125) ... INFO:sync:synced batch 125 of 150 (rows=4625)
+ok
+test_sync_126 (__main__.Ok.test_sync_126) ... INFO:sync:synced batch 126 of 150 (rows=4662)
+ok
+test_sync_127 (__main__.Ok.test_sync_127) ... INFO:sync:synced batch 127 of 150 (rows=4699)
+ok
+test_sync_128 (__main__.Ok.test_sync_128) ... INFO:sync:synced batch 128 of 150 (rows=4736)
+ok
+test_sync_129 (__main__.Ok.test_sync_129) ... INFO:sync:synced batch 129 of 150 (rows=4773)
+ok
+test_sync_130 (__main__.Ok.test_sync_130) ... INFO:sync:synced batch 130 of 150 (rows=4810)
+ok
+test_sync_131 (__main__.Ok.test_sync_131) ... INFO:sync:synced batch 131 of 150 (rows=4847)
+ok
+test_sync_132 (__main__.Ok.test_sync_132) ... INFO:sync:synced batch 132 of 150 (rows=4884)
+ok
+test_sync_133 (__main__.Ok.test_sync_133) ... INFO:sync:synced batch 133 of 150 (rows=4921)
+ok
+test_sync_134 (__main__.Ok.test_sync_134) ... INFO:sync:synced batch 134 of 150 (rows=4958)
+ok
+test_sync_135 (__main__.Ok.test_sync_135) ... INFO:sync:synced batch 135 of 150 (rows=4995)
+ok
+test_sync_136 (__main__.Ok.test_sync_136) ... INFO:sync:synced batch 136 of 150 (rows=5032)
+ok
+test_sync_137 (__main__.Ok.test_sync_137) ... INFO:sync:synced batch 137 of 150 (rows=5069)
+ok
+test_sync_138 (__main__.Ok.test_sync_138) ... INFO:sync:synced batch 138 of 150 (rows=5106)
+ok
+test_sync_139 (__main__.Ok.test_sync_139) ... INFO:sync:synced batch 139 of 150 (rows=5143)
+ok
+test_sync_140 (__main__.Ok.test_sync_140) ... INFO:sync:synced batch 140 of 150 (rows=5180)
+ok
+test_sync_141 (__main__.Ok.test_sync_141) ... INFO:sync:synced batch 141 of 150 (rows=5217)
+ok
+test_sync_142 (__main__.Ok.test_sync_142) ... INFO:sync:synced batch 142 of 150 (rows=5254)
+ok
+test_sync_143 (__main__.Ok.test_sync_143) ... INFO:sync:synced batch 143 of 150 (rows=5291)
+ok
+test_sync_144 (__main__.Ok.test_sync_144) ... INFO:sync:synced batch 144 of 150 (rows=5328)
+ok
+test_sync_145 (__main__.Ok.test_sync_145) ... INFO:sync:synced batch 145 of 150 (rows=5365)
+ok
+test_sync_146 (__main__.Ok.test_sync_146) ... INFO:sync:synced batch 146 of 150 (rows=5402)
+ok
+test_sync_147 (__main__.Ok.test_sync_147) ... INFO:sync:synced batch 147 of 150 (rows=5439)
+ok
+test_sync_148 (__main__.Ok.test_sync_148) ... INFO:sync:synced batch 148 of 150 (rows=5476)
+ok
+test_sync_149 (__main__.Ok.test_sync_149) ... INFO:sync:synced batch 149 of 150 (rows=5513)
+ok
+test_sync_150 (__main__.Ok.test_sync_150) ... INFO:sync:synced batch 150 of 150 (rows=5550)
+ok
+
+----------------------------------------------------------------------
+Ran 150 tests in 0.004s
+
+OK

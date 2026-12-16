@@ -1,0 +1,137 @@
+{
+ "py_unittest_fail": {
+  "task": "Fix the failing tests.",
+  "facts": [
+   "test_parse_unknown_sku",
+   "test_total_with_discount",
+   "KeyError: 'Z9'",
+   "AssertionError: 105.0 != 100",
+   "FAILED (failures=1, errors=1)"
+  ]
+ },
+ "go_build_error": {
+  "task": "Make the package build.",
+  "facts": [
+   "ledger/ledger.go:18:9",
+   "cannot use name (variable of type string) as int value",
+   "ledger/ledger.go:22:9",
+   "undefined: sumAmounts"
+  ]
+ },
+ "go_test_verbose_fail": {
+  "task": "Fix the failing test.",
+  "facts": [
+   "TestScore/n=37",
+   "Score(37) = 39, want 38",
+   "calc_test.go:13"
+  ]
+ },
+ "node_test_fail": {
+  "task": "Fix the failing tests.",
+  "facts": [
+   "tax on 19.99",
+   "1.6 !== 1.59",
+   "total skips removed items",
+   "Cannot read properties of undefined (reading 'price')",
+   "src/cart.js:4:24"
+  ]
+ },
+ "swift_compile_error": {
+  "task": "Make the file type-check.",
+  "facts": [
+   "Inventory.swift:3:62",
+   "cannot convert value of type 'String' to expected argument type 'Int'",
+   "Inventory.swift:6:31",
+   "cannot find 'threshold' in scope"
+  ]
+ },
+ "long_pass_noise": {
+  "task": "Confirm the suite passed.",
+  "facts": [
+   "Ran 150 tests",
+   "OK"
+  ]
+ },
+ "vet_warning_buried": {
+  "task": "Report any problem in the build log.",
+  "facts": [
+   "calc/fmt.go:6:27",
+   "fmt.Sprintf format %d has arg name of wrong type string"
+  ]
+ },
+ "grep_large": {
+  "task": "List every file that calls legacy_round.",
+  "facts": [
+   "src/api/a.py",
+   "src/api/b.py",
+   "src/api/c.py",
+   "src/billing/a.py",
+   "src/billing/b.py",
+   "src/billing/c.py",
+   "src/cli/a.py",
+   "src/cli/b.py",
+   "src/cli/c.py",
+   "src/core/a.py",
+   "src/core/b.py",
+   "src/core/c.py",
+   "src/db/a.py",
+   "src/db/b.py",
+   "src/db/c.py",
+   "src/jobs/a.py",
+   "src/jobs/b.py",
+   "src/jobs/c.py",
+   "src/mail/a.py",
+   "src/mail/b.py",
+   "src/mail/c.py",
+   "src/search/a.py",
+   "src/search/b.py",
+   "src/search/c.py",
+   "src/sync/a.py",
+   "src/sync/b.py",
+   "src/sync/c.py",
+   "src/ui/a.py",
+   "src/ui/b.py",
+   "src/ui/c.py",
+   "src/web/a.py",
+   "src/web/b.py",
+   "src/web/c.py",
+   "src/worker/a.py",
+   "src/worker/b.py",
+   "src/worker/c.py"
+  ]
+ },
+ "thread_exception_middle": {
+  "task": "Decide whether the run is clean.",
+  "facts": [
+   "test_hook_41",
+   "ConnectionResetError: upstream closed connection during webhook replay"
+  ]
+ },
+ "node_uncaught_stack": {
+  "task": "Fix the crash.",
+  "facts": [
+   "TypeError: Cannot read properties of undefined (reading 'price')",
+   "src/cart.js:4:24",
+   "src/run.js:6:29",
+   "cart 32: 32"
+  ]
+ },
+ "json_one_failed": {
+  "task": "Find any job that did not succeed and why.",
+  "facts": [
+   "job-0213",
+   "failed",
+   "quota exceeded for project builds"
+  ]
+ },
+ "git_diff_large": {
+  "task": "Summarize which files changed.",
+  "facts": [
+   "alpha.txt",
+   "epsilon.txt",
+   "gamma.txt",
+   "zeta.txt",
+   "4 files changed, 31 insertions(+), 30 deletions(-)"
+  ]
+ }
+}

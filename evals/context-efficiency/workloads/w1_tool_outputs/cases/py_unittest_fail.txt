@@ -1,0 +1,68 @@
+test_case_01 (__main__.Many.test_case_01) ... ok
+test_case_02 (__main__.Many.test_case_02) ... ok
+test_case_03 (__main__.Many.test_case_03) ... ok
+test_case_04 (__main__.Many.test_case_04) ... ok
+test_case_05 (__main__.Many.test_case_05) ... ok
+test_case_06 (__main__.Many.test_case_06) ... ok
+test_case_07 (__main__.Many.test_case_07) ... ok
+test_case_08 (__main__.Many.test_case_08) ... ok
+test_case_09 (__main__.Many.test_case_09) ... ok
+test_case_10 (__main__.Many.test_case_10) ... ok
+test_case_11 (__main__.Many.test_case_11) ... ok
+test_case_12 (__main__.Many.test_case_12) ... ok
+test_case_13 (__main__.Many.test_case_13) ... ok
+test_case_14 (__main__.Many.test_case_14) ... ok
+test_case_15 (__main__.Many.test_case_15) ... ok
+test_case_16 (__main__.Many.test_case_16) ... ok
+test_case_17 (__main__.Many.test_case_17) ... ok
+test_case_18 (__main__.Many.test_case_18) ... ok
+test_case_19 (__main__.Many.test_case_19) ... ok
+test_case_20 (__main__.Many.test_case_20) ... ok
+test_case_21 (__main__.Many.test_case_21) ... ok
+test_case_22 (__main__.Many.test_case_22) ... ok
+test_case_23 (__main__.Many.test_case_23) ... ok
+test_case_24 (__main__.Many.test_case_24) ... ok
+test_case_25 (__main__.Many.test_case_25) ... ok
+test_case_26 (__main__.Many.test_case_26) ... ok
+test_case_27 (__main__.Many.test_case_27) ... ok
+test_case_28 (__main__.Many.test_case_28) ... ok
+test_case_29 (__main__.Many.test_case_29) ... ok
+test_case_30 (__main__.Many.test_case_30) ... ok
+test_case_31 (__main__.Many.test_case_31) ... ok
+test_case_32 (__main__.Many.test_case_32) ... ok
+test_case_33 (__main__.Many.test_case_33) ... ok
+test_case_34 (__main__.Many.test_case_34) ... ok
+test_case_35 (__main__.Many.test_case_35) ... ok
+test_case_36 (__main__.Many.test_case_36) ... ok
+test_case_37 (__main__.Many.test_case_37) ... ok
+test_case_38 (__main__.Many.test_case_38) ... ok
+test_case_39 (__main__.Many.test_case_39) ... ok
+test_case_40 (__main__.Many.test_case_40) ... ok
+test_parse_unknown_sku (__main__.Pricing.test_parse_unknown_sku) ... ERROR
+test_total_with_discount (__main__.Pricing.test_total_with_discount) ... FAIL
+
+======================================================================
+ERROR: test_parse_unknown_sku (__main__.Pricing.test_parse_unknown_sku)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repo/py/test_pricing.py", line 18, in test_parse_unknown_sku
+    self.assertEqual(parse("Z9,2")["qty"], 2)
+                     ~~~~~^^^^^^^^
+  File "/repo/py/shop/pricing.py", line 7, in parse
+    return {"sku": sku, "qty": int(qty), "price": PRICES[sku]}
+                                                  ~~~~~~^^^^^
+KeyError: 'Z9'
+
+======================================================================
+FAIL: test_total_with_discount (__main__.Pricing.test_total_with_discount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repo/py/test_pricing.py", line 15, in test_total_with_discount
+    self.assertEqual(total(items, discount=0.0), 100)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 105.0 != 100
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.005s
+
+FAILED (failures=1, errors=1)

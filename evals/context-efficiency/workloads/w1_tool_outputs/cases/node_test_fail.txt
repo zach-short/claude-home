@@ -1,0 +1,70 @@
+✔ tax rounding 0 (0.685583ms)
+✔ tax rounding 1 (0.127334ms)
+✔ tax rounding 2 (0.05975ms)
+✔ tax rounding 3 (0.090417ms)
+✔ tax rounding 4 (0.051792ms)
+✔ tax rounding 5 (0.039792ms)
+✔ tax rounding 6 (0.044542ms)
+✔ tax rounding 7 (0.03575ms)
+✔ tax rounding 8 (0.0625ms)
+✔ tax rounding 9 (0.119917ms)
+✔ tax rounding 10 (0.049792ms)
+✔ tax rounding 11 (0.058125ms)
+✔ tax rounding 12 (0.029458ms)
+✔ tax rounding 13 (0.03525ms)
+✔ tax rounding 14 (0.029125ms)
+✔ tax rounding 15 (0.078208ms)
+✔ tax rounding 16 (0.041083ms)
+✔ tax rounding 17 (0.023708ms)
+✔ tax rounding 18 (0.017916ms)
+✔ tax rounding 19 (0.01675ms)
+✔ tax rounding 20 (0.01675ms)
+✔ tax rounding 21 (0.034292ms)
+✔ tax rounding 22 (0.037875ms)
+✔ tax rounding 23 (0.014584ms)
+✔ tax rounding 24 (0.013041ms)
+✖ tax on 19.99 (0.926625ms)
+✖ total skips removed items (0.110792ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.45225
+
+✖ failing tests:
+
+test at test/cart.test.js:7:1
+✖ tax on 19.99 (0.926625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1.6 !== 1.59
+  
+      at TestContext.<anonymous> (file:///repo/node/test/cart.test.js:7:37)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1.6,
+    expected: 1.59,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/cart.test.js:8:1
+✖ total skips removed items (0.110792ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'price')
+      at computeTotal (file:///repo/node/src/cart.js:4:24)
+      at TestContext.<anonymous> (file:///repo/node/test/cart.test.js:9:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -1,0 +1,105 @@
+ alpha.txt   | 20 ++++++++++----------
+ epsilon.txt | 20 ++++++++++----------
+ gamma.txt   | 20 ++++++++++----------
+ zeta.txt    |  1 +
+ 4 files changed, 31 insertions(+), 30 deletions(-)
+diff --git a/alpha.txt b/alpha.txt
+index aa5e3f8..68d9c99 100644
+--- a/alpha.txt
++++ b/alpha.txt
+@@ -7,16 +7,16 @@
+ 7
+ 8
+ 9
+-10
+-11
+-12
+-13
+-14
+-15
+-16
+-17
+-18
+-19
++X0
++X1
++X2
++X3
++X4
++X5
++X6
++X7
++X8
++X9
+ 20
+ 21
+ 22
+diff --git a/epsilon.txt b/epsilon.txt
+index aa5e3f8..68d9c99 100644
+--- a/epsilon.txt
++++ b/epsilon.txt
+@@ -7,16 +7,16 @@
+ 7
+ 8
+ 9
+-10
+-11
+-12
+-13
+-14
+-15
+-16
+-17
+-18
+-19
++X0
++X1
++X2
++X3
++X4
++X5
++X6
++X7
++X8
++X9
+ 20
+ 21
+ 22
+diff --git a/gamma.txt b/gamma.txt
+index aa5e3f8..68d9c99 100644
+--- a/gamma.txt
++++ b/gamma.txt
+@@ -7,16 +7,16 @@
+ 7
+ 8
+ 9
+-10
+-11
+-12
+-13
+-14
+-15
+-16
+-17
+-18
+-19
++X0
++X1
++X2
++X3
++X4
++X5
++X6
++X7
++X8
++X9
+ 20
+ 21
+ 22
+diff --git a/zeta.txt b/zeta.txt
+new file mode 100644
+index 0000000..3e75765
+--- /dev/null
++++ b/zeta.txt
+@@ -0,0 +1 @@
++new

@@ -1,0 +1,96 @@
+test_hook_01 (__main__.T.test_hook_01) ... ok
+test_hook_02 (__main__.T.test_hook_02) ... ok
+test_hook_03 (__main__.T.test_hook_03) ... ok
+test_hook_04 (__main__.T.test_hook_04) ... ok
+test_hook_05 (__main__.T.test_hook_05) ... ok
+test_hook_06 (__main__.T.test_hook_06) ... ok
+test_hook_07 (__main__.T.test_hook_07) ... ok
+test_hook_08 (__main__.T.test_hook_08) ... ok
+test_hook_09 (__main__.T.test_hook_09) ... ok
+test_hook_10 (__main__.T.test_hook_10) ... ok
+test_hook_11 (__main__.T.test_hook_11) ... ok
+test_hook_12 (__main__.T.test_hook_12) ... ok
+test_hook_13 (__main__.T.test_hook_13) ... ok
+test_hook_14 (__main__.T.test_hook_14) ... ok
+test_hook_15 (__main__.T.test_hook_15) ... ok
+test_hook_16 (__main__.T.test_hook_16) ... ok
+test_hook_17 (__main__.T.test_hook_17) ... ok
+test_hook_18 (__main__.T.test_hook_18) ... ok
+test_hook_19 (__main__.T.test_hook_19) ... ok
+test_hook_20 (__main__.T.test_hook_20) ... ok
+test_hook_21 (__main__.T.test_hook_21) ... ok
+test_hook_22 (__main__.T.test_hook_22) ... ok
+test_hook_23 (__main__.T.test_hook_23) ... ok
+test_hook_24 (__main__.T.test_hook_24) ... ok
+test_hook_25 (__main__.T.test_hook_25) ... ok
+test_hook_26 (__main__.T.test_hook_26) ... ok
+test_hook_27 (__main__.T.test_hook_27) ... ok
+test_hook_28 (__main__.T.test_hook_28) ... ok
+test_hook_29 (__main__.T.test_hook_29) ... ok
+test_hook_30 (__main__.T.test_hook_30) ... ok
+test_hook_31 (__main__.T.test_hook_31) ... ok
+test_hook_32 (__main__.T.test_hook_32) ... ok
+test_hook_33 (__main__.T.test_hook_33) ... ok
+test_hook_34 (__main__.T.test_hook_34) ... ok
+test_hook_35 (__main__.T.test_hook_35) ... ok
+test_hook_36 (__main__.T.test_hook_36) ... ok
+test_hook_37 (__main__.T.test_hook_37) ... ok
+test_hook_38 (__main__.T.test_hook_38) ... ok
+test_hook_39 (__main__.T.test_hook_39) ... ok
+test_hook_40 (__main__.T.test_hook_40) ... ok
+test_hook_41 (__main__.T.test_hook_41) ... Exception in thread Thread-1 (worker):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 1219, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/py/test_thread.py", line 3, in worker
+    raise ConnectionResetError("upstream closed connection during webhook replay")
+ConnectionResetError: upstream closed connection during webhook replay
+ok
+test_hook_42 (__main__.T.test_hook_42) ... ok
+test_hook_43 (__main__.T.test_hook_43) ... ok
+test_hook_44 (__main__.T.test_hook_44) ... ok
+test_hook_45 (__main__.T.test_hook_45) ... ok
+test_hook_46 (__main__.T.test_hook_46) ... ok
+test_hook_47 (__main__.T.test_hook_47) ... ok
+test_hook_48 (__main__.T.test_hook_48) ... ok
+test_hook_49 (__main__.T.test_hook_49) ... ok
+test_hook_50 (__main__.T.test_hook_50) ... ok
+test_hook_51 (__main__.T.test_hook_51) ... ok
+test_hook_52 (__main__.T.test_hook_52) ... ok
+test_hook_53 (__main__.T.test_hook_53) ... ok
+test_hook_54 (__main__.T.test_hook_54) ... ok
+test_hook_55 (__main__.T.test_hook_55) ... ok
+test_hook_56 (__main__.T.test_hook_56) ... ok
+test_hook_57 (__main__.T.test_hook_57) ... ok
+test_hook_58 (__main__.T.test_hook_58) ... ok
+test_hook_59 (__main__.T.test_hook_59) ... ok
+test_hook_60 (__main__.T.test_hook_60) ... ok
+test_hook_61 (__main__.T.test_hook_61) ... ok
+test_hook_62 (__main__.T.test_hook_62) ... ok
+test_hook_63 (__main__.T.test_hook_63) ... ok
+test_hook_64 (__main__.T.test_hook_64) ... ok
+test_hook_65 (__main__.T.test_hook_65) ... ok
+test_hook_66 (__main__.T.test_hook_66) ... ok
+test_hook_67 (__main__.T.test_hook_67) ... ok
+test_hook_68 (__main__.T.test_hook_68) ... ok
+test_hook_69 (__main__.T.test_hook_69) ... ok
+test_hook_70 (__main__.T.test_hook_70) ... ok
+test_hook_71 (__main__.T.test_hook_71) ... ok
+test_hook_72 (__main__.T.test_hook_72) ... ok
+test_hook_73 (__main__.T.test_hook_73) ... ok
+test_hook_74 (__main__.T.test_hook_74) ... ok
+test_hook_75 (__main__.T.test_hook_75) ... ok
+test_hook_76 (__main__.T.test_hook_76) ... ok
+test_hook_77 (__main__.T.test_hook_77) ... ok
+test_hook_78 (__main__.T.test_hook_78) ... ok
+test_hook_79 (__main__.T.test_hook_79) ... ok
+test_hook_80 (__main__.T.test_hook_80) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 0.003s
+
+OK

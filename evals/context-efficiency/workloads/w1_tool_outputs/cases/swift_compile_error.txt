@@ -1,0 +1,15 @@
+Inventory.swift:3:62: error: cannot convert value of type 'String' to expected argument type 'Int'
+1 | struct Item { let name: String; let count: Int }
+2 | func restock(_ items: [Item]) -> [Item] {
+3 |     return items.map { Item(name: $0.name, count: $0.count + "10") }
+  |                                                              `- error: cannot convert value of type 'String' to expected argument type 'Int'
+4 | }
+5 | func lowStock(_ items: [Item]) -> [String] {
+
+Inventory.swift:6:31: error: cannot find 'threshold' in scope
+4 | }
+5 | func lowStock(_ items: [Item]) -> [String] {
+6 |     items.filter { $0.count < threshold }.map { $0.name }
+  |                               `- error: cannot find 'threshold' in scope
+7 | }
+8 | 
