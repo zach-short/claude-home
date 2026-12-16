@@ -1,0 +1,18 @@
+{
+  "id": "quiet-hours-dst",
+  "title": "Quiet Hours schedule: wrong blocks after a clock change",
+  "category": "complex-debugging",
+  "project_analog": "furlough (app blocking schedules, Swift app with a schedule engine)",
+  "kind": "fix",
+  "size": "medium",
+  "language": "python",
+  "repo_name": "quiet",
+  "minutes": 30,
+  "phases": [{"brief": "BRIEF.md"}],
+  "visible_check": ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "protected": ["tests/test_rules.py", "tests/test_schedule.py"],
+  "complexity_exclude": ["tests/*"],
+  "reference_lines": 16,
+  "requires": ["python3 >= 3.9 with zoneinfo and system time zone data"],
+  "what_it_measures": "Finding two real causes behind a misleading report (a suspected settings bug), fixing them for every time zone rather than the reporter's, and not over-fitting to the examples."
+}

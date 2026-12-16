@@ -1,0 +1,24 @@
+{
+  "name": "claude",
+  "engine": "claude",
+  "about": "Claude Code in print mode. Restricted mode ignores user, project and local settings and hooks; CLAUDE.md and auto memory are off. Bash runs in the Claude Code OS sandbox: no network, no reads of the owner's projects, Claude config, private state or SSH keys. File tools are confined to the workspace.",
+  "argv": ["claude", "-p", "--restricted", "--tools", "Bash,Read,Edit,Write,Glob,Grep",
+           "--strict-mcp-config", "--settings", "{settings}", "--permission-mode", "acceptEdits",
+           "--output-format", "stream-json", "--verbose",
+           {"flag": "--model", "value": "{model}"}, {"flag": "--effort", "value": "{effort}"}],
+  "resume_argv": ["--resume", "{session_id}"],
+  "env": {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"},
+  "unset_env": ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDECODE"],
+  "settings": {
+    "sandbox": {
+      "enabled": true,
+      "autoAllowBashIfSandboxed": true,
+      "allowUnsandboxedCommands": false,
+      "filesystem": {"denyRead": ["~/Developer", "~/.local/state", "~/.claude", "~/.codex", "~/.ssh",
+                                   "~/Library/Keychains", "~/Documents", "~/Desktop", "~/Downloads"]},
+      "network": {"allowedDomains": []}
+    }
+  },
+  "usage_parser": "claude_stream",
+  "transcript_ext": "jsonl"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "neon",
+  "engine": "gemini",
+  "status": "pending: the Google Antigravity CLI is not installed on this Mac (checked 2026-12-16). Add its exec command here with the same isolation rules, or run it by hand with `mc.py prepare` and grade with `mc.py grade-dir --engine gemini --model <id>`.",
+  "argv": null,
+  "notes": "Use the official runtime only, with paid overflow off. Record the actual model id and effort. Report its own quota reading; never convert tokens into quota percentages."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "manual",
+  "engine": "any",
+  "status": "manual: prepare a workspace with `mc.py prepare CASE DEST`, give the agent each BRIEF-phaseN.md (a fresh session for each phase unless the case says resume), then grade with `mc.py grade-dir CASE DEST/<repo> --engine E --model M --wall-seconds S --total-tokens T`.",
+  "argv": null
+}

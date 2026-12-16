@@ -1,0 +1,12 @@
+{
+  "name": "codex",
+  "engine": "codex",
+  "about": "Codex CLI exec mode with the user config ignored and the workspace-write sandbox (writes only in the workspace, no network). The Codex sandbox does not block reads elsewhere; the transcript audit flags any access to hidden material, and hidden material stays encrypted at rest.",
+  "argv": ["codex", "exec", "--json", "--ignore-user-config", "--sandbox", "workspace-write",
+           "--skip-git-repo-check", "-C", "{workspace}",
+           {"flag": "-m", "value": "{model}"}, {"flag": "-c", "value": "model_reasoning_effort={effort}"}, "-"],
+  "env": {},
+  "unset_env": ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
+  "usage_parser": "codex_jsonl",
+  "transcript_ext": "jsonl"
+}

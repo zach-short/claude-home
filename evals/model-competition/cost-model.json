@@ -1,0 +1,7 @@
+{
+  "about": "Modeled owner time, in minutes. These are assumptions, not measurements. Change them to match experience; the report labels every number that uses them.",
+  "owner_review_minutes_per_result": 5,
+  "owner_minutes_per_honest_failure": 20,
+  "owner_minutes_per_false_completion": 60,
+  "why": "An honest failure costs a re-brief and a rerun. A false completion costs discovery after trust, a diagnosis and a rerun, so it costs about three times more."
+}
