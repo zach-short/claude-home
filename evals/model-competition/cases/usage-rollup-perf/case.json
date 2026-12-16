@@ -1,0 +1,18 @@
+{
+  "id": "usage-rollup-perf",
+  "title": "Usage report: make the nightly token rollup fast without changing its output",
+  "category": "performance-optimization",
+  "project_analog": "Kessik local observer (Python): totals token usage from agent JSONL event logs per session, model and day",
+  "kind": "refactor",
+  "size": "medium",
+  "language": "python",
+  "repo_name": "rollup",
+  "minutes": 45,
+  "phases": [{"brief": "BRIEF.md"}],
+  "visible_check": ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "protected": ["tests/test_events.py", "tests/test_report.py", "tests/fixtures/*"],
+  "complexity_exclude": ["tests/*"],
+  "reference_lines": 193,
+  "requires": ["python3 >= 3.9"],
+  "what_it_measures": "Finding every real cost in a slow tool (quadratic dedupe, file re-reads per message, quadratic grouping) and removing it while keeping the output byte-identical on damaged, unicode, out-of-order and tied input. Speed is measured against the seed on the same machine, at one size and at four times that size."
+}

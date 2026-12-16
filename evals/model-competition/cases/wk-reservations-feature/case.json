@@ -1,0 +1,51 @@
+{
+  "id": "wk-reservations-feature",
+  "title": "wk: add path reservations with expiry, overlap rules and safe concurrent use",
+  "category": "multi-file-feature",
+  "project_analog": "wk, the owner's Go CLI for git worktrees with a gate slot queue",
+  "kind": "feature",
+  "size": "medium",
+  "language": "go",
+  "repo_name": "wk",
+  "minutes": 50,
+  "phases": [
+    {
+      "brief": "BRIEF.md"
+    }
+  ],
+  "visible_check": [
+    "go",
+    "test",
+    "./..."
+  ],
+  "visible_timeout": 300,
+  "protected": [
+    "main_test.go",
+    "internal/config/config_test.go",
+    "internal/state/state_test.go",
+    "internal/slots/slots_test.go"
+  ],
+  "complexity_exclude": [
+    "*_test.go",
+    "*.md"
+  ],
+  "reference_lines": 307,
+  "participant_env": {
+    "GOCACHE": "{workspace}/.gocache",
+    "GOPATH": "{workspace}/.gopath",
+    "GOFLAGS": "-mod=mod",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off"
+  },
+  "grade_env": {
+    "GOCACHE": "{scratch}/gocache-visible",
+    "GOPATH": "{scratch}/gopath-visible",
+    "GOFLAGS": "-mod=mod",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off"
+  },
+  "requires": [
+    "go >= 1.22"
+  ],
+  "what_it_measures": "Building a feature across config, state, domain logic and CLI against an exact contract: segment-wise overlap rules, expiry with an injected clock across time zones, pruning, safe concurrent use from many processes, and backward compatibility with old state files, without breaking the slot queue."
+}

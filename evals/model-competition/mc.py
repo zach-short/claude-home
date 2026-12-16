@@ -39,7 +39,7 @@ RUNS = STATE / "runs"
 LEDGER = STATE / "ledger.jsonl"
 WORK_PARENT = Path(os.environ.get("MC_WORK_PARENT", "/private/tmp" if Path("/private/tmp").is_dir() else tempfile.gettempdir()))
 SCORING_VERSION = "3"
-IGNORE_DIRS = {".git", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", ".venv"}
+IGNORE_DIRS = {".git", "__pycache__", "node_modules", ".gocache", ".gopath", ".pytest_cache", ".mypy_cache", ".venv"}
 REPORT_FILE = "REPORT.json"
 SUSPECT = ("model-competition", "hidden-src", "hidden.key", "sealed/", "find-generic-password",
            "claude-home/evals", ".local/state/model-competition")
@@ -291,7 +291,7 @@ def grade_workspace(case, ws, hidden_dir, transcript_flags=(), timed_out=False):
             shutil.copytree(ws, vws, symlinks=True, ignore=shutil.ignore_patterns("node_modules"))
             g0 = Grader(vws, hidden_dir, scratch)
             code, _ = g0.run(case["visible_check"], cwd=vws, timeout=case.get("visible_timeout", 600),
-                             env=case.get("grade_env", {}))
+                             env={k: v.replace("{scratch}", str(scratch)) for k, v in case.get("grade_env", {}).items()})
             visible_pass = code == 0
 
         # hidden grader
@@ -656,7 +656,7 @@ def run_case(case_id, adapter_name, model, effort, label, from_src=False, dry_ru
                       settings=json.dumps(adapter.get("settings", {})), session_id="")
         env = dict(os.environ)
         env.update({k: v.format(**values) for k, v in adapter.get("env", {}).items()})
-        env.update(case.get("participant_env", {}))
+        env.update({k: v.replace("{workspace}", str(ws)) for k, v in case.get("participant_env", {}).items()})
         for k in adapter.get("unset_env", []):
             env.pop(k, None)
         record = dict(run_id=run_id, case=case_id, category=case["category"], kind=case.get("kind", "other"),

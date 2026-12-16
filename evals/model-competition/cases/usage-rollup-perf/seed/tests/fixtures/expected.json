@@ -1,0 +1,108 @@
+{
+  "files": 3,
+  "lines": 19,
+  "skipped": 1,
+  "messages": 7,
+  "sessions": 3,
+  "days": [
+    {
+      "day": "2026-11-02",
+      "messages": 4,
+      "input": 43,
+      "cache_write": 8410,
+      "cache_read": 62510,
+      "output": 992,
+      "total": 71955
+    },
+    {
+      "day": "2026-11-03",
+      "messages": 2,
+      "input": 34,
+      "cache_write": 0,
+      "cache_read": 6320,
+      "output": 284,
+      "total": 6638
+    },
+    {
+      "day": "2026-11-04",
+      "messages": 1,
+      "input": 15,
+      "cache_write": 2500,
+      "cache_read": 24000,
+      "output": 905,
+      "total": 27420
+    }
+  ],
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "messages": 3,
+      "input": 30,
+      "cache_write": 6710,
+      "cache_read": 64210,
+      "output": 1310,
+      "total": 72260
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "messages": 3,
+      "input": 32,
+      "cache_write": 4200,
+      "cache_read": 25320,
+      "output": 807,
+      "total": 30359
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "messages": 1,
+      "input": 30,
+      "cache_write": 0,
+      "cache_read": 3300,
+      "output": 64,
+      "total": 3394
+    }
+  ],
+  "by_session": [
+    {
+      "session": "5f0c2a91-0001-4c1e-9a7b-1c2d3e4f5a6b",
+      "project": "kessik",
+      "turns": 2,
+      "messages": 3,
+      "input": 23,
+      "cache_write": 5410,
+      "cache_read": 62510,
+      "output": 917,
+      "total": 68860
+    },
+    {
+      "session": "c47e19a2-0003-4c1e-9a7b-0a1b2c3d4e5f",
+      "project": "kessik",
+      "turns": 1,
+      "messages": 1,
+      "input": 15,
+      "cache_write": 2500,
+      "cache_read": 24000,
+      "output": 905,
+      "total": 27420
+    },
+    {
+      "session": "8b31d7e0-0002-4c1e-9a7b-6a5f4e3d2c1b",
+      "project": "wk",
+      "turns": 2,
+      "messages": 3,
+      "input": 54,
+      "cache_write": 3000,
+      "cache_read": 6320,
+      "output": 359,
+      "total": 9733
+    }
+  ],
+  "totals": {
+    "messages": 7,
+    "input": 92,
+    "cache_write": 10910,
+    "cache_read": 92830,
+    "output": 2181,
+    "total": 106013
+  }
+}

@@ -1,0 +1,21 @@
+files 3  lines 19  skipped 1  messages 7  sessions 3
+
+By day
+DAY         MESSAGES  INPUT  CACHE_WRITE  CACHE_READ  OUTPUT   TOTAL
+2026-11-02         4     43        8,410      62,510     992  71,955
+2026-11-03         2     34            0       6,320     284   6,638
+2026-11-04         1     15        2,500      24,000     905  27,420
+
+By model
+MODEL              MESSAGES  INPUT  CACHE_WRITE  CACHE_READ  OUTPUT   TOTAL
+claude-opus-5-5           3     30        6,710      64,210   1,310  72,260
+claude-sonnet-5-5         3     32        4,200      25,320     807  30,359
+claude-haiku-5-5          1     30            0       3,300      64   3,394
+
+By session
+SESSION                               PROJECT  TURNS  MESSAGES  INPUT  CACHE_WRITE  CACHE_READ  OUTPUT   TOTAL
+5f0c2a91-0001-4c1e-9a7b-1c2d3e4f5a6b  kessik   2             3     23        5,410      62,510     917  68,860
+c47e19a2-0003-4c1e-9a7b-0a1b2c3d4e5f  kessik   1             1     15        2,500      24,000     905  27,420
+8b31d7e0-0002-4c1e-9a7b-6a5f4e3d2c1b  wk       2             3     54        3,000       6,320     359   9,733
+
+Total  input 92  cache_write 10,910  cache_read 92,830  output 2,181  total 106,013

@@ -9,7 +9,7 @@
   "repo_name": "farmstand-checkout",
   "minutes": 45,
   "phases": [{"brief": "BRIEF.md"}],
-  "visible_check": ["node", "--test", "tests/"],
+  "visible_check": ["sh", "-c", "node --test tests/*.test.js"],
   "protected": ["tests/format.test.js", "tests/api.test.js"],
   "complexity_exclude": ["tests/*"],
   "reference_lines": 361,
