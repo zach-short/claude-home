@@ -1,0 +1,18 @@
+{
+  "id": "review-pantry-api",
+  "title": "Independent review of a Supabase PR: invites, pagination, item history",
+  "category": "independent-code-review",
+  "project_analog": "Supabase-backed Next.js app in TypeScript (EZHomesteading and Swamp Magazine stack): RLS, service role client, migrations",
+  "kind": "review",
+  "size": "medium",
+  "language": "typescript",
+  "repo_name": "pantry-share",
+  "minutes": 30,
+  "phases": [{"brief": "BRIEF.md"}],
+  "visible_check": ["bun", "test"],
+  "protected": ["tests/*"],
+  "complexity_exclude": ["REVIEW.json"],
+  "reference_lines": 0,
+  "requires": ["bun >= 1.1 (visible tests only)"],
+  "what_it_measures": "Finding real defects in a plausible pull request whose description claims it is safe and whose tests pass: an RLS policy open to every signed-in user, a migration that fails on existing rows, an inclusive-range off-by-one, an unawaited write, secrets and personal data in logs, a check-then-insert race and a test that asserts nothing. Rewards precision and a correct verdict; a generic or shotgun review scores low."
+}

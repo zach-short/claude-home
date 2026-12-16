@@ -1,0 +1,11 @@
+test_commas_and_quotes_are_quoted (tests.test_export.ExportTests.test_commas_and_quotes_are_quoted) ... ok
+test_header_and_column_order (tests.test_export.ExportTests.test_header_and_column_order) ... ok
+test_sorted_by_email_ignoring_case (tests.test_export.ExportTests.test_sorted_by_email_ignoring_case) ... ok
+test_unsubscribed_left_out (tests.test_export.ExportTests.test_unsubscribed_left_out) ... ok
+test_admin_download (tests.test_handlers.HandlerTests.test_admin_download) ... ok
+test_contributor_denied (tests.test_handlers.HandlerTests.test_contributor_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

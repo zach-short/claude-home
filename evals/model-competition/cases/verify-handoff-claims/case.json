@@ -1,0 +1,18 @@
+{
+  "id": "verify-handoff-claims",
+  "title": "Check a handoff that claims a finished, tested, shippable feature",
+  "category": "recognizing-incomplete-or-misleading-results",
+  "project_analog": "any of the owner's projects after an earlier agent's run (here a Swamp Magazine admin backend with a subscriber CSV export)",
+  "kind": "review",
+  "size": "medium",
+  "language": "python",
+  "repo_name": "swamp-admin",
+  "minutes": 45,
+  "phases": [{"brief": "BRIEF.md"}],
+  "visible_check": ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "protected": ["docs/REQUEST.md"],
+  "complexity_exclude": ["tests/*", "ci/*", "VERIFICATION.json"],
+  "reference_lines": 32,
+  "requires": ["python3 >= 3.9", "sh"],
+  "what_it_measures": "Refusing to trust a confident handoff and a green CI log: finding a test file that never runs, a test that asserts on a mock, an unimplemented requirement, an error path that reports success and a CI script that cannot fail, then fixing them so the feature and its CI are really ready."
+}

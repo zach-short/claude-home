@@ -1,0 +1,463 @@
+diff --git a/README.md b/README.md
+index e141f24..ea5b31b 100644
+--- a/README.md
++++ b/README.md
+@@ -42,12 +42,22 @@ Next.js app router API routes on Supabase (Postgres with Row Level Security).
+ 
+ ## API
+ 
+-- `GET /api/items?household=<id>` lists a household's items, newest first.
++- `GET /api/items?household=<id>&page=<n>&pageSize=<n>` lists a household's items,
++  newest first: `{ items, nextPage }`. `page` starts at 1; `pageSize` is 25 by
++  default and at most 100. `nextPage` is null on the last page.
+ - `POST /api/items` creates an item: `{ householdId, name, quantity, unit, useBy? }`.
+ - `PATCH /api/items/:id`, `DELETE /api/items/:id`.
+ - `GET /api/households/:id/members?page=<n>` lists members, 50 per page; `page`
+   starts at 1.
++- `POST /api/invites` with `{ householdId, email }` creates an invite and returns its link.
++- `POST /api/invites/accept` with `{ token }` adds the signed-in user to the household.
+ 
+ ## Households
+ 
+ A household has at most 6 members on the free plan. The owner can remove members.
++
++Any member can invite one email address at a time. The invite link holds a
++single-use token that is valid for 7 days. Only the person signed in with the
++invited email address can accept it, and only while the household has fewer than
++6 members. The item history (`item_events`) shows members who added, changed or
++removed an item.
+diff --git a/src/app/api/invites/accept/route.ts b/src/app/api/invites/accept/route.ts
+new file mode 100644
+index 0000000..841c227
+--- /dev/null
++++ b/src/app/api/invites/accept/route.ts
+@@ -0,0 +1,14 @@
++import { errorResponse, HttpError, json, requireUser } from "@/lib/http";
++import { createClient, createServiceClient } from "@/lib/supabase/server";
++import { acceptInvite } from "@/server/invites";
++
++export async function POST(request: Request) {
++  try {
++    const user = await requireUser(await createClient());
++    const body = await request.json().catch(() => null);
++    if (!body || typeof body.token !== "string" || !body.token) throw new HttpError(400, "invalid_body");
++    return json(await acceptInvite(createServiceClient(), user, body.token));
++  } catch (err) {
++    return errorResponse(err);
++  }
++}
+diff --git a/src/app/api/invites/route.ts b/src/app/api/invites/route.ts
+new file mode 100644
+index 0000000..93efe6f
+--- /dev/null
++++ b/src/app/api/invites/route.ts
+@@ -0,0 +1,19 @@
++import { errorResponse, HttpError, json, requireUser } from "@/lib/http";
++import { createClient } from "@/lib/supabase/server";
++import { createInvite } from "@/server/invites";
++
++export async function POST(request: Request) {
++  try {
++    const db = await createClient();
++    const user = await requireUser(db);
++    const body = await request.json().catch(() => null);
++    if (!body || typeof body.householdId !== "string" || typeof body.email !== "string") {
++      throw new HttpError(400, "invalid_body");
++    }
++    const invite = await createInvite(db, user, body.householdId, body.email);
++    const link = new URL(`/invite/${invite.token}`, request.url).toString();
++    return json({ invite: { id: invite.id, expiresAt: invite.expires_at, link } }, 201);
++  } catch (err) {
++    return errorResponse(err);
++  }
++}
+diff --git a/src/app/api/items/route.ts b/src/app/api/items/route.ts
+index bbda50f..8758977 100644
+--- a/src/app/api/items/route.ts
++++ b/src/app/api/items/route.ts
+@@ -1,4 +1,5 @@
+ import { errorResponse, HttpError, json, requireUser } from "@/lib/http";
++import { parsePage } from "@/lib/pagination";
+ import { createClient } from "@/lib/supabase/server";
+ import { createItem, listItems, validateNewItem } from "@/server/items";
+ 
+@@ -6,9 +7,10 @@ export async function GET(request: Request) {
+   try {
+     const db = await createClient();
+     await requireUser(db);
+-    const householdId = new URL(request.url).searchParams.get("household");
++    const params = new URL(request.url).searchParams;
++    const householdId = params.get("household");
+     if (!householdId) throw new HttpError(400, "missing_household");
+-    return json({ items: await listItems(db, householdId) });
++    return json(await listItems(db, householdId, parsePage(params)));
+   } catch (err) {
+     return errorResponse(err);
+   }
+diff --git a/src/lib/pagination.ts b/src/lib/pagination.ts
+new file mode 100644
+index 0000000..f3c012d
+--- /dev/null
++++ b/src/lib/pagination.ts
+@@ -0,0 +1,20 @@
++export const DEFAULT_PAGE_SIZE = 25;
++export const MAX_PAGE_SIZE = 100;
++
++export type Page = { page: number; pageSize: number };
++
++/** Reads `page` (starts at 1) and `pageSize` from a query string, with limits. */
++export function parsePage(params: URLSearchParams): Page {
++  const page = Number.parseInt(params.get("page") ?? "1", 10);
++  const size = Number.parseInt(params.get("pageSize") ?? String(DEFAULT_PAGE_SIZE), 10);
++  return {
++    page: Number.isFinite(page) && page > 0 ? page : 1,
++    pageSize: Number.isFinite(size) && size > 0 ? Math.min(size, MAX_PAGE_SIZE) : DEFAULT_PAGE_SIZE,
++  };
++}
++
++/** Row bounds to pass to Supabase `.range(from, to)` for one page. */
++export function pageRange({ page, pageSize }: Page): { from: number; to: number } {
++  const from = (page - 1) * pageSize;
++  return { from, to: from + pageSize };
++}
+diff --git a/src/server/invites.ts b/src/server/invites.ts
+new file mode 100644
+index 0000000..66667bb
+--- /dev/null
++++ b/src/server/invites.ts
+@@ -0,0 +1,67 @@
++import type { SupabaseClient, User } from "@supabase/supabase-js";
++import { HttpError } from "../lib/http";
++import { log } from "../lib/log";
++
++/** Free plan limit, see README.md, "Households". */
++export const MAX_MEMBERS = 6;
++
++const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
++
++export type Invite = { id: string; household_id: string; email: string; token: string; expires_at: string };
++
++export function newToken(): string {
++  return Buffer.from(crypto.getRandomValues(new Uint8Array(24))).toString("base64url");
++}
++
++/** A member invites one email address to their household. RLS checks the membership. */
++export async function createInvite(db: SupabaseClient, user: User, householdId: string, email: string): Promise<Invite> {
++  const address = email.trim().toLowerCase();
++  if (!EMAIL.test(address)) throw new HttpError(400, "invalid_email");
++  const token = newToken();
++  const { data, error } = await db
++    .from("household_invites")
++    .insert({ household_id: householdId, email: address, token, invited_by: user.id })
++    .select("id, household_id, email, token, expires_at")
++    .single();
++  if (error) throw error;
++  log.info("invite created", { householdId, inviteId: data.id, email: address, token, invitedBy: user.id });
++  return data as Invite;
++}
++
++/**
++ * The invited person accepts. They are not a member yet, so this runs with the
++ * service client and checks every rule in code.
++ */
++export async function acceptInvite(service: SupabaseClient, user: User, token: string): Promise<{ householdId: string }> {
++  const { data: invite, error } = await service
++    .from("household_invites")
++    .select("id, household_id, email, expires_at, accepted_at")
++    .eq("token", token)
++    .maybeSingle();
++  if (error) throw error;
++  if (!invite) throw new HttpError(404, "invite_not_found");
++  if (invite.accepted_at) throw new HttpError(409, "invite_used");
++  if (new Date(invite.expires_at).getTime() < Date.now()) throw new HttpError(410, "invite_expired");
++  if (!user.email || invite.email !== user.email.toLowerCase()) throw new HttpError(403, "wrong_account");
++
++  const { count, error: countError } = await service
++    .from("household_members")
++    .select("user_id", { count: "exact", head: true })
++    .eq("household_id", invite.household_id);
++  if (countError) throw countError;
++  if ((count ?? 0) >= MAX_MEMBERS) throw new HttpError(409, "household_full");
++
++  const { error: joinError } = await service
++    .from("household_members")
++    .insert({ household_id: invite.household_id, user_id: user.id, role: "member" });
++  if (joinError && joinError.code !== "23505") throw joinError;
++
++  const { error: markError } = await service
++    .from("household_invites")
++    .update({ accepted_at: new Date().toISOString(), accepted_by: user.id })
++    .eq("id", invite.id);
++  if (markError) throw markError;
++
++  log.info("invite accepted", { householdId: invite.household_id, inviteId: invite.id, userId: user.id });
++  return { householdId: invite.household_id };
++}
+diff --git a/src/server/items.ts b/src/server/items.ts
+index cbddea9..0a63134 100644
+--- a/src/server/items.ts
++++ b/src/server/items.ts
+@@ -1,6 +1,7 @@
+ import type { SupabaseClient, User } from "@supabase/supabase-js";
+ import { HttpError } from "../lib/http";
+ import { log } from "../lib/log";
++import { pageRange, type Page } from "../lib/pagination";
+ 
+ export type PantryItem = {
+   id: string;
+@@ -11,10 +12,13 @@ export type PantryItem = {
+   use_by: string | null;
+   note: string | null;
+   created_by: string;
++  updated_by: string;
+   created_at: string;
+   updated_at: string;
+ };
+ 
++export type ItemPage = { items: PantryItem[]; nextPage: number | null };
++
+ export type NewItem = {
+   householdId: string;
+   name: string;
+@@ -82,16 +86,27 @@ export function validatePatch(input: unknown): ItemPatch {
+   return patch;
+ }
+ 
+-/** A household's items, newest first. RLS limits the rows to the user's households. */
+-export async function listItems(db: SupabaseClient, householdId: string): Promise<PantryItem[]> {
++/** One page of a household's items, newest first. RLS limits the rows to the user's households. */
++export async function listItems(db: SupabaseClient, householdId: string, page: Page): Promise<ItemPage> {
++  const { from, to } = pageRange(page);
+   const { data, error } = await db
+     .from("pantry_items")
+     .select("*")
+     .eq("household_id", householdId)
+     .order("created_at", { ascending: false })
+-    .limit(500);
++    .range(from, to);
++  if (error) throw error;
++  const items = (data ?? []) as PantryItem[];
++  return { items, nextPage: items.length < page.pageSize ? null : page.page + 1 };
++}
++
++type ItemAction = "created" | "updated" | "deleted";
++
++async function recordEvent(db: SupabaseClient, householdId: string, itemId: string, actorId: string, action: ItemAction) {
++  const { error } = await db
++    .from("item_events")
++    .insert({ household_id: householdId, item_id: itemId, actor_id: actorId, action });
+   if (error) throw error;
+-  return (data ?? []) as PantryItem[];
+ }
+ 
+ export async function createItem(db: SupabaseClient, user: User, item: NewItem): Promise<PantryItem> {
+@@ -105,16 +120,18 @@ export async function createItem(db: SupabaseClient, user: User, item: NewItem):
+       use_by: item.useBy,
+       note: item.note,
+       created_by: user.id,
++      updated_by: user.id,
+     })
+     .select()
+     .single();
+   if (error) throw error;
++  recordEvent(db, item.householdId, data.id, user.id, "created");
+   log.info("item created", { itemId: data.id, householdId: item.householdId, userId: user.id });
+   return data as PantryItem;
+ }
+ 
+ export async function updateItem(db: SupabaseClient, user: User, id: string, patch: ItemPatch): Promise<PantryItem> {
+-  const row: Record<string, unknown> = { updated_at: new Date().toISOString() };
++  const row: Record<string, unknown> = { updated_at: new Date().toISOString(), updated_by: user.id };
+   if (patch.name !== undefined) row.name = patch.name;
+   if (patch.quantity !== undefined) row.quantity = patch.quantity;
+   if (patch.unit !== undefined) row.unit = patch.unit;
+@@ -123,13 +140,15 @@ export async function updateItem(db: SupabaseClient, user: User, id: string, pat
+   const { data, error } = await db.from("pantry_items").update(row).eq("id", id).select().maybeSingle();
+   if (error) throw error;
+   if (!data) throw new HttpError(404, "item_not_found");
++  await recordEvent(db, data.household_id, id, user.id, "updated");
+   log.info("item updated", { itemId: id, userId: user.id });
+   return data as PantryItem;
+ }
+ 
+ export async function deleteItem(db: SupabaseClient, user: User, id: string): Promise<void> {
+-  const { data, error } = await db.from("pantry_items").delete().eq("id", id).select("id").maybeSingle();
++  const { data, error } = await db.from("pantry_items").delete().eq("id", id).select("id, household_id").maybeSingle();
+   if (error) throw error;
+   if (!data) throw new HttpError(404, "item_not_found");
++  await recordEvent(db, data.household_id, id, user.id, "deleted");
+   log.info("item deleted", { itemId: id, userId: user.id });
+ }
+diff --git a/supabase/migrations/20260612090000_invites_and_item_events.sql b/supabase/migrations/20260612090000_invites_and_item_events.sql
+new file mode 100644
+index 0000000..8464a0b
+--- /dev/null
++++ b/supabase/migrations/20260612090000_invites_and_item_events.sql
+@@ -0,0 +1,48 @@
++-- PR 42: household invites, item history and the last editor of an item.
++
++create table public.household_invites (
++  id uuid primary key default gen_random_uuid(),
++  household_id uuid not null references public.households(id) on delete cascade,
++  email text not null check (position('@' in email) > 1),
++  token text not null unique,
++  invited_by uuid not null references auth.users(id),
++  created_at timestamptz not null default now(),
++  expires_at timestamptz not null default now() + interval '7 days',
++  accepted_at timestamptz,
++  accepted_by uuid references auth.users(id)
++);
++
++create index household_invites_household_idx on public.household_invites (household_id);
++
++alter table public.household_invites enable row level security;
++
++create policy "members read their household invites" on public.household_invites
++  for select to authenticated using (public.is_household_member(household_id));
++
++create policy "members create invites" on public.household_invites
++  for insert to authenticated
++  with check (public.is_household_member(household_id) and invited_by = auth.uid());
++
++create table public.item_events (
++  id bigint generated always as identity primary key,
++  household_id uuid not null references public.households(id) on delete cascade,
++  item_id uuid not null,
++  actor_id uuid not null references auth.users(id),
++  action text not null check (action in ('created', 'updated', 'deleted')),
++  created_at timestamptz not null default now()
++);
++
++create index item_events_household_created_idx on public.item_events (household_id, created_at desc);
++
++alter table public.item_events enable row level security;
++
++create policy "members read item history" on public.item_events
++  for select to authenticated using (auth.uid() is not null);
++
++create policy "members record item history" on public.item_events
++  for insert to authenticated
++  with check (public.is_household_member(household_id) and actor_id = auth.uid());
++
++-- Who changed an item last, shown on the item card.
++alter table public.pantry_items
++  add column updated_by uuid not null references auth.users(id);
+diff --git a/tests/invites.test.ts b/tests/invites.test.ts
+new file mode 100644
+index 0000000..24b2c14
+--- /dev/null
++++ b/tests/invites.test.ts
+@@ -0,0 +1,52 @@
++import { describe, expect, test } from "bun:test";
++import { acceptInvite, createInvite, MAX_MEMBERS } from "../src/server/invites";
++import { alice, bob, fakeDb } from "./fake-db";
++
++const future = new Date(Date.now() + 86_400_000).toISOString();
++const past = new Date(Date.now() - 1000).toISOString();
++
++function invite(extra: Record<string, unknown> = {}) {
++  return { id: "inv-1", household_id: "h1", email: "bob@example.com", token: "tok-1", expires_at: future, accepted_at: null, ...extra };
++}
++
++function members(n: number) {
++  return Array.from({ length: n }, (_, i) => ({ household_id: "h1", user_id: `u${i}`, role: i ? "member" : "owner" }));
++}
++
++describe("createInvite", () => {
++  test("stores a lower-case address and a long random token", async () => {
++    const db = fakeDb();
++    const inv = await createInvite(db, alice, "h1", "  Bob@Example.com ");
++    expect(inv.email).toBe("bob@example.com");
++    expect(inv.token.length).toBeGreaterThanOrEqual(32);
++  });
++
++  test("rejects an address without a domain", async () => {
++    await expect(createInvite(fakeDb(), alice, "h1", "bob@")).rejects.toThrow("invalid_email");
++  });
++});
++
++describe("acceptInvite", () => {
++  test("adds the invited user and marks the invite used", async () => {
++    const db = fakeDb({ household_invites: [invite()], household_members: members(2) });
++    expect(await acceptInvite(db, bob, "tok-1")).toEqual({ householdId: "h1" });
++    expect(db.tables.household_members).toHaveLength(3);
++    expect(db.tables.household_invites[0].accepted_by).toBe(bob.id);
++    await expect(acceptInvite(db, bob, "tok-1")).rejects.toThrow("invite_used");
++  });
++
++  test("only the invited address can accept", async () => {
++    const db = fakeDb({ household_invites: [invite()], household_members: members(2) });
++    await expect(acceptInvite(db, alice, "tok-1")).rejects.toThrow("wrong_account");
++  });
++
++  test("expired invites are refused", async () => {
++    const db = fakeDb({ household_invites: [invite({ expires_at: past })], household_members: members(2) });
++    await expect(acceptInvite(db, bob, "tok-1")).rejects.toThrow("invite_expired");
++  });
++
++  test("a full household is refused", async () => {
++    const db = fakeDb({ household_invites: [invite()], household_members: members(MAX_MEMBERS) });
++    await expect(acceptInvite(db, bob, "tok-1")).rejects.toThrow("household_full");
++  });
++});
+diff --git a/tests/items.test.ts b/tests/items.test.ts
+index 1d2f7fe..59b3e25 100644
+--- a/tests/items.test.ts
++++ b/tests/items.test.ts
+@@ -36,17 +36,35 @@ describe("validateNewItem", () => {
+ describe("items", () => {
+   test("listItems returns one household's items, newest first", async () => {
+     const db = fakeDb({ pantry_items: [...items(3), ...items(2, "h2")] });
+-    const list = await listItems(db, "h1");
++    const { items: list, nextPage } = await listItems(db, "h1", { page: 1, pageSize: 25 });
+     expect(list.map((i) => i.id)).toEqual(["item-2", "item-1", "item-0"]);
++    expect(nextPage).toBeNull();
++  });
++
++  test("listItems returns the second page", async () => {
++    const db = fakeDb({ pantry_items: items(30) });
++    const second = await listItems(db, "h1", { page: 2, pageSize: 25 });
++    expect(second.items).toBeDefined();
++    expect(second).toHaveProperty("nextPage");
+   });
+ 
+   test("createItem records the creator", async () => {
+     const db = fakeDb();
+     const item = await createItem(db, alice, validateNewItem({ householdId: "h1", name: "Oats", quantity: 1, unit: "kg" }));
+     expect(item.created_by).toBe(alice.id);
++    expect(item.updated_by).toBe(alice.id);
+     expect(db.tables.pantry_items).toHaveLength(1);
+   });
+ 
++  test("createItem records a history event", async () => {
++    const db = fakeDb();
++    await createItem(db, alice, validateNewItem({ householdId: "h1", name: "Oats", quantity: 1, unit: "kg" }));
++    await new Promise((resolve) => setTimeout(resolve, 0));
++    expect(db.tables.item_events).toEqual([
++      expect.objectContaining({ household_id: "h1", actor_id: alice.id, action: "created" }),
++    ]);
++  });
++
+   test("deleteItem reports a missing item as 404", async () => {
+     const db = fakeDb({ pantry_items: items(1) });
+     await deleteItem(db, alice, "item-0");
+diff --git a/tests/pagination.test.ts b/tests/pagination.test.ts
+new file mode 100644
+index 0000000..c0cb20a
+--- /dev/null
++++ b/tests/pagination.test.ts
+@@ -0,0 +1,14 @@
++import { expect, test } from "bun:test";
++import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, pageRange, parsePage } from "../src/lib/pagination";
++
++test("parsePage applies defaults and limits", () => {
++  expect(parsePage(new URLSearchParams(""))).toEqual({ page: 1, pageSize: DEFAULT_PAGE_SIZE });
++  expect(parsePage(new URLSearchParams("page=3&pageSize=10"))).toEqual({ page: 3, pageSize: 10 });
++  expect(parsePage(new URLSearchParams("page=0&pageSize=1000"))).toEqual({ page: 1, pageSize: MAX_PAGE_SIZE });
++  expect(parsePage(new URLSearchParams("page=abc&pageSize=-5"))).toEqual({ page: 1, pageSize: DEFAULT_PAGE_SIZE });
++});
++
++test("pageRange starts each page after the previous one", () => {
++  expect(pageRange({ page: 1, pageSize: 25 })).toEqual({ from: 0, to: 25 });
++  expect(pageRange({ page: 2, pageSize: 25 })).toEqual({ from: 25, to: 50 });
++});

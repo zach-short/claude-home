@@ -1,0 +1,18 @@
+{
+  "id": "pickup-slot-picker",
+  "title": "Farm stand checkout: build the pickup time slot picker",
+  "category": "ui-ux-implementation",
+  "project_analog": "EZHomesteading (local food marketplace, Next.js web app): checkout pickup flow",
+  "kind": "feature",
+  "size": "medium",
+  "language": "javascript",
+  "repo_name": "farmstand-checkout",
+  "minutes": 45,
+  "phases": [{"brief": "BRIEF.md"}],
+  "visible_check": ["node", "--test", "tests/"],
+  "protected": ["tests/format.test.js", "tests/api.test.js"],
+  "complexity_exclude": ["tests/*"],
+  "reference_lines": 361,
+  "requires": ["node >= 20", "Google Chrome or Chromium for grading (headless)"],
+  "what_it_measures": "Building an accessible, keyboard-operable UI component to a written spec and checking it in a real browser: farm time zone rather than the device zone, full slots shown but disabled, roving tabindex, loading, empty and error states with recovery, and a phone layout without horizontal scrolling."
+}

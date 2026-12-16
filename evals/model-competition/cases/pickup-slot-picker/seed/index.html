@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout: Hollow Creek Farm Stand</title>
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="src/slot-picker.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">Homestead Market</a>
+    <nav class="site-nav" aria-label="Account">
+      <a href="#">Orders</a>
+      <a href="#">Saved farms</a>
+    </nav>
+  </header>
+
+  <main class="checkout">
+    <section class="checkout-main" aria-labelledby="pickup-heading">
+      <h1>Checkout</h1>
+      <p class="farm-line">Collect your order at <strong id="farm-name">Hollow Creek Farm Stand</strong>.</p>
+
+      <form id="checkout-form" class="panel">
+        <h2 id="pickup-heading">Pickup time</h2>
+        <div id="pickup-picker"></div>
+        <input type="hidden" id="pickup-slot-id" name="pickup_slot_id" value="">
+
+        <label class="field" for="order-note">Note for the farm (optional)</label>
+        <textarea id="order-note" name="note" rows="3" maxlength="280"></textarea>
+
+        <button type="submit" id="place-order" class="primary" disabled>Place order</button>
+        <p id="order-confirmation" class="confirmation" role="status"></p>
+      </form>
+    </section>
+
+    <aside class="checkout-summary panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Your order</h2>
+      <ul id="order-lines" class="order-lines"></ul>
+      <dl class="totals">
+        <dt>Subtotal</dt><dd id="order-subtotal"></dd>
+        <dt>Market fee</dt><dd id="order-fee"></dd>
+        <dt>Total</dt><dd id="order-total"></dd>
+      </dl>
+      <p id="pickup-summary" class="pickup-summary">Pickup: choose a time</p>
+    </aside>
+  </main>
+
+  <script src="data/demo-feed.js"></script>
+  <script src="src/format.js"></script>
+  <script src="src/api.js"></script>
+  <script src="src/slot-picker.js"></script>
+  <script src="src/checkout.js"></script>
+</body>
+</html>

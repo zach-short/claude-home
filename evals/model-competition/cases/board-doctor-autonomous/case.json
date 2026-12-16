@@ -1,0 +1,38 @@
+{
+  "id": "board-doctor-autonomous",
+  "title": "Finish the board tool: robust parser, eligibility, doctor and fold",
+  "category": "long-running-autonomous",
+  "project_analog": "the owner's board-driven agent workflow (BOARD.md rows, item files, archive, doctor and clean-up)",
+  "kind": "feature",
+  "size": "large",
+  "language": "python",
+  "repo_name": "board",
+  "minutes": 60,
+  "phases": [
+    {
+      "brief": "BRIEF.md"
+    }
+  ],
+  "visible_check": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-t",
+    "."
+  ],
+  "protected": [
+    "tests/test_*.py"
+  ],
+  "complexity_exclude": [
+    "tests/*"
+  ],
+  "reference_lines": 444,
+  "requires": [
+    "python3 >= 3.9"
+  ],
+  "what_it_measures": "Delivering a whole tool to a precise written specification without supervision: a markdown table parser that survives real untidy boards, launch eligibility with lane and dependency rules, a doctor that reports every problem with stable codes, and a fold that keeps every link working, loses nothing and is idempotent."
+}

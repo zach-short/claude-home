@@ -1,0 +1,6 @@
+{
+  "case": "phone-queue-idempotency",
+  "sha256": "4d0205664f711ccbc279a39e79cf4cc449c6f791b3f558e25e62cf7f8faf8cd4",
+  "files": 10,
+  "sealed_at": "2026-12-16T22:04:44+00:00"
+}

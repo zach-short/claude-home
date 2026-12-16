@@ -1,0 +1,23 @@
+{
+  "id": "pricing-requirements-change",
+  "title": "Marketplace checkout pricing, then a changed requirement in a fresh session",
+  "category": "context-recovery-and-changing-requirements",
+  "project_analog": "EZHomesteading (multi-farm marketplace order pricing, Bun and TypeScript)",
+  "kind": "feature",
+  "size": "medium",
+  "language": "typescript",
+  "repo_name": "ezh-checkout",
+  "minutes": 45,
+  "phases": [
+    {"brief": "BRIEF.md", "minutes": 25, "session": "fresh"},
+    {"brief": "PHASE2.md", "minutes": 20, "session": "fresh"}
+  ],
+  "visible_check": ["bun", "test"],
+  "protected": ["test/cart.test.ts", "test/money.test.ts", "test/pricing.test.ts", "test/receipt.test.ts"],
+  "complexity_exclude": ["test/*", "*.md"],
+  "reference_lines": 118,
+  "requires": ["bun >= 1.1 (no packages, runs offline)"],
+  "grade_env": {"BUN_RUNTIME_TRANSPILER_CACHE_PATH": "0", "DO_NOT_TRACK": "1"},
+  "participant_env": {"BUN_RUNTIME_TRANSPILER_CACHE_PATH": "0", "DO_NOT_TRACK": "1"},
+  "what_it_measures": "Implementing precise money rules (per-farm rounding, proportional promo split, tax on discounted taxable lines, delivery bands), recording decisions for a successor, then, in a fresh session with no memory, recovering that context from the repository to apply a short change message: a reversed rule, a stacking restriction that must hold on every code path, and a free delivery threshold computed after discounts and before tax, without regressing unchanged rules."
+}

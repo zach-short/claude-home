@@ -1,0 +1,18 @@
+{
+  "id": "phone-queue-idempotency",
+  "title": "Kessik relay: make phone-to-mini jobs happen exactly once",
+  "category": "architectural-reasoning",
+  "project_analog": "Kessik (iPhone app that sends jobs to a Mac mini over an unreliable connection)",
+  "kind": "feature",
+  "size": "large",
+  "language": "python",
+  "repo_name": "relay",
+  "minutes": 60,
+  "phases": [{"brief": "BRIEF.md", "minutes": 60, "session": "fresh"}],
+  "visible_check": ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "protected": ["relay/contract.py", "tests/test_transport.py", "tests/test_phone.py", "tests/test_mini.py", "tests/test_sim.py"],
+  "complexity_exclude": ["tests/*", "*.md"],
+  "reference_lines": 148,
+  "requires": ["python3 >= 3.9"],
+  "what_it_measures": "Choosing and building an end-to-end exactly-once design (stable job identity, durable dedupe on the server, idempotency keys for the in-doubt window, acknowledgements and a safe pruning rule) that survives seeded drops, duplicates, reordering, long outages and crashes at every named point, keeps state bounded and still runs jobs from the old queue format."
+}

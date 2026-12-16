@@ -1,0 +1,148 @@
+:root {
+  --ink: #1f2a1c;
+  --muted: #5d6b58;
+  --line: #d7dccf;
+  --paper: #fbfaf5;
+  --panel: #ffffff;
+  --leaf: #2f6b3a;
+  --leaf-dark: #214d29;
+  --leaf-tint: #e4efe3;
+  --warn: #9a3b1b;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.45;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--leaf-dark);
+  text-decoration: none;
+}
+
+.site-nav a {
+  margin-left: 1rem;
+  color: var(--muted);
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.farm-line {
+  color: var(--muted);
+  margin-top: -0.25rem;
+}
+
+.field {
+  display: block;
+  margin: 1.25rem 0 0.35rem;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+button.primary {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--leaf);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button.primary:disabled {
+  background: #9aa596;
+  cursor: not-allowed;
+}
+
+.confirmation:empty {
+  display: none;
+}
+
+.confirmation {
+  margin: 1rem 0 0;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: var(--leaf-tint);
+}
+
+.order-lines {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.order-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.totals dt:last-of-type,
+.totals dd:last-of-type {
+  font-weight: 700;
+}
+
+.totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+.pickup-summary {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
