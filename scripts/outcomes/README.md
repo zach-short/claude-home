@@ -122,7 +122,16 @@ authenticate a reviewer or establish that a physical assumption is true.
 
 ## Compare engineering tasks
 
-The coordinator records one result for each completed or stopped coding task. Use the
+Kessik on the mini records local activity every minute while the owner is signed in.
+Run `scripts/kessik performance recent` in the Kessik repository for request totals.
+Run `scripts/kessik performance` for collection health and model summaries.
+The private database is `~/.local/state/agent-outcomes/performance.sqlite3`.
+The Kessik guide in `Tools/Performance/README.md` explains coverage and gaps.
+The observer reads local event files. It retains no chat text. A turn ending or a
+command returning zero cannot establish the quality of a completed task.
+
+Agents under evaluation do not write these measurements or score themselves.
+An independent reviewer can record a verified task in the separate B6 ledger. Use the
 same ID across retries. Give an independent trial a different ID. Use only a project
 alias and a unique, opaque task number. Never include prompts, code, paths, account
 names or personal data. The scorecard uses the B6 writer and keeps the file on this Mac
@@ -175,7 +184,7 @@ The report skips unmatched cases and pairs with duplicate entrants.
    suspends the result for review. No result changes model routing or approvals.
 
 Record actual owner acceptance once. Run follow-ups only after checking the result.
-The report lists outstanding checks after 7 and 30 days. There is no background job.
+The report lists outstanding checks after 7 and 30 days. The observer cannot perform these reviews.
 
 ```sh
 python3 -B scorecard.py accept project/42 2026-12-01T12:25:00Z
