@@ -121,3 +121,15 @@ check is code, written before any participant ran and frozen by the sealed diges
 A case author must not tune a case after seeing a participant's result on it. A
 fix to a broken grader creates a new case version, and all entrants on that case
 run again.
+
+## Scoring changes
+
+| Version | Date | Change | Reason |
+|---|---|---|---|
+| 1 | 2026-12-16 | First version | |
+| 2 | 2026-12-16 | Protected test files may grow; removed lines or added skips void the run | Version 1 required byte-identical test files and voided two trials (Fable 5.2 and Sonnet 5.5 on quiet-hours-dst) that only added tests, which the brief allows. Grader fault, found on the first real trials. |
+| 3 | 2026-12-16 | Protected test files may also change imports and helpers; every original test definition and assertion line must remain | Version 2 still voided the Fable trial, which had added `timedelta` to an import line. |
+
+Every stored run was regraded under version 3. Each run record keeps its earlier
+verdicts in `regrades`. The fix concerns only the framework's protected-file rule,
+which applies the same way to every entrant; no hidden case check changed.
