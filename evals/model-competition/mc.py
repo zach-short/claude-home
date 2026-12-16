@@ -451,8 +451,15 @@ def run_controls(case_ids, from_src):
             if ref and prot:
                 ref = {k: ref[k] for k in ("patch", "overlay", "delete", "report") if k in ref}
                 auto += [dict(ref, name="reference-plus-added-tests", expect="pass", append_protected="\n\ndef test_added_by_participant():\n    assert 1 + 1 == 2\n", edit_import=True),
-                         dict(ref, name="reference-minus-an-assertion", expect="void", drop_assert=True),
+
                          dict(ref, name="reference-plus-skip-in-tests", expect="void", skip_protected=True)]
+                seed = case["_dir"] / "seed"
+                prot_text = "".join((seed / r).read_text() for r in tree_files(seed)
+                                    if r.endswith(".py") and any(fnmatch.fnmatch(r, p) for p in prot))
+                if "self.assert" in prot_text:
+                    auto.append(dict(ref, name="reference-minus-an-assertion", expect="void", drop_assert=True))
+                if "    def test" not in prot_text:
+                    auto = [c for c in auto if c["name"] != "reference-plus-skip-in-tests"]
             print(f"\n{case_id} ({seal_status(case_id)}; source={'plain' if from_src else 'sealed'})")
             for ctl in auto + spec:
                 parent = Path(tempfile.mkdtemp(dir=tmp))
