@@ -527,9 +527,12 @@ def parse_codex_jsonl(path):
         if t == "turn.completed" and isinstance(ev.get("usage"), dict):
             u = ev["usage"]
             seen = True
+            # Codex reports cached and cache-write input as parts of input_tokens.
             cached = u.get("cached_input_tokens", 0) or 0
-            usage["input"] += (u.get("input_tokens", 0) or 0) - cached
+            written = u.get("cache_write_input_tokens", 0) or 0
+            usage["input"] += (u.get("input_tokens", 0) or 0) - cached - written
             usage["cache_read"] += cached
+            usage["cache_write"] += written
             usage["output"] += u.get("output_tokens", 0) or 0
             result["turns"] += 1
         if t == "turn.failed":
@@ -615,6 +618,10 @@ def run_case(case_id, adapter_name, model, effort, label, from_src=False, dry_ru
                 values["session_id"] = session_id
                 argv_t += adapter["resume_argv"]
             argv = expand(argv_t, values)
+            if adapter.get("outer_sandbox"):
+                profile = "".join(adapter["outer_sandbox"]).replace("{home}", str(Path.home().resolve())) \
+                    .replace("{workspace}", str(ws.resolve()))
+                argv = ["/usr/bin/sandbox-exec", "-p", profile] + argv
             if dry_run:
                 print("phase", i + 1, " ".join(argv))
                 continue
@@ -854,6 +861,7 @@ def crosscheck(run_id):
 # ---------------------------------------------------------------- CLI
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("keygen", help="create the private key for sealed hidden material")

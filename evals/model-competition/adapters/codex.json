@@ -1,10 +1,18 @@
 {
   "name": "codex",
   "engine": "codex",
-  "about": "Codex CLI exec mode with the user config ignored and the workspace-write sandbox (writes only in the workspace, no network). The Codex sandbox does not block reads elsewhere; the transcript audit flags any access to hidden material, and hidden material stays encrypted at rest.",
-  "argv": ["codex", "exec", "--json", "--ignore-user-config", "--sandbox", "workspace-write",
+  "about": "Codex CLI exec mode with the user config ignored. Codex's own sandbox cannot run inside another macOS sandbox, so Codex runs with its sandbox off inside an outer sandbox-exec profile: no reads of the owner's projects, Claude config, private state, SSH keys, personal folders, the global Codex AGENTS.md or Codex memories; no writes in the home folder except Codex's own state folder. Network stays open because the Codex process needs its API; this is a known difference from the Claude adapter (see LIMITATIONS.md).",
+  "argv": ["codex", "exec", "--json", "--ignore-user-config", "--dangerously-bypass-approvals-and-sandbox",
            "--skip-git-repo-check", "-C", "{workspace}",
            {"flag": "-m", "value": "{model}"}, {"flag": "-c", "value": "model_reasoning_effort={effort}"}, "-"],
+  "outer_sandbox": [
+    "(version 1)(allow default)",
+    "(deny file-read* (subpath \"{home}/Developer\") (subpath \"{home}/.local/state\") (subpath \"{home}/.claude\")",
+    " (subpath \"{home}/.ssh\") (subpath \"{home}/Documents\") (subpath \"{home}/Desktop\") (subpath \"{home}/Downloads\")",
+    " (subpath \"{home}/Library/Keychains\") (literal \"{home}/.codex/AGENTS.md\") (regex #\"^{home}/\\.codex/memories\"))",
+    "(deny file-write* (subpath \"{home}\"))",
+    "(allow file-write* (subpath \"{home}/.codex\") (subpath \"{workspace}\"))"
+  ],
   "env": {},
   "unset_env": ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
   "usage_parser": "codex_jsonl",
