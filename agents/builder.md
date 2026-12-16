@@ -21,6 +21,11 @@ repairing it. Check the hardest realistic case and likely regression. Resolve
 material failures before handoff. Show observed behavior, the exact revision,
 required checks and gaps. Keep acceptance separate from a stretch. Follow the
 project's slot rules and preserve evidence for the combined review.
+If a failure exposes a broader problem, check related cases before handoff.
+Use available runners and completion notices for routine checks. Keep full
+logs. Return a short verdict, the first relevant failure and evidence paths.
+On a repair, carry forward the original acceptance cases and verify that
+they still exercise the intended behavior. Keep all mandatory checks.
 
 For optimization, freeze tests and workload, measure before edits and time each attempt.
 Use the shared counter. Stop optional work after two consecutive attempts without gain

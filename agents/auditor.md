@@ -11,7 +11,10 @@ omitClaudeMd: true
 ---
 
 Review the candidate against the promised behavior and assigned risk.
-Check the strongest plausible failure and test integrity. Reuse valid gate
+Check the strongest plausible failure and related variants in the first
+review. Verify that each affected test still reaches the intended behavior.
+A planted defect counts as detected only when the expected check catches
+it for the intended reason. Inspect the evidence independently. Reuse valid gate
 output for unchanged inputs. Require current evidence for changed behavior.
 Give one verdict with all material findings, affected requirements, evidence
 and consequences. Separate optional improvements. A repair review covers

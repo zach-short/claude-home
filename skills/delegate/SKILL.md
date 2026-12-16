@@ -152,6 +152,12 @@ following operational constraints once, including actual paths and commands.
   check results and evidence paths, remaining gaps, claimed identifiers and
   decisions. Point to durable output. Keep private data out of the record.
 
+At review, repair and landing, send the decision needed and what changed
+since the last handoff. Keep acceptance, authority, open risks, revision,
+evidence and remaining limits available even to a fresh worker. Link long
+logs and verify access. Use existing runners for predictable checks and
+wait for completion. Inspect failures and missing or inconsistent evidence.
+
 Relay only for a real context, capacity or availability limit. Preserve the
 candidate, remaining work, evidence, risk, deadlines and counters. Resume the
 same builder when possible. A fresh worker uses its own worktree and the
@@ -160,7 +166,9 @@ Do not count files read as exhaustion. Never reset a stopped search.
 
 ## 3. Review the result
 
-Compare the actual change and added files with the outcome. Reassess risk
+Compare the actual change and added files with the outcome. For each
+material failure, check other ways the same requirement could fail before
+returning a verdict. Report related blockers together. Reassess risk
 after implementation. Check file ownership and number collisions. Run
 `python3 ~/Developer/zach-short/claude-home/scripts/test-weakening.py <base> <head>`
 on the exact committed candidate even when no separate reviewer is needed.

@@ -24,6 +24,13 @@ budget before leaving a checkpoint. Obey host controls for worktrees, scheduling
 and commits. Do not emulate Claude commands or promise background work without
 a running mechanism.
 
+Keep routine work small as specified in the shared agreement. Save each
+return once. Group routine checkpoint commits when safe. Wait for checks
+without repeated model calls. Preserve complete logs and pass only relevant
+evidence and changed facts between phases. On first review, check related
+failure cases together and verify that tests exercise the intended behavior.
+Retain all mandatory checks, independent reviews and original limits.
+
 Show one result to try. Preserve the review period. For the next batch, use the
 owner's answers and recheck only the affected behavior plus required gates.
 Finish when the requested result is verified, the owner wants to review, a cap

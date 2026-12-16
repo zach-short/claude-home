@@ -98,6 +98,11 @@ return once with model, requested effort, revision, changed paths, evidence
 location, verdict, repair count and unresolved risks. Keep links to long
 reports. Record measured readings or unknown, owner requests and response
 times. Preserve required project and experiment fields. Do not duplicate logs.
+Save changes promptly. A timer wake with no change needs no separate commit.
+Group routine state commits with the next related board change or close-out.
+Publish claims, releases and holds before other sessions rely on them.
+Preserve mandatory commit points. On interruption check unpublished state,
+live activity and the last confirmed effect before dispatch.
 
 ## 5. Launch
 
@@ -135,8 +140,11 @@ When ownership is uncertain, serialize checks and continue other work.
 
 ## 6. Returns and feedback
 
-On every return, wake or owner message, reconcile STATE.md first. Record the
-time, current limits and changed facts. Route each result once through the
+On every return, wake or owner message, reconcile changes since the last
+confirmed checkpoint. Record the time, current limits and changed facts.
+Use completion notices for predictable checks. Keep full evidence available
+and read the relevant failure when judgment is needed. Avoid model turns
+spent polling or restating unchanged logs. Route each result once through the
 review policy in `/delegate`. A fix stays with its builder where possible.
 Group the related results into one usable candidate. Check the end-to-end
 outcome, then present the review in the shared agreement. Explicit review

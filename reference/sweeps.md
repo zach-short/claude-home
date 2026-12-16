@@ -16,6 +16,14 @@ Group related feedback by the result the owner can check together. Keep independ
 
 Test each change where the failure is cheapest to see. Check the combined experience on the actual review candidate. Include a realistic interruption, conflicting input or changed fact when relevant. A completed isolated check cannot establish an untested handoff. Run required project checks at their required points. Reuse valid evidence tied to the exact revision, inputs, environment and command. Recheck affected behavior after changes. A crash, missing result or blocked tool leaves the claim unverified.
 
+## Keep routine work small
+
+Use existing checks and completion signals for predictable operations. Group independent reads when safe. Wait for a result instead of spending model turns checking unchanged status. If no signal exists, use a bounded check within the original deadline. Preserve resource limits and check again before acting on stale state.
+
+At a transition to review, repair or landing, send only the changed facts and the decision needed. Link the revision, original acceptance criteria, open risks, relevant evidence and remaining limits. Keep full logs available. Retain useful context. A long conversation alone does not justify a restart, a new worker or a lower effort level.
+
+Keep the checkpoint current on disk. Record each return once. Combine routine publication with the next related board update when safe. Persist ownership, holds, decisions and pending actions before anything depends on them. Follow stricter project rules. Recover from the checkpoint and actual state before any retry.
+
 ## Choose review by consequence
 
 Classify the worst credible failure before work, then check the actual changes. Use the stricter of this policy and any explicit project, owner or experiment requirement. Choose the builder's model independently.
