@@ -5,7 +5,7 @@ tools: Bash, Read, Edit, Write, Grep, Glob, Monitor, TaskStop
 disallowedTools: mcp__*, Skill, WebSearch, WebFetch, ToolSearch, Agent
 model: sonnet
 effort: medium
-maxTurns: 60
+maxTurns: 100
 isolation: worktree
 omitClaudeMd: true
 ---

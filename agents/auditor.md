@@ -5,7 +5,7 @@ tools: Bash, Read, Grep, Glob, Write
 disallowedTools: mcp__*, Skill, WebSearch, WebFetch, ToolSearch, Agent, Edit
 model: opus
 effort: medium
-maxTurns: 30
+maxTurns: 50
 isolation: worktree
 omitClaudeMd: true
 ---
