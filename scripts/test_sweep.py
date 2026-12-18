@@ -81,6 +81,28 @@ class Sweep(unittest.TestCase):
         self.assertEqual(self.call("show")["version"], 2)
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_resume_with_another_host(self):
+        record = dict(goal="Fix registration", limits="local only", next="check",
+                      items={"243": "hold on scrub", "294": "specialist review"},
+                      decisions=["no production"], reviews=["hold"], budget={"left": 0})
+        self.call("save", "--version", "0", record=record)
+        update = {k: record[k] for k in ("goal", "limits", "next", "items")}
+        self.call("save", "--version", "1", record=update)
+        self.assertEqual(self.call("show")["record"], record)
+        for change in (dict(decisions=[]), dict(reviews=[]), dict(budget={"left": 1})):
+            self.call("save", "--version", "2", record=dict(record, **change), code=1)
+        patch = {"items": {"243": "Web checked"}, "next": "test keyboard"}
+        (self.root / "PASSOFF.md").write_text("Owner put the release on hold")
+        self.call("save", "--version", "2", "--append", record=patch)
+        self.assertIn("boards", self.call("show")["changed"])
+        expected = dict(record, next="test keyboard",
+                        items={"243": "hold on scrub\nWeb checked", "294": "specialist review"})
+        self.call("save", "--version", "2", "--append", record=patch, code=1)
+        for bad in (None, {"items": {"243": " "}}, {"items": {"new": "ok"}},
+                    dict(patch, limits="release"), dict(patch, budget=None)):
+            self.call("save", "--version", "3", "--append", record=bad, code=1)
+        self.assertEqual(self.call("show")["record"], expected)
+
     def test_second_edit_on_dirty_path(self):
         record = dict(goal="Review", limits="one", next="verify", items={"1": "held"})
         (self.root / "button").write_text("modified")

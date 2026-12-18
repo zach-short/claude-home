@@ -82,20 +82,37 @@ def snapshot():
                         for p in boards})
 
 
-def checkpoint(path, expected, current, update):
+def checkpoint(path, expected, current, update, append=False):
     lockfile = path.with_suffix(".lock")
     require(not path.is_symlink() and not lockfile.is_symlink(), "Invalid checkpoint link")
     with lockfile.open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         old = json.loads(path.read_text()) if path.exists() else {"version": 0}
-        if update is None:
+        if expected is None:
             return dict(old, changed=[k for k in current if old.get("snapshot", {}).get(k) != current[k]],
                         live=current)
         require(expected == old["version"], "Another writer updated this run. Read it again.")
-        require(isinstance(update, dict) and all(update.get(k) for k in
-                ("goal", "limits", "next", "items")), "Need goal, limits, next and items")
-        require(isinstance(update["items"], dict), "Use stable item IDs")
         previous = old.get("record", {})
+        require(isinstance(update, dict), "Use a JSON object")
+        if append:
+            require(previous and update.keys() <= {"items", "next"} and
+                    isinstance(update.get("items"), dict) and update["items"],
+                    "Append item notes and an optional next step to an existing run")
+            # A worker note does not acknowledge concurrent changes to the board or checkout.
+            current = old["snapshot"]
+            items = previous["items"].copy()
+            for key, note in update["items"].items():
+                require(key in items and isinstance(note, str) and note.strip(),
+                        "Use an existing item and a nonempty note")
+                items[key] += "\n" + note
+            update = dict(previous, items=items, next=update.get("next", previous["next"]))
+        require(all(update.get(k) for k in ("goal", "limits", "next", "items")),
+                "Need goal, limits, next and items")
+        require(isinstance(update["items"], dict), "Use stable item IDs")
+        # Preserve evidence left by hosts with additional record fields.
+        for key in previous.keys() - {"items", "next", "goal", "limits"}:
+            require(json.dumps(update.setdefault(key, previous[key]), sort_keys=True) ==
+                    json.dumps(previous[key], sort_keys=True), f"Keep existing field {key}")
         require(not previous or (previous["goal"] == update["goal"] and
                 previous["items"].keys() <= update["items"].keys()),
                 "Keep the goal and prior items. Use a different run name for new scope.")
@@ -124,6 +141,8 @@ def main():
         cmd = commands.add_parser(name)
         cmd.add_argument("run", nargs="?", default="active")
         if name == "save":
+            cmd.add_argument("--append", action="store_true",
+                             help="append to existing items without resending prior evidence")
             cmd.add_argument("--version", type=int, required=True)
     cmd = commands.add_parser("route")
     cmd.add_argument("tier", choices=["Light", "Mechanical", "Default", "Deep"])
@@ -166,7 +185,8 @@ def main():
     directory.mkdir(mode=0o700, exist_ok=True)
     require(not directory.is_symlink(), "Use a private local directory")
     result = checkpoint(directory / (args.run + ".json"), getattr(args, "version", None),
-                        current, json.load(sys.stdin) if args.action == "save" else None)
+                        current, json.load(sys.stdin) if args.action == "save" else None,
+                        append=getattr(args, "append", False))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

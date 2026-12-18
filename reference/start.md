@@ -47,16 +47,22 @@ to six agents including at most four builders. If usage is unknown, use the time
 when permitted. A named reviewer, critical route or Deep reviewer requires
 Zach to authorize any substitution, including on repair. No automatic purchase, overage, restart or unrelated backlog.
 
-Save before dispatch and after each return or decision. The private fallback is
-`python3 "$home/scripts/sweep.py" save --version N` with a complete JSON record
-on stdin. Use fixed text for goal and limits. Append dated lines to each
-item string, preserving prior entries. Record spending against the original
-caps. Keep the shared search counter authoritative. Start at version 0. Use the version from show. Include goal, limits,
-next and items keyed by stable ID. In each item keep owner, state, branch, holds,
-decisions, acceptance, evidence and next safe step. Include the remaining time,
-capacity and attempt counter. Use the same record across providers. Never store
-secrets or customer data. Compare all revisions and file contents on resume. Untracked files have
-status only. Read other worktrees separately.
+Save before dispatch and after each return or decision. For the private fallback
+use `python3 "$home/scripts/sweep.py" save --version N` with JSON on stdin.
+Use version 0 to start. Otherwise use the version from show.
+
+- A full save records the current checkout. Inspect changes before accepting that
+  snapshot. Include goal, limits, next and items keyed by stable ID. Keep goal
+  and limits fixed. Extra fields from other hosts stay as original evidence.
+- For an existing item add `--append` and send only the new notes, for example
+  `{"items":{"243":"2026-12-18 Web checked. Privacy hold remains."}}`.
+  Include `next` if it changed. This keeps the last full snapshot for comparison.
+
+Keep owner, state, branch, holds, decisions, acceptance, evidence and next safe
+step in dated item notes. Share one record across providers. Record spending,
+remaining time and capacity against the original caps. Read the shared counter
+for remaining attempts. Never store secrets or customer data. Compare revisions and file contents on resume. Untracked files
+have status only. Inspect other worktrees separately.
 A stale writer must reread before editing. Keep the same run through feedback.
 Use a distinct run name on show and save for a different objective. Keep durable
 facts in the project. The private record stays inside the local Git directory.
