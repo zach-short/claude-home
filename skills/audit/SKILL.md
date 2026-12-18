@@ -32,16 +32,9 @@ and the rest of this skill and `/autopilot` name them.
 
 ## The tiers
 
-| Tier | Model |
-|---|---|
-| Deep | Fable 5.2 |
-| Default | Opus 5.5 |
-| Mechanical | Sonnet 5.5 |
-| Light | Haiku 5.5 |
-
-Pass the Agent tool's `model` parameter the family each tier maps to. Under `/autopilot`, use the
-authorized model and effort mapping for this run. A tier that maps to no family stops its lane, and the report
-says so.
+Use the shared rules/model-routing.md and reference/routes.json. Keep
+owner pins, ceilings and required reviews. Hold only an unavailable
+assignment. Use the supported controls for this host.
 
 Each lane runs its steps on these tiers:
 

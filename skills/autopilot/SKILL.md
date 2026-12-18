@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /autopilot
 
-Read `~/.claude/reference/sweeps.md`. Use the requested outcome as the unit of
+Read `~/.claude/reference/start.md` and `~/.claude/reference/sweeps.md`. Use the requested outcome as the unit of
 work. Preserve explicit model assignments, project rules and limits. This skill
 has two uses. Choose from the request without asking for a mode.
 

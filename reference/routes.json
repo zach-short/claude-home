@@ -1,0 +1,8 @@
+{
+  "legacy": {"Haiku":"Light", "Sonnet":"Mechanical", "Opus":"Default", "Fable":"Deep"},
+  "routes": {
+    "codex": {"Light":"gpt-6.3-astra low", "Mechanical":"gpt-6.3-astra medium", "Default":"gpt-6.3-astra high"},
+    "claude": {"Light":"Haiku 5.5", "Mechanical":"Sonnet 5.5", "Default":"Opus 5.5", "Deep":"Fable 5.2"},
+    "agy": {"Light":"gemini-4-neon-medium (synthetic text only)"}
+  }
+}

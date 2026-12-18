@@ -5,7 +5,7 @@ description: Coordinate a requested sweep of related changes, deliver one review
 
 # Autopilot
 
-Read `~/.claude/reference/sweeps.md` and the project instructions. Use the same
+Read `~/.claude/reference/start.md` and `~/.claude/reference/sweeps.md` and the project instructions. Use the same
 outcome, risk, review and feedback rules as Claude. If the shared reference is
 unavailable, locate it in the user's claude-home checkout before proceeding.
 

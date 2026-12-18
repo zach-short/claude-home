@@ -50,7 +50,7 @@ recommended reversible defaults without a setup survey. Ask only for a material
 unresolved choice or required approval. Give a reason and a tradeoff. Preserve
 the review candidate and carry decisions into the next iteration.
 
-A conversation can use this cycle without launching an unattended run. In Claude
-use `/autopilot` for an explicit coordinated run. In Codex use `$autopilot`.
+For a batch, board, continuation or unattended goal read `~/.claude/reference/start.md`.
+Use the request directly. No command is required.
 Do not turn questions, brainstorming, a prompt request or a single correction
 into a board run. Keep existing project gates and the owner's limits.

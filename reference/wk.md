@@ -20,7 +20,8 @@ file was found. Where there is no such file, ignore this rule.
 
 ## Gates and the slot wait
 
-- In a repository with `~/.wk/<repo>.slots.toml`, the `PreToolUse` hook routes heavy commands
+- Without a slot hook, read `~/.wk/<repo>.slots.toml` and run each matching command through `wk run --slot <class> -- <command>`.
+- In Claude Code with the slot hook enabled, `PreToolUse` routes heavy commands
   (builds, type checks, test suites) through `wk run --slot <class>`, so a machine full of agents
   takes turns. Write the gate command plainly. Do not wrap it in `bash -c`, `$( )` or a function
   to get around the slot, and do not add `wk run` yourself.

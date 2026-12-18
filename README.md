@@ -3,6 +3,24 @@
 The one copy of my Claude Code config that every machine reads: the MacBook, the Mac mini and
 cloud sessions. It holds `CLAUDE.md`, `rules/`, `reference/`, `agents/`, `skills/` and `hooks/`.
 
+## Using the workflow
+
+Describe the result in your usual app. For a continuation, say "Continue where we left off."
+The agent reads the project record and checks the actual candidate. It returns the work
+you can try and any decisions that still matter. The host must stay active for unattended
+work. After interruption use the same checkout. The private checkpoint is local.
+
+[Start](reference/start.md) and [review](reference/sweeps.md) apply across hosts.
+[Routes](reference/routes.json) lists candidates by tier. Remove an unavailable provider
+or update a model there after checking it on a representative task. A subscription,
+tool, data transfer or critical change still needs its own authority. No service runs
+in the background. Test the local helper with `python3 -B scripts/test_sweep.py`.
+
+Codex and Antigravity can link their user AGENTS.md to `codex/AGENTS.md`. Inspect
+existing files first. Keep project gates and local skills. Claude loads the shared
+rules through the links below. A link alone gives no other host Claude hooks,
+account memory, timers, monitoring or a trusted workspace.
+
 ## On a Mac
 
 Clone the repository to `~/Developer/zach-short/claude-home`, then link it into `~/.claude`:

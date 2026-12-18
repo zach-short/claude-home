@@ -15,16 +15,9 @@ Keep explicit project gates, review requirements and holds.
 
 ## The tiers
 
-| Tier | Model |
-|---|---|
-| Deep | Fable 5.2 |
-| Default | Opus 5.5 |
-| Mechanical | Sonnet 5.5 |
-| Light | Haiku 5.5 |
-
-Pass the Agent tool's `model` parameter the family each name belongs to, as that parameter lists
-its values. Where a name maps to no family the tool lists, or a tier is `<unset>`, ask the owner
-before step 2, or, under `/autopilot`, hold the row. Never guess.
+Use the shared rules/model-routing.md and reference/routes.json. Keep
+owner pins, ceilings and required reviews. Hold only an unavailable
+assignment. Use the supported controls for this host.
 
 ## Agent effort
 
