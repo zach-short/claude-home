@@ -1,19 +1,4 @@
 #!/bin/bash
-# PreToolUse on Edit|Write. Flags an edit that weakens a test gate: test cases removed, a skip
-# or only marker added. It also logs, never blocks, an edit to a gate's own config
-# (.personal-config.json, the test runner configs, CI workflows, the gate scripts in package.json).
-#
-# Why: ratchet-guard.sh exists because agents under a failing gate raised the number. Deleting
-# or skipping the failing test is the same move by another route. The detection lives in
-# hooks/lib/test_weakening.py, which scripts/test-weakening.py also uses on a whole branch, so
-# the delegate auditor sees the routes this hook cannot (sed, git rm, a Bash heredoc).
-#
-# Mode comes from hooks/modes.json (see hooks/lib/hook_mode.py):
-#   observe  log what it would block, allow the edit (every new hook starts here)
-#   block    block once with a reason; the same edit made again is allowed and logged, because
-#            a real refactor moves and deletes tests and must not be stuck
-#   off      do nothing
-# The log is ~/.local/state/claude-hooks/test-guard.jsonl. Any error allows the edit.
 IFS= read -r -d '' PROGRAM <<'PY'
 import hashlib, json, os, sys
 sys.path.insert(0, os.path.join(os.environ["HOOK_DIR"], "lib"))

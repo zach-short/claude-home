@@ -34,8 +34,6 @@ GATE_PATH = [
     re.compile(r"(^|/)\.husky/[^/]+$"),
 ]
 
-# A package.json edit counts only when it removes or changes a script that a gate runs. A new
-# script, or a cap lowered in place, still shows as a change; ratchet-guard.sh owns raised caps.
 PACKAGE_GATE_SCRIPT = re.compile(r'"(test|lint|typecheck|check|gate|e2e|verify)[^"]*"\s*:')
 
 

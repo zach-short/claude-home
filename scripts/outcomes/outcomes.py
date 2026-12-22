@@ -305,7 +305,6 @@ def read_records(path, *, allow_missing=False):
 
 @contextmanager
 def locked(path):
-    # This file stays in place while the ledger inode changes.
     lock_path = path.with_name(path.name + ".lock")
     with os.fdopen(os.open(lock_path, os.O_WRONLY | os.O_CREAT, 0o600), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -313,7 +312,6 @@ def locked(path):
 
 
 def write_records(path, records):
-    # Commit the full snapshot so a failed write cannot leave half a line.
     with tempfile.NamedTemporaryFile(
         mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False
     ) as stream:
@@ -329,7 +327,6 @@ def write_records(path, records):
 
 
 def matching_retry(existing, submitted):
-    # A replay can predate follow-ups. It must agree on every count it supplies.
     current, retry = existing.copy(), submitted.copy()
     if "comparison" in current and "accepted_at" not in retry:
         current.pop("accepted_at", None)

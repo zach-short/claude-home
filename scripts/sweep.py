@@ -42,7 +42,6 @@ def inventory(content, holds=None):
             continue
         if all(re.fullmatch(r":?-{3,}:?", s) for s in cells):
             continue
-        # Old held rows may omit a column. Never infer runnable work from them.
         if len(cells) == 6 and cells[2].startswith("HELD"):
             cells.append("")
         require(len(cells) == len(HEADER) and cells[0].isdigit() and cells[0] not in seen,
@@ -66,7 +65,6 @@ def route(config, tier, providers, pin=None, critical=False):
         model = config["routes"].get(provider, {}).get(tier)
         if model and (not pin or model == pin):
             return {"provider": provider, "candidate": model}
-        # A pin can match a later available host, never a different model.
     return {"hold": "no matching approved route"}
 
 
@@ -109,7 +107,6 @@ def checkpoint(path, expected, current, update, append=False):
         require(all(update.get(k) for k in ("goal", "limits", "next", "items")),
                 "Need goal, limits, next and items")
         require(isinstance(update["items"], dict), "Use stable item IDs")
-        # Preserve evidence left by hosts with additional record fields.
         for key in previous.keys() - {"items", "next", "goal", "limits"}:
             require(json.dumps(update.setdefault(key, previous[key]), sort_keys=True) ==
                     json.dumps(previous[key], sort_keys=True), f"Keep existing field {key}")

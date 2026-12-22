@@ -260,7 +260,6 @@ def run_call(argv, cwd, log, started, stop_at, stop_reason, silent_seconds):
 
 
 def save(output, report):
-    # The output directory is private and new. Replace a complete checkpoint at each step.
     temporary = output / ".result.tmp"
     temporary.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     temporary.replace(output / "result.json")

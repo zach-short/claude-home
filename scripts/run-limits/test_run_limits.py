@@ -80,7 +80,6 @@ class RunLimitsTest(unittest.TestCase):
 
     def test_exit_after_output_closes_before_next_poll(self):
         argv = call("check", "import os, time; os.close(1); os.close(2); time.sleep(0.1)")["argv"]
-        # Exaggerate the polling interval so the race needs no millisecond timing.
         with patch.object(run_limits, "POLL_SECONDS", 2):
             start = time.monotonic()
             result = run_limits.run_call(

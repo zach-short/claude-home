@@ -1,10 +1,6 @@
 #!/bin/bash
-# Keep a 2-3 word topic tag for this Claude Code session in the nvim tabline.
-# Fired on UserPromptSubmit; forks to the background immediately so the
-# prompt isn't delayed, then asks haiku whether the topic changed.
-# No-op when Claude isn't running inside an nvim terminal buffer.
 
-[ -n "$CLAUDE_NVIM_TOPIC" ] && exit 0 # we're the nested `claude -p` call below
+[ -n "$CLAUDE_NVIM_TOPIC" ] && exit 0
 [ -z "$NVIM" ] && exit 0
 
 input=$(cat)
@@ -42,7 +38,6 @@ If the current tag still fits, or the message is too vague to tell (\"continue\"
 Otherwise reply with a new tag: at most 3 short words, plain text.
 Reply with only KEEP or the tag, nothing else." 2>/dev/null)
 
-    # Sanitize: strip to safe chars, cap at 3 words
     tag=$(printf '%s' "$reply" | tr '\n' ' ' | sed 's/[^A-Za-z0-9 ._-]//g' |
         awk '{n=(NF<3?NF:3); for(i=1;i<=n;i++) printf "%s%s", $i, (i<n?" ":"")}')
 

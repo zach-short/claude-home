@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Cloud environment setup script. Copies this repo's portable config into the
-# user-level Claude directory of the cloud VM. Run as root on Ubuntu 24.04.
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

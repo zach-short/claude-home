@@ -1,18 +1,4 @@
 #!/bin/bash
-# Prose-quality hook: blocks AI-signal writing in papers and documents.
-#
-# Modes:
-#   post         PostToolUse on Write|Edit. Checks prose files.
-#   bash         PostToolUse on Bash. Checks Word-type files (docx, doc, rtf, odt)
-#                that the command created or changed in the last 3 minutes.
-#   check FILE   Run the checks on one file by hand. Prints problems. Exit 1 if any.
-#   stop         Checks the last chat reply. NOT wired in settings.json
-#                (chat replies follow the STE rule only).
-#
-# Checks: em dash (U+2014), contractions, banned AI-signal words and phrases.
-# Banned words are skipped for files under /.claude/ (rule files list them on purpose).
-# Fenced code and inline code are ignored.
-# Text files: .md .mdx .txt .rst .tex .adoc. Word-type files: .docx .doc .rtf .odt (need macOS textutil).
 mode="$1"
 dash="$(printf '\xe2\x80\x94')"
 
@@ -29,7 +15,6 @@ banned_hits() {
   strip_code "$1" | grep -Eioh "$BANNED" | tr '[:upper:]' '[:lower:]' | sort -u | head -8 | paste -sd ',' - | sed 's/,/, /g'
 }
 
-# run_checks TEXT FILE : prints one problem per line. Returns 1 if any.
 run_checks() {
   local text="$1" file="$2" bad=0 hits
   case "$text" in
@@ -50,7 +35,6 @@ run_checks() {
   return $bad
 }
 
-# gather_office_files CMD CWD : candidate Word-type files from the command text and recent files in CWD.
 gather_office_files() {
   local cmd="$1" cwd="$2" t
   printf '%s' "$cmd" | grep -Eio "[^[:space:]\"'\`;|&<>=()]+\.(docx|doc|rtf|odt)" | while read -r t; do

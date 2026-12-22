@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Links this repository into ~/.claude, so that every Mac reads the same rules, skills, agents and
-# hooks from one checkout. A change made on one Mac reaches the other with `git pull`.
-#
-# Usage: scripts/install.sh          link everything, and move what was there into a backup folder
-#        scripts/install.sh --check  change nothing, and report what is not linked
-#
-# It never touches settings.json, credentials, projects, plugins or a skill that this repository
-# does not hold.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -17,7 +9,6 @@ CHECK=0
 [ "${1:-}" = "--check" ] && CHECK=1
 drift=0
 
-# link <path in this repository> <path under ~/.claude>
 link() {
   local src="$REPO/$1" dst="$DEST/$2"
   if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
@@ -38,7 +29,6 @@ link() {
   elif [ -e "$dst" ]; then
     mkdir -p "$BACKUP/$(dirname "$2")"
     cp -p "$dst" "$BACKUP/$2"
-    # A rename replaces the file in one step, so a running session never sees it missing.
     ln -s "$src" "$dst.tmp-$STAMP"
     mv -f "$dst.tmp-$STAMP" "$dst"
   else
@@ -60,7 +50,6 @@ for d in "$REPO"/skills/*/; do
   link "skills/$name" "skills/$name"
 done
 
-# A skill that lives only on this Mac is allowed, and it is reported so that it is a choice.
 for d in "$DEST"/skills/*/; do
   name="$(basename "$d")"
   case "$name" in synced) continue ;; esac

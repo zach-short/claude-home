@@ -1,23 +1,4 @@
 #!/bin/bash
-# PreToolUse on Edit|Write. Refuses an edit that raises a lint cap or a ratchet number.
-#
-# Why: "never raise a lint cap or a ratchet to pass a gate" is prose in a project's CLAUDE.md
-# and nothing else. Agents under a failing gate raise the number. This hook checks the number
-# at the moment of the edit.
-#
-# Files it guards (matched by path suffix):
-#   packages/eslint-config/index.mjs        every integer in the file
-#   backend/lint-ratchet.json, backend/silent500-ratchet.json, backend/sql-ratchet.json
-#                                           every integer in the file
-#   package.json                            the `--max-warnings N` numbers only
-#   scripts/codemods/08-verify.ts           the `ratchet N`, `ratchet says N` and `-ne N` numbers only
-#
-# A number that goes DOWN is allowed: a ratchet contract lowers the number in the same commit
-# that removes the sites. A raise is allowed when the owner sets RATCHET_RAISE_OK=1 in the
-# environment that launched Claude Code. Any parse error allows the edit (this hook guards a
-# habit; it must never block unrelated work).
-#
-# Exit 2 with a message on stderr blocks the call.
 IFS= read -r -d '' PROGRAM <<'PY'
 import json, os, re, sys
 

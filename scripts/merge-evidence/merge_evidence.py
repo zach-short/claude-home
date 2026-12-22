@@ -167,7 +167,6 @@ def check_optimization(row, verification, revision):
     require(verification["baseline"]["revision"] != revision,
             "same-revision", "verification.baseline.revision")
     require(len(before) == len(after), "unequal-repetitions", "verification")
-    # Orient both comparisons so that smaller is better.
     sign = 1 if metric["direction"] == "lower" else -1
     limit = number(metric["minimum_acceptable"], "minimum_acceptable")
     target = number(metric["stretch_target"], "stretch_target")
@@ -177,7 +176,6 @@ def check_optimization(row, verification, revision):
     require(sign * target < sign * limit < sign * median(before),
             "invalid-target-order", "measurement")
     require(sign * median(after) <= sign * limit, "mandatory-threshold-missed", "candidate median")
-    # The trial lacks a noise estimate. Hold overlapping ranges for review.
     require(max(sign * x for x in after) < min(sign * x for x in before),
             "inconclusive-improvement", "sample ranges overlap")
 

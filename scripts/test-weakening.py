@@ -78,8 +78,6 @@ def main(argv):
         elif len(parts) >= 2:
             findings += test_weakening.compare(parts[-1], show(start, parts[-1]), new_text(parts[-1]))
 
-    # A test that moved to another file shows as removed here. Say how many test cases the
-    # same change added elsewhere, so the reader can tell a move from a deletion.
     added_elsewhere = {}
     for line in r.stdout.splitlines():
         parts = line.split("\t")
@@ -97,7 +95,6 @@ def main(argv):
             if extra:
                 f["detail"] += f"; the same change adds {extra} test cases in other files (a move?)"
 
-    # Untracked new files cannot remove a test, so the working-tree diff above is enough.
     if not findings:
         print("none")
         return 0
