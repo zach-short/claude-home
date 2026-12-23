@@ -10,7 +10,7 @@ CHECK=0
 drift=0
 
 link() {
-  local src="$REPO/$1" dst="$DEST/$2"
+  local src="$REPO/$1" dst="${3:-$DEST}/$2"
   if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
     return 0
   fi
@@ -46,6 +46,19 @@ done
 for d in "$REPO"/skills/*/; do
   name="$(basename "$d")"
   link "skills/$name" "skills/$name"
+done
+
+[ -d "$HOME/.codex" ] && link codex/AGENTS.md AGENTS.md "$HOME/.codex"
+[ -d "$HOME/.gemini" ] && link gemini/GEMINI.md GEMINI.md "$HOME/.gemini"
+for d in codex gemini/config; do
+  [ -d "$HOME/.$d" ] && link skills/unattended skills/unattended "$HOME/.$d"
+done
+
+for l in "$DEST"/* "$DEST"/skills/* "$DEST"/hooks/* "$HOME"/.codex/skills/*; do
+  if [ -L "$l" ] && [ ! -e "$l" ]; then
+    echo "broken link: $l -> $(readlink "$l")"
+    drift=1
+  fi
 done
 
 for d in "$DEST"/skills/*/; do

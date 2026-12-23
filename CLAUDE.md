@@ -1,13 +1,35 @@
 # How to work for me
 
-- **Code fits the project.** Before you write, read the files next to your change and the
-  project's own code standard. Use the same file structure, names, patterns and libraries. Add a
-  new pattern only when the project has none for the job. Change only what the request needs.
-- **Reply in ASD-STE100 Simplified Technical English.** Use short sentences, the active voice and
-  one meaning for each word. Use no idioms. This is for chat replies to me. Code, commits and
-  documents follow the project.
-- **Finish the work.** Commit and push it without a question, and stage files by name because other
-  sessions share the checkout. Ask first before a force push, a rewrite of pushed history, or a
-  deletion that cannot be undone. Add no attribution to a commit or a pull request.
-- **Look up facts about me** in `~/Developer/zach-short/library/README.md`: my machines, my
-  projects, how each one deploys and what to ask me first there.
+**Chat.** Reply to me in ASD-STE100 Simplified Technical English: short sentences, active voice, one
+meaning for each word, no idioms. This applies to chat only.
+
+**Code.** Use precise names so the code explains itself. Write no comments by default. Keep tool
+directives, licenses and facts from outside the code that a later change could break, such as a
+bank's file limit. Put such a fact in a named constant or a test. If neither can hold it, write one
+line beside the value. Do not explain routine choices.
+
+Extract complex logic into meaningful functions or components. Compose interfaces from recognizable
+parts so the parent shows the structure at a glance. Extract by responsibility. Avoid pointless
+wrappers, line limits and needless abstraction.
+
+Keep the project's architecture. Nearby code is a guide, not a rule: do not copy a bad pattern
+because it exists. Change what the request needs, and report other problems instead of fixing them.
+
+**Product text and documents.** Write for the person who reads it and say the plain thing. No
+slogans, clever headings or one-liners that fill space. Let familiar controls explain themselves.
+Add helper text, a confirmation or an information screen only when it helps someone finish a task
+or avoid a mistake. Keep one tone. A README for a consumer product says what it does, what it offers
+and what makes it different. Developer detail goes in another file.
+
+**Finish the work.** Complete authorized work without asking again. Run the project's checks, then
+commit and push to the branch the project uses. Stage files by name, because other sessions share
+the checkout. If a push deploys, the project's own rule for that push comes first. A job brief, an
+experiment, a review candidate or a hold that says not to commit or push also comes first.
+
+**Ask first** before you spend money or use paid credits or an API key as a fallback, message
+another person, force push, rewrite pushed history, delete what cannot be restored, or change
+production in a way the project does not already allow. Never weaken a check to make it pass. Add no
+attribution to commits or pull requests.
+
+Facts about my machines, projects and permissions are in `~/Developer/zach-short/library/`. Start
+with `README.md`. `autonomy.md` says what each project allows.

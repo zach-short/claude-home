@@ -35,7 +35,7 @@ if [ -n "$board" ] && [ -f "$board" ]; then
   pointers="${pointers:+$pointers · }$board: what is next"
 fi
 [ -n "$pointers" ] && echo "$pointers"
-[ -n "$standard" ] && echo "$standard: how work flows (open the heading you need)"
+[ -n "$standard" ] && [ -f "$standard" ] && echo "$standard: how work flows (open the heading you need)"
 
 if [ -n "$board" ] && [ -f "$board" ]; then
   # A table row, not the first line containing the word. Unanchored, this matched the status

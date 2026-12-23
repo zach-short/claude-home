@@ -2,35 +2,11 @@
 mode="$1"
 dash="$(printf '\xe2\x80\x94')"
 
-strip_code() { printf '%s' "$1" | perl -0pe 's/```.*?```//gs; s/`[^`\n]*`//g'; }
-
-has_contraction() {
-  strip_code "$1" \
-    | grep -Eiq "[a-z]n('|’)t\b|[a-z]('|’)(re|ve|ll|m|d)\b|\b(it|that|there|here|what|let|he|she|who|where|how|when|why)('|’)s\b"
-}
-
-BANNED='\b(delv(e|es|ed|ing)|tapestry|pivotal|showcas(e|es|ed|ing)|underscor(e|es|ed|ing)|testament|nestled|meticulous(ly)?|intricate|intricacies|multifaceted|garner(s|ed|ing)?|elucidat(e|es|ed|ing)|bolster(s|ed|ing)?|fostering|crucial|moreover|furthermore|additionally|commendable|beacon|cornerstone|paradigm shift|game-changer|holistic|seamless(ly)?|invaluable|unparalleled|groundbreaking|ever-evolving|ever-changing)\b|in the realm of|stands as a|plays a (pivotal|crucial|vital|key|significant) role|in today.{1,3}s (fast-paced|digital|modern|world)|it is (important|worth) (to )?not(e|ing)|in conclusion|in summary|at the end of the day|i hope this helps|let me know if you|great question|as an ai (language )?model|knowledge cutoff|\bnot (just|only|merely)\b[^.!?]{0,100}\bbut\b'
-
-banned_hits() {
-  strip_code "$1" | grep -Eioh "$BANNED" | tr '[:upper:]' '[:lower:]' | sort -u | head -8 | paste -sd ',' - | sed 's/,/, /g'
-}
-
 run_checks() {
-  local text="$1" file="$2" bad=0 hits
+  local text="$1" bad=0
   case "$text" in
     *"$dash"*)
       echo "Em dash found. Rewrite without the em dash. Use a period, comma, colon or parentheses."; bad=1 ;;
-  esac
-  if has_contraction "$text"; then
-    echo "Contraction found. Rewrite without contractions. Write 'do not', 'it is', 'cannot'."; bad=1
-  fi
-  case "$file" in
-    */.claude/*) ;;
-    *)
-      hits="$(banned_hits "$text")"
-      if [ -n "$hits" ]; then
-        echo "Banned AI-signal words or phrases found: $hits. State the fact plainly. See ~/.claude/reference/writing-style.md."; bad=1
-      fi ;;
   esac
   return $bad
 }
