@@ -53,10 +53,10 @@ class Sweep(unittest.TestCase):
 
     def test_unavailable_and_pinned(self):
         config = json.loads(ROUTES.read_text())
-        self.assertEqual(route(config, "Default", ["codex", "claude"], "Opus 5.5")["provider"], "claude")
+        self.assertEqual(route(config, "Default", ["codex", "claude"], "Opus 5.6")["provider"], "claude")
         config["routes"].pop("claude")
         self.assertEqual(route(config, "Default", ["claude", "codex"])["provider"], "codex")
-        self.assertIn("hold", route(config, "Default", ["claude", "codex"], "Opus 5.5"))
+        self.assertIn("hold", route(config, "Default", ["claude", "codex"], "Opus 5.6"))
         self.assertIn("hold", route(config, "Deep", ["codex"]))
         self.assertIn("hold", route(config, "Default", ["codex"], critical=True))
         self.assertIn("hold", route(config, "Default", ["agy"]))

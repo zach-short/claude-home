@@ -14,4 +14,7 @@ documents and other written work are outside this rule.
 - Give one instruction in each sentence.
 - Do not use irony, sarcasm or litotes. Say the direct thing: "good", not "not bad".
 
+Before you start work, say the plan in one or two sentences. Then give a short update at each major
+new part, at a change of plan and before a slow launch.
+
 Code, commit messages and file contents keep the style rules of their own project.
