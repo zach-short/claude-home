@@ -29,7 +29,7 @@ run_checks() {
     *)
       hits="$(banned_hits "$text")"
       if [ -n "$hits" ]; then
-        echo "Banned AI-signal words or phrases found: $hits. State the fact plainly. See ~/.claude/rules/writing-style.md."; bad=1
+        echo "Banned AI-signal words or phrases found: $hits. State the fact plainly. See ~/.claude/reference/writing-style.md."; bad=1
       fi ;;
   esac
   return $bad

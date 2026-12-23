@@ -38,9 +38,7 @@ link() {
 }
 
 link CLAUDE.md CLAUDE.md
-link rules rules
 link reference reference
-link agents agents
 link hooks/personal-config hooks/personal-config
 for f in "$REPO"/hooks/*.sh; do
   link "hooks/$(basename "$f")" "hooks/$(basename "$f")"

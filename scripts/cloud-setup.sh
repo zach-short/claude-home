@@ -8,11 +8,9 @@ if command -v apt-get >/dev/null 2>&1; then
   apt-get install -y -qq jq >/dev/null 2>&1 || true
 fi
 
-mkdir -p "$DEST/rules" "$DEST/reference" "$DEST/agents" "$DEST/skills" "$DEST/hooks/personal-config"
+mkdir -p "$DEST/reference" "$DEST/skills" "$DEST/hooks/personal-config"
 cp "$SRC/CLAUDE.md" "$DEST/CLAUDE.md"
-cp "$SRC"/rules/*.md "$DEST/rules/"
 cp "$SRC"/reference/*.md "$DEST/reference/"
-cp "$SRC"/agents/*.md "$DEST/agents/"
 cp -R "$SRC/skills/." "$DEST/skills/"
 cp "$SRC/hooks/no-em-dash.sh" "$DEST/hooks/"
 cp "$SRC"/hooks/personal-config/*.sh "$DEST/hooks/personal-config/"

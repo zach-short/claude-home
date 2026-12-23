@@ -1,4 +1,0 @@
-interface:
-  display_name: "Dream Big"
-  short_description: "Rewrite a prompt around an ambitious, testable outcome"
-  default_prompt: "Use $dream-big to improve my prompt. Leave the method open and make success testable."

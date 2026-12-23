@@ -1,13 +1,13 @@
-# graphify
-- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+# How to work for me
 
-# Commits and model routing
-See `~/.claude/rules/commits.md` and `~/.claude/rules/model-routing.md`.
-
-# Library
-`~/Developer/zach-short/library/` holds the facts about me, my machines and my projects. Its
-`README.md` says which file answers which question. Read the file you need before you ask me about
-a preference, a machine, where a project is, how it deploys, or how much you may do in it without
-asking. When you learn a lasting fact of that kind, write it in the library. If the folder does
-not exist (a cloud session), continue without it.
+- **Code fits the project.** Before you write, read the files next to your change and the
+  project's own code standard. Use the same file structure, names, patterns and libraries. Add a
+  new pattern only when the project has none for the job. Change only what the request needs.
+- **Reply in ASD-STE100 Simplified Technical English.** Use short sentences, the active voice and
+  one meaning for each word. Use no idioms. This is for chat replies to me. Code, commits and
+  documents follow the project.
+- **Finish the work.** Commit and push it without a question, and stage files by name because other
+  sessions share the checkout. Ask first before a force push, a rewrite of pushed history, or a
+  deletion that cannot be undone. Add no attribution to a commit or a pull request.
+- **Look up facts about me** in `~/Developer/zach-short/library/README.md`: my machines, my
+  projects, how each one deploys and what to ask me first there.
