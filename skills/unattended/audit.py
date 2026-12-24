@@ -14,7 +14,20 @@ def instant(value):
     return result.astimezone(timezone.utc)
 
 
+TOKEN_FIELDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+
+
+def token_counts(messages):
+    totals = {}
+    for field in TOKEN_FIELDS:
+        values = [usage.get(field) for usage in messages.values()]
+        totals[field] = sum(values) if values and all(type(n) is int and n >= 0 for n in values) else None
+    return totals
+
+
 def activity(path, start, end):
+    usage = {}
+    missing_id = False
     settings = set()
     minutes = set()
     skipped = 0
@@ -30,12 +43,21 @@ def activity(path, start, end):
                 model = record["message"].get("model")
                 if model == "<synthetic>":
                     continue
+                message = record["message"]
+                message_id = message.get("id")
+                if isinstance(message_id, str) and message_id:
+                    if isinstance(message.get("usage"), dict):
+                        usage[message_id] = message["usage"]
+                    else:
+                        usage.setdefault(message_id, {})
+                else:
+                    missing_id = True
                 effort = record.get("perTurnEffort") or record.get("effort")
                 settings.add((model or "unknown", effort or "unknown"))
                 minutes.add(moment.replace(second=0, microsecond=0))
             except (AttributeError, KeyError, TypeError, ValueError):
                 skipped += 1
-    return settings, minutes, skipped
+    return settings, minutes, skipped, token_counts({} if missing_id else usage)
 
 
 def summarize(sessions, start, end):
@@ -46,14 +68,14 @@ def summarize(sessions, start, end):
     agents = []
     skipped = 0
     for path in sorted(paths):
-        settings, minutes, errors = activity(path, start, end)
+        settings, minutes, errors, tokens = activity(path, start, end)
         skipped += errors
         if not minutes:
             continue
         active.update(minutes)
         label = ", ".join(f"{model} / {effort}" for model, effort in sorted(settings))
         totals[label] += 1
-        agents.append(dict(agent=path.stem, observed=label, first_minute=min(minutes).isoformat(),
+        agents.append(dict(agent=path.stem, observed=label, tokens=tokens, first_minute=min(minutes).isoformat(),
                            last_minute=max(minutes).isoformat(), active_minutes=len(minutes)))
     peak = max(active.values(), default=0)
     return dict(agents=agents, counts=totals, peak_agents_per_minute=peak,

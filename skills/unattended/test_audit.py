@@ -35,3 +35,23 @@ class AuditTest(unittest.TestCase):
     def test_rejects_ambiguous_time(self):
         with self.assertRaises(ValueError):
             instant("2026-01-01T12:00:00")
+
+    def test_usage_uses_final_counters_and_preserves_unknowns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session = Path(directory) / "run.jsonl"
+            agents = session.with_suffix("") / "subagents"
+            agents.mkdir(parents=True)
+            rows = [
+                dict(type="assistant", timestamp="2026-01-01T14:00:00Z",
+                     message=dict(id=key, model="one", usage=usage))
+                for key, usage in [
+                    ("a", dict(output_tokens=2)),
+                    ("a", dict(output_tokens=7, input_tokens=10, cache_read_input_tokens=30)),
+                    ("b", dict(output_tokens=3, input_tokens=5, cache_read_input_tokens=0)),
+                ]
+            ]
+            (agents / "agent-a.jsonl").write_text("\n".join(map(json.dumps, rows)))
+            result = summarize([session], instant("2026-01-01T14:00:00Z"), instant("2026-01-01T14:01:00Z"))
+        self.assertEqual(result["agents"][0]["tokens"], dict(
+            input_tokens=15, output_tokens=10, cache_read_input_tokens=30,
+            cache_creation_input_tokens=None))
