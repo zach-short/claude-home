@@ -21,6 +21,10 @@ Add helper text, a confirmation or an information screen only when it helps some
 or avoid a mistake. Keep one tone. A README for a consumer product says what it does, what it offers
 and what makes it different. Developer detail goes in another file.
 
+**Overnight work.** When I ask you to run work overnight or while I am away, follow
+`~/.claude/skills/unattended/SKILL.md` from setup through the final report. A request to
+plan or study a run does not start one.
+
 **Finish the work.** Complete authorized work without asking again. Run the project's checks, then
 commit and push to the branch the project uses. Stage files by name, because other sessions share
 the checkout. If a push deploys, the project's own rule for that push comes first. A job brief, an
