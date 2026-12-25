@@ -1,8 +1,25 @@
 # claude-home
 
 The one copy of my Claude Code config that every machine reads: the MacBook, the Mac mini and
-cloud sessions. It holds `CLAUDE.md`, `reference/`, `skills/` and `hooks/`, and the same rules for
+cloud sessions. It holds `CLAUDE.md`, `reference/`, `agents/`, `skills/` and `hooks/`, and the same rules for
 Codex (`codex/AGENTS.md`) and Gemini (`gemini/GEMINI.md`).
+
+## Agents
+
+`agents/` holds subagent definitions with only the tools they need. A subagent reads its tool list
+again on every request, so a short list saves tokens each time.
+
+| Agent | Use | Tools |
+|---|---|---|
+| `general-purpose` | Replaces the built-in type of that name, which is also the default | shell, files, web, Context7, and the simulator and browser tools where the app has them |
+| `implementer`, `helper` | One written assignment (Sonnet medium, Haiku low) | shell and files |
+| `reviewer` | One commit range (Opus high) | shell, read and write |
+
+Measured on 2026-12-25 with Claude Code 2.1.358: the first request of `general-purpose` fell from
+40,390 to 8,437 tokens. Use the built-in `claude` type for a task that needs a skill, its own
+subagents or another connector. To get the built-in `general-purpose` back, delete
+`agents/general-purpose.md` and its link in `~/.claude/agents`. A project's own definition with the
+same name wins. Cloud sessions do not get these files.
 
 ## On a Mac
 
@@ -12,7 +29,7 @@ Clone the repository to `~/Developer/zach-short/claude-home`, then link it into 
 scripts/install.sh
 ```
 
-The script replaces `~/.claude/CLAUDE.md`, `reference`, each hook and each skill that this
+The script replaces `~/.claude/CLAUDE.md`, `reference`, each hook, agent and skill that this
 repository holds with a link into the checkout. Where `~/.codex` or `~/.gemini` exists, it also
 links that tool's rules file. What was there before goes to
 `~/.claude/backups/claude-home-<time>/`. A second run changes nothing.

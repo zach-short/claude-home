@@ -43,6 +43,9 @@ link hooks/personal-config hooks/personal-config
 for f in "$REPO"/hooks/*.sh; do
   link "hooks/$(basename "$f")" "hooks/$(basename "$f")"
 done
+for f in "$REPO"/agents/*.md; do
+  link "agents/$(basename "$f")" "agents/$(basename "$f")"
+done
 for d in "$REPO"/skills/*/; do
   name="$(basename "$d")"
   link "skills/$name" "skills/$name"
@@ -54,7 +57,7 @@ for d in codex gemini/config; do
   [ -d "$HOME/.$d" ] && link skills/unattended skills/unattended "$HOME/.$d"
 done
 
-for l in "$DEST"/* "$DEST"/skills/* "$DEST"/hooks/* "$HOME"/.codex/skills/*; do
+for l in "$DEST"/* "$DEST"/agents/* "$DEST"/skills/* "$DEST"/hooks/* "$HOME"/.codex/skills/*; do
   if [ -L "$l" ] && [ ! -e "$l" ]; then
     echo "broken link: $l -> $(readlink "$l")"
     drift=1
