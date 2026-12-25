@@ -43,7 +43,8 @@ with `README.md`. `autonomy.md` says what each project allows.
 - Run a build, type check, lint or test that `~/.wk/<repo>.slots.toml` lists through
   `wk run --slot <class> -- <command>`. A wait for a place is normal.
 - Use `xcode-phone` for a build for a physical iPhone and `xcode` for all other Xcode work, scripts
-  that call `xcodebuild` included.
+  that call `xcodebuild` included. SwiftPM work that calls no `xcodebuild` or simulator, all of Flynn
+  included, takes `swift`.
 - Make a worktree with `cd "$(wk new <row>)"`. Let `wk gc` remove it.
 - Before a large job, run `wk disk check`.
 - For the files you change, read the matching file in the project's `.claude/rules/`.
